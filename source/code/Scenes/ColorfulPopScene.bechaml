@@ -31,7 +31,7 @@
             <Caret Colors=#FF2E9A BlinkTime=650.0/>
         </MultilineTextBox>
 
-        <Histogram Name="Bars" Row=1 Column=1 RowSpan=4 Layer=1 SizingMode="FIXED" Size={ 400.0, 300.0, 0.01 } RotateY=40.0 BarInterstice=6.0>
+        <Histogram Name="Bars" Row=1 Column=1 RowSpan=4 Layer=1 SizingMode="FIXED" Size={ 400.0, 300.0, 0.01 } RotateY=40.0 BarInterstice=6.0 Type="F32" MinValue=0.0 MaxValue=1.0>
             <Background Colors={ 0.35, 0.12, 0.75, 0.9 } FillType="Solid" CornerRadii={ 12.0, 12.0, 12.0, 12.0 }>
                 <DropShadow Shown Colors=#111111 Distance=10.0 Degree=-45.0 Blur=0.0/>
             </Background>
@@ -98,7 +98,7 @@
             </Text>
         </Button>
 
-        <Button Name="MenuButton" Row=4 Column=5 SizingMode="FIXED" Size={ 380.0, 88.0, 0.01 } RotateY=-20.0 OnClick=Scenes.MainScene>
+        <Button Name="MenuButton" Row=4 Column=5 SizingMode="FIXED" Size={ 380.0, 88.0, 0.01 } RotateY=-20.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ColorfulPopScene) }>
             <Background Colors:Enabled={ #FF62B8, #FF2E9A, #C21DFF } Colors:Hover={ #FF85C8, #FF4FAD, #D04AFF } Colors:Clicked={ #FF2E9A, #E0157F, #A010E0 }
                         FillType="LinearShift" GradientDegree=0.0 Skew=12.0
                         RasterPattern="Dotted" PrimaryRasterColor={ 0.07, 0.07, 0.07, 0.7 } RasterSpacing=4.0 RasterDegree=30.0

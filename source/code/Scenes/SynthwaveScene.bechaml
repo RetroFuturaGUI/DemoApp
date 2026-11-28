@@ -1,0 +1,177 @@
+<!-- The Synthwave scene: a flight through a wireframe valley toward a setting sun. -->
+<Scene Name="SynthwaveScene" Title="Synthwave" OnLoad=Slots.SetUpCassette OnUpdate={ Slots.FitBackdrop, Slots.FollowPlayback }>
+    <Slot>void FitBackdrop()</Slot>
+    <Slot>void SetUpCassette()</Slot>
+    <Slot>void FollowPlayback()</Slot>
+    <Slot>void OpenTrack()</Slot>
+    <Slot>void PlayOrPause()</Slot>
+    <Slot>void StopTrack()</Slot>
+
+    <!-- Rows: the header, two rows for the widgets to come with a gap between them, and the footer, laid out as the Y2K
+         scene's. Columns: three widgets with gaps between them. Layer 0 is in front: the widgets; 1: what lies behind them;
+         2: the Environment: 3: the sky, which covers the window's shared background -->
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.14, 0.038, 0.304, 0.076, 0.304, 0.038, 0.1 }
+             Columns={ 0.0333, 0.2667, 0.0667, 0.2666, 0.0667, 0.2667, 0.0333 }
+             Layers=4>
+
+        <!-- Header: 80s chrome lettering. Polished silver, shaded by the chrome mask's bright sky, dark horizon and rising
+             ground, in a cyan rim deepening to blue, with a blue glow around it like the scene's neon frames -->
+        <Label Name="Title" Row=0 Column=0 ColSpan=4>
+            <Text String="SYNTHWAVE" FontFamily="Arial" FontSize=48.0 FontWeight="Black" Alignment="Left" Padding=24.0
+                  LetterSpacing=6.0 Colors={ #FFFFFF, #C9D0DA, #F4F6FA, #AAB3C0, #FFFFFF } FillType="LinearShift" GradientDegree=90.0
+                  GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0
+                  Mask=RetroFuturaGUI.Images.chrome_mask.png MaskMode="Shade">
+                <Outline Colors={ #8FF8FF, #22C8F0, #1B5FD0 } FillType="LinearShift" GradientDegree=90.0
+                         GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 Width=3.0/>
+                <Glow Shown Colors=#2A8CFF90 Width=10.0/>
+            </Text>
+        </Label>
+
+        <!-- Left of the cassette, rows 2 to 4 of column 1: the track's sound over the cassette's controls, in the buttons'
+             neon frames. The histogram shows the playing track's frequency bands, bass on the left, bound by the scene's code;
+             they fall to nothing while it doesn't play. Open picks a track and plays it; Play, with nothing open yet, does what
+             Open does. Play and Pause share a button, whose icon shows what a click does, swapped by the scene's code; Stop
+             goes back to the track's start. The cassette's reels turn while the track plays -->
+        <Lasagna Name="Controls" Row=2 Column=1 RowSpan=3 Rows={ 0.82, 0.18 } Columns=1 Layers=1>
+            <Histogram Name="Spectrum" Row=0 Column=0 Padding=12.0 Type="F32" MinValue=0.0 MaxValue=1.0 BarInterstice=4.0 InnerPadding=10.0 Flavors={ Flavors.NeonFrame, Flavors.NeonBars }>
+                <Indicator Shown=False/>
+                <Graph Shown/>
+            </Histogram>
+
+            <Lasagna Name="Transport" Row=1 Column=0 Rows=1 Columns=3 Layers=1>
+                <Button Name="OpenButton" Row=0 Column=0 Padding=12.0 Flavors={ Flavors.NeonFrame } OnClick=Slots.OpenTrack>
+                    <Text String="Open" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+                </Button>
+                <Button Name="PlayPauseButton" Row=0 Column=1 Padding=12.0 IconPath=Assets.Images.play.svg Flavors={ Flavors.NeonFrame } OnClick=Slots.PlayOrPause/>
+                <Button Name="StopButton" Row=0 Column=2 Padding=12.0 IconPath=Assets.Images.stop.svg Flavors={ Flavors.NeonFrame } OnClick=Slots.StopTrack/>
+            </Lasagna>
+        </Lasagna>
+
+        <!-- Footer. -->
+        <Button Name="ReturnButton" Row=6 Column=5 Padding=12.0 Flavors={ Flavors.NeonFrame } OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.SynthwaveScene) }>
+            <Text String="Return" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+        </Button>
+
+        <!-- Distorts the Environment slightly, as an old screen does: red and blue pulled apart sideways, under faint scanlines.
+             It shows what lies behind it, so the widgets in front stay sharp. It stays clear of the edges, where it would pull
+             in what lies around the scene -->
+        <SeparatorLine Name="Distortion" Row=0 Column=0 RowSpan=7 ColSpan=7 Layer=1 Padding=3.0>
+            <Background Colors={ 0.0, 0.0, 0.0, 0.0 } FillType="Solid" CornerRadii={ 0.0, 0.0, 9.0, 9.0 }>
+                <CrtEffect ChannelDisplacement=1.0 ScanlineWidth=2.0 ScanlineAlpha=0.1/>
+            </Background>
+        </SeparatorLine>
+
+        <!-- Behind the widgets: the valley, seen from 2.5 units in front of the Environment's center. The scene's code keeps the
+             eye there at any window size, so the perspective set here only shows until it does. The eye looks straight ahead,
+             so the horizon lies at Y 0, in the middle of the view. Seen from there, the room reaches from 1.875 units in front
+             of the center to 22.5 units behind it. Clipped, as the mountains near the eye would otherwise reach over the title
+             bar. Its widgets draw in this order -->
+        <Environment Name="Backdrop" Row=0 Column=0 RowSpan=7 ColSpan=7 Layer=2 Extent={ 1.7777778, 1.0, 1.0 } Fit="Cover" Perspective=900.0 Clipping>
+            <!-- The sun's light on the sky. Its colors only fade out, and reach nothing before the disc ends. The scene's code
+                 rounds it and the haze into discs, as a radial fill starts over with its first color in a square's corners. -->
+            <SeparatorLine Name="SunLight" Position={ 0.0, 0.6, -21.5 } Size={ 34.0, 34.0, 0.01 }>
+                <Background Colors={ #FF7A3CE0, #FF6A48B0, #F2585680, #D84E6050, #B8466028, #A0406010, #90406000, #90406000, #90406000 }
+                            FillType="RadialShift" GradientAnimationSpeed=0.0/>
+            </SeparatorLine>
+
+            <!-- The sun, half a unit in radius. Stripes are cut through it, so its light on the sky shows in them, and each of its
+                 colors is a path of its drawing. All yellow: its lower bands take its top band's yellow. A mesh SVG neither
+                 reads nor keeps depth: drawn before the landscape and the mountains, it lies behind them wherever it stands,
+                 and stands at the center of the room, where its edges stay smooth -->
+            <SvgImage Name="Sun" SvgImagePath=RetroFuturaGUI.Images.SynthwaveSun.svg DrawMode="Mesh" Position={ 0.0, 0.0761, 0.0 } Size={ 1.033, 1.033, 0.01 }>
+                <PathFill Name="SunOrange" Colors=#FEB612/>
+                <PathFill Name="SunRed" Colors=#FEB612/>
+                <PathFill Name="SunMagenta" Colors=#FEB612/>
+                <PathFill Name="SunViolet" Colors=#FEB612/>
+            </SvgImage>
+
+            <!-- The photograph of a landscape, its sky cut out, between the sun and the mountains. As wide as the view, with its
+                 skyline a little above the valley's horizon. The mountains hide all but what shows above them -->
+            <SeparatorLine Name="Landscape" Position={ 0.0, -1.81, -20.5 } Size={ 34.04, 14.04, 0.01 }>
+                <Background Colors={ 0.0, 0.0, 0.0, 0.0 } FillType="Solid" Image=RetroFuturaGUI.Images.Koblenz.png/>
+            </SeparatorLine>
+
+            <!-- The mountain range, three copies one behind the other, which fly past the eye by one length and start over there.
+                 The file has Y up and its valley along Z, from -24 to 8, mirrored in the middle, so both its ends are alike and
+                 one copy continues the other. At this size it is 9.6 units long, the motion's way and the step between two
+                 copies. The copies are Models that follow the first, so no gap opens between them. The eye flies 0.36 units
+                 above the valley's floor. Their surface has the color of the file's material. The lines along its polygons and the
+                 light around them are each copy's own, so all three take the same -->
+            <Model Name="Mountains" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Position={ 0.0, -0.36, 0.0 } Size={ 0.3, 0.3, 0.3 }>
+                <MoveZ From=0.0 To=9.6 Speed=1.2/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+            <Model Name="MountainsMiddle" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Size={ 0.3, 0.3, 0.3 }>
+                <Follow Widget=@Mountains Offset={ 0.0, 0.0, -9.6 }/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+            <Model Name="MountainsFar" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Size={ 0.3, 0.3, 0.3 }>
+                <Follow Widget=@Mountains Offset={ 0.0, 0.0, -19.2 }/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+
+            <!-- The light lying over the far end of the valley, so the mountains come out of it rather than popping up. It
+                 stands in front of them, and the nearer ones hide it -->
+            <SeparatorLine Name="Haze" Position={ 0.0, -1.2, -17.0 } Size={ 11.0, 11.0, 0.01 }>
+                <Background Colors={ #FFD9C060, #FFB89844, #FF98802C, #FF806818, #FF70600A, #FF706000, #FF706000, #FF706000, #FF706000 }
+                            FillType="RadialShift" GradientAnimationSpeed=0.0/>
+            </SeparatorLine>
+
+            <!-- The cassette, floating right of the view's middle, over columns 3 to 5, beside the controls, about half the
+                 scene's width. It stands one unit before the eye, where it looks 2.5 times as large as at the center of the
+                 room: there it would reach into the valley's floor at that size. 0.2 units right of the middle at that depth is
+                 the middle of columns 3 to 5. The file has Y up and faces the eye; at this size it is 0.77 units wide and 0.5
+                 high, its middle 0.03 units above its origin, which is lowered by as much. It sways left and right, bobs up and
+                 down and tilts, each at its own pace, so the three never line up into one repeating path. Its textures lie
+                 next to the file. Drawn last, so what lies behind it shows through its windows -->
+            <Model Name="Cassette" ModelPath=RetroFuturaGUI.Models.Cassette.Cassette.obj Position={ 0.2, -0.03, 1.5 } Size={ 0.16, 0.16, 0.16 }>
+                <MoveX From=0.14 To=0.26 Speed=0.03 Easing="EaseInOut" Alternate/>
+                <MoveY From=-0.055 To=-0.005 Speed=0.02 Easing="EaseInOut" Alternate/>
+                <RotateZ From=-3.0 To=3.0 Speed=2.0 Easing="EaseInOut" Alternate/>
+
+                <!-- The reels turn only while a track plays: the scene's code starts and stops them. Counterclockwise as seen
+                     from the front, as the tape runs off the left reel's outer side and onto the right one's. The tape runs at
+                     4.76 cm/s, off the left reel's tape, 21 mm in radius at a real cassette's size, onto the right one's,
+                     14.5 mm, so the emptier reel turns faster; in degrees per second -->
+                <@Reel_Left MotionsStopped>
+                    <RotateZ From=0.0 To=360.0 Speed=130.0/>
+                </@Reel_Left>
+                <@Reel_Right MotionsStopped>
+                    <RotateZ From=0.0 To=360.0 Speed=188.0/>
+                </@Reel_Right>
+            </Model>
+
+            <!-- The cassette's label: the track's cover art, its title beside it, and below that its artist, album and year. The
+                 Node stays 0.012 units above the label's middle (at 0.0769), a hair in front of it, turned and swaying with the
+                 cassette; its widgets are placed from there in the backdrop's units, after the label face's 4.284 by 1.976 model
+                 units times the cassette's size. Hidden until a track is opened; the scene's code fills it from the track and
+                 leaves out what it lacks, and sizes the text with the backdrop, since font sizes are pixels. A line too long for
+                 the label scrolls -->
+            <Node Name="CassetteLabel">
+                <Follow Widget=@Cassette Offset={ 0.0, 0.0889, 0.0134 }/>
+                <Image Name="CoverArt" Position={ -0.274, 0.074, 0.0 } Size={ 0.106, 0.106, 0.01 }/>
+                <Label Name="TrackTitle" Position={ 0.063, 0.107, 0.0 } Size={ 0.517, 0.038, 0.01 } ScrollSpeed=12.0 ScrollRepeat ScrollRepeatGap=24.0 ScrollWhenCut>
+                    <Text String="" FontFamily="Rounded Mplus 1c" FontSize=11.0 FontWeight="Bold" Alignment="Left" Padding=0.0 Colors=#FFFFFF/>
+                </Label>
+                <Label Name="TrackDetails" Position={ 0.063, 0.063, 0.0 } Size={ 0.517, 0.038, 0.01 } ScrollSpeed=12.0 ScrollRepeat ScrollRepeatGap=24.0 ScrollWhenCut>
+                    <Text String="" FontFamily="Rounded Mplus 1c" FontSize=9.0 FontWeight="Bold" Alignment="Left" Padding=0.0 Colors=#FFFFFF/>
+                </Label>
+            </Node>
+        </Environment>
+
+        <!-- The sky in place of the window's background: violet, with a trace of red down at the horizon. It reaches a pixel
+             past the scene, so no seam of the window's background shows at the edges, and its bottom corners follow the
+             window's rounded ones -->
+        <SeparatorLine Name="Sky" Row=0 Column=0 RowSpan=7 ColSpan=7 Layer=3 Padding=-1.0>
+            <Background Colors={ #1E4F78, #7A3656, #5C2D5E, #4A2A58 } FillType="LinearShift" GradientDegree=90.0
+                        GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 CornerRadii={ 0.0, 0.0, 12.0, 12.0 }/>
+        </SeparatorLine>
+    </Lasagna>
+</Scene>

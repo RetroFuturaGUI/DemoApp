@@ -1,0 +1,23 @@
+<!-- The Synthwave scene's looks: dark glass in neon frames, shared by its widgets. -->
+<Flavors>
+    <!-- A dark violet panel in a cyan neon frame, which glows stronger while hovered and flashes when clicked. A button's
+         icon is in the light cyan of the buttons' text. -->
+    <Flavor Name="NeonFrame">
+        <Background Colors:Enabled={ 0.08, 0.03, 0.16, 0.8 } Colors:Hover={ 0.16, 0.06, 0.28, 0.85 } Colors:Clicked={ 0.3, 0.08, 0.36, 0.9 }
+                    FillType="Solid" CornerRadii={ 6.0, 6.0, 6.0, 6.0 }/>
+        <Border Colors=#22F0FF Width=2.0 CornerRadii={ 6.0, 6.0, 6.0, 6.0 }>
+            <Glow Shown Width=10.0 Colors:Enabled={ 0.13, 0.94, 1.0, 0.35 } Colors:Hover={ 0.13, 0.94, 1.0, 0.7 } Colors:Clicked={ 0.13, 0.94, 1.0, 0.7 }>
+                <Flash On="Clicked" Opacities={ 1.0, 0.0 } Widths={ 8.0, 0.0 } StartTime=60 EndTime=540/>
+            </Glow>
+        </Border>
+        <Icon Colors=#D8FBFF/>
+    </Flavor>
+
+    <!-- Bars in the neon frame's cyan with a soft glow around each, as the frame's glows: a histogram's or another ranged
+         widget's graph. -->
+    <Flavor Name="NeonBars">
+        <Graph Colors=#22F0FF>
+            <Glow Shown Colors={ 0.13, 0.94, 1.0, 0.35 } Width=8.0/>
+        </Graph>
+    </Flavor>
+</Flavors>

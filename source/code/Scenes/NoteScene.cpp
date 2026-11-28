@@ -141,11 +141,6 @@ void DemoApp::NoteScene::ShowVerticalSample()
     showSample(TextSample::Vertical);
 }
 
-void DemoApp::NoteScene::LoadMainScene()
-{
-    loadScene("MainScene");
-}
-
 void DemoApp::NoteScene::showSample(const TextSample sample)
 {
     if(!_noteTextBox)

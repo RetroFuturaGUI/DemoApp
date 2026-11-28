@@ -9,11 +9,6 @@ void DemoApp::ColorfulPopScene::ShowText()
 
 void DemoApp::ColorfulPopScene::ShowBars()
 {
-    if(!_bars)
-        return;
-
-    _bars->SetMinValue(0.0f);
-    _bars->SetMaxValue(1.0f);
     showView(View::Bars);
 }
 
@@ -62,11 +57,6 @@ void DemoApp::ColorfulPopScene::PaintHair()
         ._GradientAnimationSpeed = 0.0f,
         ._GradientRotationSpeed = 0.0f
     });
-}
-
-void DemoApp::ColorfulPopScene::LoadMainScene()
-{
-    loadScene("MainScene");
 }
 
 void DemoApp::ColorfulPopScene::showView(const View view)

@@ -16,4 +16,5 @@
     <Scene Name="ColorfulPopScene"/>
     <Scene Name="NoteScene"/>
     <Scene Name="Y2KFuturismScene"/>
+    <Scene Name="SynthwaveScene"/>
 </Window>

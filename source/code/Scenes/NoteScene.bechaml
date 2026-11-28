@@ -105,7 +105,7 @@
             <Caret Colors={ 0.85, 0.85, 0.9 } BlinkTime=750.0/>
         </MultilineTextBox>
 
-        <Button Name="BackButton" Row=7 Column=7 SizingMode="FILL_X" Size={ 110.0, 36.0, 0.01 } OnClick=Scenes.MainScene>
+        <Button Name="BackButton" Row=7 Column=7 SizingMode="FILL_X" Size={ 110.0, 36.0, 0.01 } OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.NoteScene) }>
             <Text String="Back" FontFamily="Arial" FontSize=15.0 FontUnit="Points" Alignment="Center"/>
             <Background Colors:Enabled={ 0.2, 0.2, 0.25 } Colors:Hover={ 0.28, 0.28, 0.35 } Colors:Clicked={ 0.36, 0.36, 0.45 } FillType="Solid" CornerRadii={ 8.0, 8.0, 8.0, 8.0 }/>
             <Border Colors={ 0.35, 0.35, 0.45 } Width=1.0 CornerRadii={ 8.0, 8.0, 8.0, 8.0 }/>

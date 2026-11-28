@@ -27,10 +27,9 @@ namespace DemoApp
         void ShowMixedSample() override;
         void ShowRightToLeftSample() override;
         void ShowVerticalSample() override;
-        void LoadMainScene() override;
 
     private:
-        /// @brief The effects the effect buttons have switched on for the note's text, as bits of one mask.
+        /// @brief The effects the effect buttons have switched on for the note's text, as bits of one mask
         enum TextEffects : u32
         {
             NoTextEffects = 0,
@@ -41,7 +40,7 @@ namespace DemoApp
             TextOutline = 1 << 4
         };
 
-        /// @brief The texts the sample buttons put into the note, in the buttons' order.
+        /// @brief The texts the sample buttons put into the note, in the buttons' order
         enum class TextSample : u32
         {
             Effects, // the effects' names, as the note starts
@@ -53,20 +52,20 @@ namespace DemoApp
             Vertical // Japanese in columns from right to left, with vertical punctuation
         };
 
-        /// @brief Puts a sample into the note, and shows its button as the one that's on.
+        /// @brief Puts a sample into the note, and shows its button as the one that's on
         void showSample(const TextSample sample);
 
-        /// @brief The button that puts the sample into the note, or nullptr when it couldn't be built.
+        /// @brief The button that puts the sample into the note, or nullptr when it couldn't be built
         RetroFuturaGUI::Button* getSampleButton(const TextSample sample) const;
 
         /// @brief Returns a sample's text, in UTF-8.
         static std::string_view getSampleText(const TextSample sample);
 
         /// @brief Gives the note's text its colors in every state: opaque, see-through while the glass is on so the backdrop
-        ///        shows in the glyphs, or clear while the metal image is on so it shows alone.
+        ///        shows in the glyphs, or clear while the metal image is on so it shows alone
         void applyTextColors();
 
-        /// @brief Shows whether an effect button's effect is on: an accent background while it is.
+        /// @brief Shows whether an effect button's effect is on: an accent background while it is
         static void styleEffectButton(RetroFuturaGUI::Button* button, const bool isOn);
 
         //What the effect buttons have set on the note's text, and which sample it shows

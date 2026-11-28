@@ -33,6 +33,7 @@ scene:
 - ***Colorful Pop*** (a window featuring the [*Colorful Pop* aesthetic](https://aesthetics.fandom.com/wiki/Colorful_Pop))
 - ***Note***: A scene to tst text flow direction, unicode coverage and text styling effects.
 - ***Y2K Futurism***: A Scene featuring the [*Y2K Futurism* aesthetic](https://aesthetics.fandom.com/wiki/Y2K_Futurism) (WIP).
+- ***Synthwave***: A Scene featuring the Synthwave aesthetic, a flight through a wireframe valley toward a setting sun (WIP).
 - **Markup:** `source/code/Windows/MainWindow.bechaml`, `source/code/Scenes/*.bechaml`.
 
 

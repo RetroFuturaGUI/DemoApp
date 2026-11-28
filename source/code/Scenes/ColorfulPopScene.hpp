@@ -18,7 +18,6 @@ namespace DemoApp
         void ShowColor() override;
         void MoveBars() override;
         void PaintHair() override;
-        void LoadMainScene() override;
 
     private:
         /// @brief What the area shows

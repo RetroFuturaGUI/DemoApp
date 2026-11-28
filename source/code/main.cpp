@@ -1,5 +1,16 @@
 #include <config.hpp>
 #include "IncludeHelper.hpp"
+#include "FontManager.hpp"
+#include "UnicodeBlocks.hpp"
+#include <array>
+
+//The scripts the app shows, so a text takes their glyphs from its own font when it has them, as the Synthwave cassette's
+//Japanese titles do. Stands in for App Settings' <Charsets> until Roux generates them.
+static void addCharsets()
+{
+    static constexpr std::array<u32, 5> japanese { HiraganaFirst, KatakanaFirst, CJKSymbolsandPunctuationFirst, CJKUnifiedIdeographsFirst, HalfwidthandFullwidthFormsFirst };
+    RetroFuturaGUI::FontManager::AddCharset("Japanese", japanese);
+}
 
 #ifdef DYNLIB_MODE
 
@@ -26,6 +37,7 @@ extern "C" EXPORT_API void InitRetroFuturaGUI()
     PlatformBridge::RefreshPlatformBridge();
     RetroFuturaGUI::GlfwInit();
     RetroFuturaGUI::FontManager::Init();
+    addCharsets();
     windows.push_back(DemoApp::GeneratedWindow::Create<DemoApp::MainWindow>());
 }
 
@@ -176,6 +188,7 @@ extern "C" EXPORT_API bool OpenFileExplorer(const char* title, i32 width, i32 he
 
 i32 main()
 {
+    addCharsets();
     return DemoApp::Start();
 }
 

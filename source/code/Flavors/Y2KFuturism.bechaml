@@ -1,0 +1,47 @@
+<!-- The Y2K Futurism scene's looks: metal pipe frames on a deep blue, shared by its widgets. -->
+<Flavors>
+    <!-- A deep blue panel lit from its edges inside a frame of half transparent chrome bands over brushed metal, tiled since
+         it's seamless. -->
+    <Flavor Name="MetalFrame">
+        <Background Colors={ 0.04, 0.12, 0.32, 0.85 } FillType="Solid" CornerRadii={ 14.0, 14.0, 14.0, 14.0 }>
+            <InnerGlow Shown Colors=#3FD8FF Width=14.0/>
+        </Background>
+        <Border Colors={ #F2F4F880, #8A8F9C80, #D9DCE380, #5E637080 } FillType="LinearShift" GradientDegree=90.0 Width=8.0 CornerRadii={ 14.0, 14.0, 14.0, 14.0 }
+                Image=RetroFuturaGUI.Images.metal_radial128.png ImageFit="Repeat">
+            <DropShadow Shown Colors=#05081A Distance=6.0 Degree=-45.0 Blur=4.0/>
+        </Border>
+    </Flavor>
+
+    <!-- The panel of a frame that takes input, lighter while hovered and lighter still while pressed. -->
+    <Flavor Name="LitOnHover">
+        <Background Colors:Hover={ 0.07, 0.2, 0.48, 0.9 } Colors:Clicked={ 0.1, 0.3, 0.62, 0.95 }/>
+    </Flavor>
+
+    <!-- A glow around the frame that lights while hovered and flashes brighter and wider when clicked. -->
+    <Flavor Name="GlowOnHover">
+        <Border>
+            <Glow Shown Width=12.0 Colors:Enabled={ 0.25, 0.85, 1.0, 0.0 } Colors:Hover={ 0.25, 0.85, 1.0, 0.45 } Colors:Clicked={ 0.25, 0.85, 1.0, 0.45 }>
+                <Flash On="Clicked" Opacities={ 1.0, 0.0 } Widths={ 8.0, 0.0 } StartTime=60 EndTime=540/>
+            </Glow>
+        </Border>
+    </Flavor>
+
+    <!-- Something standing that leans back and forth around its own width while hovered, wherever it faces. -->
+    <Flavor Name="LeanOnHover">
+        <RotateX:Hover From=0.0 To=-15.0 Speed=30.0 Easing="EaseInOut" Alternate/>
+    </Flavor>
+
+    <!-- A mode's radio button: a round metal rim around a dark well, with a glow around the rim that lights while hovered and
+         flashes when clicked. Its dot and its label are each button's own. -->
+    <Flavor Name="ModeOption" Size={ 32.0, 32.0, 0.05 }>
+        <Background Colors:Enabled={ 0.02, 0.06, 0.18 } Colors:Hover={ 0.02, 0.06, 0.18 } Colors:Clicked={ 0.02, 0.06, 0.18 }
+                    CornerRadii={ 16.0, 16.0, 16.0, 16.0 }/>
+        <Border Colors:Enabled={ { 0.95, 0.96, 0.97 }, { 0.37, 0.39, 0.44 } } Colors:Hover={ { 0.95, 0.96, 0.97 }, { 0.37, 0.39, 0.44 } }
+                Colors:Clicked={ { 0.95, 0.96, 0.97 }, { 0.37, 0.39, 0.44 } } FillType="LinearShift" GradientDegree=90.0 Width=4.0
+                CornerRadii={ 16.0, 16.0, 16.0, 16.0 }>
+            <Glow Shown Width=6.0 Colors:Enabled={ 0.25, 0.85, 1.0, 0.0 } Colors:Hover={ 0.25, 0.85, 1.0, 0.45 } Colors:Clicked={ 0.25, 0.85, 1.0, 0.45 }>
+                <Flash On="Clicked" Opacities={ 1.0, 0.0 } Widths={ 4.0, 0.0 } StartTime=60 EndTime=540/>
+            </Glow>
+        </Border>
+    </Flavor>
+</Flavors>
