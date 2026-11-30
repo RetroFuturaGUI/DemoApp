@@ -24,8 +24,8 @@
     "clangd.path": "clangd",
     "clangd.arguments": [
         "--background-index",
-        "--compile-commands-dir=${workspaceFolder}/build/Windows-Debug",
-        "--query-driver=C:/Program Files/Microsoft Visual Studio/**/cl.exe"
+        "--compile-commands-dir=${workspaceFolder}/build/${env:RFG_CLANGD_BUILD}",
+        "--query-driver=C:/Program Files/Microsoft Visual Studio/**/cl.exe,/usr/bin/c++,/usr/bin/g++*,/usr/bin/clang++*"
     ],
     "clangd.enabled": true,
     "C_Cpp.intelliSenseEngine": "disabled",

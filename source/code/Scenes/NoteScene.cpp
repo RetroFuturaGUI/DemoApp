@@ -249,7 +249,8 @@ void DemoApp::NoteScene::styleEffectButton(RetroFuturaGUI::Button* button, const
     if(!button)
         return;
 
-    button->GetBackground().SetColors(std::array { isOn ? glm::vec4(0.25f, 0.45f, 0.85f, 1.0f) : glm::vec4(0.2f, 0.2f, 0.25f, 1.0f) }, RetroFuturaGUI::ColorState::Enabled);
-    button->GetBackground().SetColors(std::array { isOn ? glm::vec4(0.3f, 0.52f, 0.95f, 1.0f) : glm::vec4(0.28f, 0.28f, 0.35f, 1.0f) }, RetroFuturaGUI::ColorState::Hover);
-    button->GetBackground().SetColors(std::array { isOn ? glm::vec4(0.35f, 0.6f, 1.0f, 1.0f) : glm::vec4(0.36f, 0.36f, 0.45f, 1.0f) }, RetroFuturaGUI::ColorState::Clicked);
+    if(isOn)
+        button->AddFlavor("FlatDesignAccent");
+    else
+        button->RemoveFlavor("FlatDesignAccent"); //back to the Aesthetic's neutral button
 }

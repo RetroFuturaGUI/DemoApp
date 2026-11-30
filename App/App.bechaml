@@ -1,0 +1,5 @@
+<AppSettings>
+    <AppName>"DemoApp"</AppName>
+    <Renderers>{ "OpenGL" }</Renderers>
+    <Requires>{ }</Requires>
+</AppSettings>

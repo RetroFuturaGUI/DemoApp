@@ -65,7 +65,7 @@ namespace DemoApp
         ///        shows in the glyphs, or clear while the metal image is on so it shows alone
         void applyTextColors();
 
-        /// @brief Shows whether an effect button's effect is on: an accent background while it is
+        /// @brief Shows whether an effect button's effect is on. FlatDesign's accent while it is
         static void styleEffectButton(RetroFuturaGUI::Button* button, const bool isOn);
 
         //What the effect buttons have set on the note's text, and which sample it shows

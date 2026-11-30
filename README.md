@@ -28,7 +28,7 @@ You can install Roux as a VS Code extension by installing `Roux/dist/roux-vscpde
 
 ## The test app
 
-One window, ***MainWindow***, with a title bar (title, drag, minimize, maximize, close) and a main menu whose buttons load a
+One window, ***MainWindow***, in RetroFuturaGUI's *FlatDesign* Aesthetic, with a title bar (title, drag, minimize, maximize, close) and a main menu whose buttons load a
 scene:
 - ***Colorful Pop*** (a window featuring the [*Colorful Pop* aesthetic](https://aesthetics.fandom.com/wiki/Colorful_Pop))
 - ***Note***: A scene to tst text flow direction, unicode coverage and text styling effects.

@@ -1,38 +1,5 @@
-CompileFlags:
-  Add:
-    - -DWIN32
-    - -D_WIN32
-    - -D_WIN64
-    - -DTARGET_PLATFORM_WINDOWS
-    - -DUNICODE
-    - -D_UNICODE
-    - -D_DEBUG
-    - -std=c++latest
-    - -fms-compatibility
-    - -fms-extensions
-    - -I${workspaceFolder}/source
-    - -I${workspaceFolder}/source/code
-    - -I${workspaceFolder}/source/generated
-    - -I${workspaceFolder}/source/generated/impl
-    - -I${workspaceFolder}/RetroFuturaGUI/source
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Borders
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Fonts
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Mesh
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Widgets
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Widgets/Mechanisms
-    - -I${workspaceFolder}/RetroFuturaGUI/source/OpenGlHelpers
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Shapes
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Shaders
-    - -I${workspaceFolder}/RetroFuturaGUI/source/Types
-    - -I${workspaceFolder}/RetroFuturaGUI/PlatformBridge/source
-    - -I${workspaceFolder}/RetroFuturaGUI/PlatformBridge/source/Impl/Windows
-    - -I"C:/vcpkg/installed/x64-windows/include"
-    - -I${workspaceFolder}/build/x64-windows
-    - -I${workspaceFolder}/build/x64-windows/RetroFuturaGUI/PlatformBridge
-    - -I${workspaceFolder}/build/x64-windows/RetroFuturaGUI/Debug
-    - -I${workspaceFolder}/build/x64-windows/RetroFuturaGUI/PlatformBridge/Debug
-    - -I${workspaceFolder}/build/x64-windows/RetroFuturaGUI/RetroFuturaGUI.dir/Debug
-    - -I${workspaceFolder}/build/x64-windows/DemoApp.dir/Debug
-  CompilationDatabase: build/x64-windows
-  # Do not remove Linux defines here. If you switch to a Linux build, clangd
-  # should use the active compile database or a Linux-specific config instead.
+# clangd reads each file's flags from the compile_commands.json of the build folder that .vscode/settings.json names:
+# build/<RFG_CLANGD_BUILD>, Windows-Debug on Windows and Linux-Debug on Linux. Those already carry the platform's defines
+# (TARGET_PLATFORM_WINDOWS or TARGET_PLATFORM_LINUX), include folders and language standard, so nothing is added here:
+# flags added here would reach both platforms, as this working tree serves both.
+CompileFlags: {}
