@@ -1,0 +1,21 @@
+# DemoApp's Rust host: runs the app through its C interface (RetroFuturaGuiBinding.rs, which the build copies in from
+# RetroFuturaGUI/Resources/Bindings). On the desktop it's a program that loads DemoAppNative; on Android the app starts
+# first and calls the library's RetroFuturaGUI_HostMain (RetroFuturaGUI/cmake/AndroidHost.cmake builds it for Android)
+[package]
+name = "demoapp-host"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# libDemoAppHost.so on Android, the name the generated RetroFuturaGUI_AppMain opens
+name = "DemoAppHost"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "DemoApp"
+path = "src/main.rs"
+
+[dependencies]
+libloading = "0.8"

@@ -2,7 +2,7 @@
 <Window Name="MainWindow" Title="RetroFuturaGUI Test" Width=1280 Height=720 Perspective=900.0 Aesthetic=Aesthetics.FlatDesign>
     <!-- Its background and border are FlatDesign's, which its scenes cover with their own where they bring one.-->
 
-    <Scene Name="TitleBarScene" Start/>
+    <Scene Name="TitleBarScene" Start ExcludeOn={ "Android" }/> <!-- Android draws its own status bar, and an app there is never minimized or moved -->
     <Scene Name="MainScene" Start/>
     <Scene Name="ColorfulPopScene"/>
     <Scene Name="NoteScene"/>

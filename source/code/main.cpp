@@ -20,6 +20,8 @@ static void addCharsets()
 #include "MainWindow.hpp"
 #include "PlatformBridge.hpp"
 #include "RetroFuturaGuiInit.hpp"
+#include "RetroFuturaGuiStyles.hpp"
+#include "Styles.hpp"
 #include <memory>
 #include <span>
 #include <vector>
@@ -29,15 +31,23 @@ static std::vector<std::unique_ptr<DemoApp::GeneratedWindow>> windows {};
 
 extern "C" EXPORT_API void SetWorkingDirectory(const char* dir)
 {
+#if defined(TARGET_PLATFORM_ANDROID)
+    //The app's files lie where android_main unpacked them, wherever the host's code lies: the binding's folder is not theirs
+    static_cast<void>(dir);
+    PlatformBridge::Paths::SetWorkingDir(PlatformBridge::Paths::GetModuleFolder().c_str());
+#else
     PlatformBridge::Paths::SetWorkingDir(dir);
+#endif
 }
 
 extern "C" EXPORT_API void InitRetroFuturaGUI()
 {
     PlatformBridge::RefreshPlatformBridge();
-    RetroFuturaGUI::GlfwInit();
+    RetroFuturaGUI::PlatformInit();
     RetroFuturaGUI::FontManager::Init();
     addCharsets();
+    RetroFuturaGUI::RegisterStyles(); //the library's own flavors and Aesthetics, before the project's
+    DemoApp::RegisterStyles(); //every flavor, before any widget looks for one
     windows.push_back(DemoApp::GeneratedWindow::Create<DemoApp::MainWindow>());
 }
 
@@ -49,7 +59,8 @@ extern "C" EXPORT_API void Draw()
     while(!windows.empty())
         windows.pop_back();
 
-    RetroFuturaGUI::GlfwTerminate();
+    PlatformBridge::Input::Stop();
+    RetroFuturaGUI::PlatformTerminate();
 }
 
 extern "C" EXPORT_API void ConnectSlot(const char* id, RetroFuturaGUI::CallbackType callback, const i32 action, const bool async)

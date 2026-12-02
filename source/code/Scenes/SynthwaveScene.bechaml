@@ -1,5 +1,6 @@
 <!-- The Synthwave scene: a flight through a wireframe valley toward a setting sun. -->
-<Scene Name="SynthwaveScene" Title="Synthwave" OnLoad=Slots.SetUpCassette OnUpdate={ Slots.FitBackdrop, Slots.FollowPlayback }>
+<Scene Name="SynthwaveScene" Title="Synthwave" OnLoad={ Slots.SetUpCassette, Slots.FitToScreen } OnUpdate={ Slots.FitBackdrop, Slots.FollowPlayback }>
+    <Slot>void FitToScreen()</Slot>
     <Slot>void FitBackdrop()</Slot>
     <Slot>void SetUpCassette()</Slot>
     <Slot>void FollowPlayback()</Slot>
@@ -18,7 +19,7 @@
         <!-- Header: 80s chrome lettering. Polished silver, shaded by the chrome mask's bright sky, dark horizon and rising
              ground, in a cyan rim deepening to blue, with a blue glow around it like the scene's neon frames -->
         <Label Name="Title" Row=0 Column=0 ColSpan=4>
-            <Text String="SYNTHWAVE" FontFamily="Arial" FontSize=48.0 FontWeight="Black" Alignment="Left" Padding=24.0
+            <Text String="SYNTHWAVE" FontFamily="Arial" FontSize=24.0 FontWeight="Black" Alignment="Left" Padding=24.0
                   LetterSpacing=6.0 Colors={ #FFFFFF, #C9D0DA, #F4F6FA, #AAB3C0, #FFFFFF } FillType="LinearShift" GradientDegree=90.0
                   GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0
                   Mask=RetroFuturaGUI.Images.chrome_mask.png MaskMode="Shade">
@@ -32,8 +33,9 @@
              neon frames. The histogram shows the playing track's frequency bands, bass on the left, bound by the scene's code;
              they fall to nothing while it doesn't play. Open picks a track and plays it; Play, with nothing open yet, does what
              Open does. Play and Pause share a button, whose icon shows what a click does, swapped by the scene's code; Stop
-             goes back to the track's start. The cassette's reels turn while the track plays -->
-        <Lasagna Name="Controls" Row=2 Column=1 RowSpan=3 Rows={ 0.82, 0.18 } Columns=1 Layers=1>
+             goes back to the track's start. The cassette's reels turn while the track plays. Not on Android, which has
+             no histogram, and its buttons below the cassette (MobileTransport) -->
+        <Lasagna Name="Controls" Row=2 Column=1 RowSpan=3 Rows={ 0.82, 0.18 } Columns=1 Layers=1 ExcludeOn={ "Android" }>
             <Histogram Name="Spectrum" Row=0 Column=0 Padding=12.0 Type="F32" MinValue=0.0 MaxValue=1.0 BarInterstice=4.0 InnerPadding=10.0 Flavors={ Flavors.NeonFrame, Flavors.NeonBars }>
                 <Indicator Shown=False/>
                 <Graph Shown/>
@@ -46,6 +48,16 @@
                 <Button Name="PlayPauseButton" Row=0 Column=1 Padding=12.0 IconPath=Assets.Images.play.svg Flavors={ Flavors.NeonFrame } OnClick=Slots.PlayOrPause/>
                 <Button Name="StopButton" Row=0 Column=2 Padding=12.0 IconPath=Assets.Images.stop.svg Flavors={ Flavors.NeonFrame } OnClick=Slots.StopTrack/>
             </Lasagna>
+        </Lasagna>
+
+        <!-- Android's buttons in the footer below the cassette, as Controls' Transport has them on the desktop. They need names
+             of their own. The scene's code swaps the icon of whichever Play/Pause button the platform has -->
+        <Lasagna Name="MobileTransport" Row=6 Column=1 ColSpan=3 Rows=1 Columns=3 Layers=1 ExcludeOn={ "Desktop" }>
+            <Button Name="MobileOpenButton" Row=0 Column=0 Padding=8.0 Flavors={ Flavors.NeonFrame } OnClick=Slots.OpenTrack>
+                <Text String="Open" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+            </Button>
+            <Button Name="MobilePlayPauseButton" Row=0 Column=1 Padding=8.0 IconPath=Assets.Images.play.svg Flavors={ Flavors.NeonFrame } OnClick=Slots.PlayOrPause/>
+            <Button Name="MobileStopButton" Row=0 Column=2 Padding=8.0 IconPath=Assets.Images.stop.svg Flavors={ Flavors.NeonFrame } OnClick=Slots.StopTrack/>
         </Lasagna>
 
         <!-- Footer. -->

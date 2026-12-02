@@ -13,6 +13,7 @@ namespace DemoApp
         explicit ColorfulPopScene(RetroFuturaGUI::Window* parentWindow) : ColorfulPopScene_p(parentWindow) {}
 
     privateSlots:
+        void FitToScreen() override;
         void ShowText() override;
         void ShowBars() override;
         void ShowColor() override;

@@ -41,6 +41,33 @@ void DemoApp::SynthwaveScene::SetUpCassette()
     bindSpectrum();
 }
 
+void DemoApp::SynthwaveScene::fitCassetteToScreen()
+{
+#if defined(TARGET_PLATFORM_ANDROID)
+    if(!_backdrop)
+        return;
+
+    if(!_cassette)
+        return;
+
+    const RetroFuturaGUI::EnvironmentPlacement* placement { _backdrop->GetPlacement(_cassette->GetName()) };
+
+    if(!placement)
+        return;
+
+    //A phone's screen is narrow, so the cassette stands further from the eye: 2.05 units instead of 1, where it fills about
+    //85 % of the width. Its label follows it there, so both shrink alike. Still in front of the room's center, clear of the
+    //valley's floor
+    RetroFuturaGUI::EnvironmentPlacement fitted { *placement };
+    fitted._Position.z = 0.45f;
+    _backdrop->SetPlacement(_cassette->GetName(), fitted);
+
+    //Android has no controls beside the cassette, which sit below it there (MobileTransport), so it sways around the view's
+    //middle instead of the markup's 0.2 to the right of it. A motion on the same axis takes the markup's place
+    _cassette->MoveX(RetroFuturaGUI::MotionRun { ._From = -0.06f, ._To = 0.06f, ._Speed = 0.03f, ._RepeatCount = 0, ._Easing = RetroFuturaGUI::Easing::EaseInOut, ._Alternate = true });
+#endif
+}
+
 void DemoApp::SynthwaveScene::bindSpectrum()
 {
     if(!_spectrum)
@@ -300,10 +327,17 @@ void DemoApp::SynthwaveScene::turnReels(const bool isTurning)
 
 void DemoApp::SynthwaveScene::showPlayPause(const bool isPlaying)
 {
-    if(!_playPauseButton)
+    const std::string_view iconPath { isPlaying ? _pauseIconPath : _playIconPath };
+    showPlayPauseOn(_playPauseButton, iconPath);
+    showPlayPauseOn(_mobilePlayPauseButton, iconPath);
+}
+
+void DemoApp::SynthwaveScene::showPlayPauseOn(const RetroFuturaGUI::WidgetReference<RetroFuturaGUI::Button>& button, std::string_view iconPath)
+{
+    if(!button)
         return;
 
-    _playPauseButton->SetIconPath(isPlaying ? _pauseIconPath : _playIconPath);
+    button->SetIconPath(iconPath);
 }
 
 std::string DemoApp::SynthwaveScene::getStartPath() const
@@ -332,4 +366,24 @@ void DemoApp::SynthwaveScene::turnReel(const RetroFuturaGUI::ModelMeshReference&
     }
 
     reel->StopMotions();
+}
+
+void DemoApp::SynthwaveScene::FitToScreen()
+{
+    fitCassetteToScreen();
+    squareCorners();
+}
+
+void DemoApp::SynthwaveScene::squareCorners()
+{
+#if defined(TARGET_PLATFORM_ANDROID)
+    if(!_sky)
+        return;
+
+    if(!_distortion)
+        return;
+
+    _sky->GetBackground().SetCornerRadii(glm::vec4(0.0f));
+    _distortion->GetBackground().SetCornerRadii(glm::vec4(0.0f));
+#endif
 }

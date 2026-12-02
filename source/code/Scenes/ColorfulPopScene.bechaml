@@ -1,5 +1,6 @@
 <!-- The ColorfulPop scene: Inspired by the Coloful Pop Aesthetic as known as in several video games and Anime Intros/Outros -->
-<Scene Name="ColorfulPopScene" Title="Colorful Pop" OnLoad=Slots.ShowText OnUpdate=Slots.MoveBars>
+<Scene Name="ColorfulPopScene" Title="Colorful Pop" OnLoad={ Slots.ShowText, Slots.FitToScreen } OnUpdate=Slots.MoveBars>
+    <Slot>void FitToScreen()</Slot>
     <Slot>void ShowText()</Slot>
     <Slot>void ShowBars()</Slot>
     <Slot>void ShowColor()</Slot>

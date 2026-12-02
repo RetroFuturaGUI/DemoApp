@@ -9,7 +9,9 @@ message(STATUS "-- RetroFuturaGUI DemoApp CMake Configuration")
 message(STATUS "CMAKE_TOOLCHAIN_FILE: ${CMAKE_TOOLCHAIN_FILE}")
 
 if(NOT DEFINED TARGETPLATFORM)
-    if(WIN32)
+    if(ANDROID)
+        set(TARGETPLATFORM "${ANDROID_ABI}-android" CACHE STRING "Target platform for the build")
+    elseif(WIN32)
         set(TARGETPLATFORM "x64-Windows" CACHE STRING "Target platform for the build")
     else()
         set(TARGETPLATFORM "x64-Linux" CACHE STRING "Target platform for the build")
@@ -28,7 +30,15 @@ if(MSVC)
 endif()
 
 # >>> Roux: target. Rewritten on every Generate. The files come from source/code/ and source/generated/
-if(ROUX_DYNLIB)
+if(ANDROID)
+    # Android loads the app as a library (libDemoApp.so), which the APK holds (assets region). A binding's
+    # host loads it by the name it has on the desktop: libDemoAppNative.so
+    add_library("DemoApp" SHARED ${ROUX_SOURCES})
+
+    if(ROUX_DYNLIB)
+        set_target_properties("DemoApp" PROPERTIES OUTPUT_NAME "DemoAppNative")
+    endif()
+elseif(ROUX_DYNLIB)
     add_library("DemoApp" SHARED ${ROUX_SOURCES})
     set_target_properties("DemoApp" PROPERTIES OUTPUT_NAME "DemoAppNative")
 else()
@@ -58,6 +68,8 @@ elseif(TARGETPLATFORM_LOWER STREQUAL "x64-windows")
         $<$<CONFIG:Debug>:_DEBUG>
         $<$<CONFIG:Release>:NDEBUG>
     )
+elseif(ANDROID)
+    target_compile_definitions(DemoApp PRIVATE TARGET_PLATFORM_ANDROID)
 else()
     message(WARNING "Unknown TARGETPLATFORM '${TARGETPLATFORM}'. clangd will not get platform-specific defines.")
 endif()
@@ -70,7 +82,14 @@ target_link_libraries("DemoApp" PRIVATE "RetroFuturaGUI")
 # <<< Roux
 
 # >>> Roux: assets. Rewritten on every Generate. The asset folders are listed in Project.bechaml.
-# Copied on every build, after the program, so a changed asset or shader arrives even when the program isn't rebuilt
+# Copied on every build, after the program, so a changed asset or shader arrives even when the program isn't rebuilt.
+# Next to the program, or on Android into the folder the APK's assets are packed from
+if(ANDROID)
+    set(ROUX_ASSETS_FOLDER "${CMAKE_BINARY_DIR}/apk/assets")
+else()
+    set(ROUX_ASSETS_FOLDER "$<TARGET_FILE_DIR:DemoApp>")
+endif()
+
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.26)
     set(ROUX_COPY_DIRECTORY copy_directory_if_different)
 else()
@@ -80,19 +99,39 @@ endif()
 add_custom_target("DemoAppAssets" ALL
     COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
         "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/source/Shaders/ShaderSource"
-        "$<TARGET_FILE_DIR:DemoApp>/ShaderSource"
+        "${ROUX_ASSETS_FOLDER}/ShaderSource"
     COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
         "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/Resources"
-        "$<TARGET_FILE_DIR:DemoApp>/Resources"
+        "${ROUX_ASSETS_FOLDER}/Resources"
     COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
         "${CMAKE_CURRENT_SOURCE_DIR}/Resources"
-        "$<TARGET_FILE_DIR:DemoApp>/Assets"
+        "${ROUX_ASSETS_FOLDER}/Assets"
     VERBATIM
 )
 add_dependencies("DemoAppAssets" "DemoApp")
+
+# the library and the assets packed into a signed APK, and a target that installs and starts it
+if(ANDROID)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/AndroidPackage.cmake")
+    set(ROUX_APK_DEPENDS "DemoAppAssets")
+    set(ROUX_APK_LIBRARIES "")
+
+    # A binding's host goes in too: CPython and the scripts, or the host's own library built for Android
+    if(ROUX_DYNLIB AND LANG)
+        include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/AndroidHost.cmake")
+        rfg_android_host("DemoApp" LANGUAGE "${LANG}" CODE "${CMAKE_CURRENT_SOURCE_DIR}/source/code" ASSETS "${ROUX_ASSETS_FOLDER}" NAME "DemoAppHost")
+        list(APPEND ROUX_APK_DEPENDS ${RFG_ANDROID_HOST_TARGET})
+        list(APPEND ROUX_APK_LIBRARIES ${RFG_ANDROID_HOST_LIBRARIES})
+    endif()
+
+    rfg_add_apk("DemoApp" ASSETS "${ROUX_ASSETS_FOLDER}" DEPENDS ${ROUX_APK_DEPENDS} LIBRARIES ${ROUX_APK_LIBRARIES} IDENTIFIER "com.retrofuturagui.demoapp" LABEL "DemoApp" VERSION "0.1.0")
+endif()
 # <<< Roux
 
-if(LANG MATCHES "CSharp")
+# The desktop's binding hosts, built after the library. Android packs its host into the APK instead (Roux's assets region)
+if(ANDROID)
+    # Nothing here
+elseif(LANG MATCHES "CSharp")
     add_custom_command(TARGET DemoApp
         COMMAND ${CMAKE_COMMAND} -E copy
         "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/Resources/Bindings/RetroFuturaGuiBinding.cs"
@@ -118,12 +157,12 @@ LANG MATCHES "Rust")
         add_custom_command(TARGET DemoApp
         COMMAND ${CMAKE_COMMAND} -E copy
         "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/Resources/Bindings/RetroFuturaGuiBinding.rs"
-        "${CMAKE_CURRENT_SOURCE_DIR}/source/code/RustProject/RetroFuturaGuiBinding.rs"
+        "${CMAKE_CURRENT_SOURCE_DIR}/source/code/RustProject/src/RetroFuturaGuiBinding.rs"
         COMMENT "Copying binding file"
     )
 
     add_custom_command(TARGET DemoApp POST_BUILD
-        COMMAND cargo build --manifest-path "${CMAKE_CURRENT_SOURCE_DIR}/source/code/RustProject/Cargo.toml" --debug
+        COMMAND cargo build --manifest-path "${CMAKE_CURRENT_SOURCE_DIR}/source/code/RustProject/Cargo.toml"
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/source/code/RustProject"
         COMMENT "Building Rust project after DLL..."
 )

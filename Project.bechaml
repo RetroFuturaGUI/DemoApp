@@ -1,9 +1,9 @@
 <Project>
     <Name>"DemoApp"</Name>
-    <Identifier>""</Identifier>
+    <Identifier>"com.retrofuturagui.demoapp"</Identifier>
     <Version>"0.1.0"</Version>
     <CMakeVersion>"3.16"</CMakeVersion>
-    <Platforms>{ "Windows", "Linux" }</Platforms>
+    <Platforms>{ "Windows", "Linux", "Android" }</Platforms>
 
     <Windows>
         <Language Name="C++" Standard="23"/>
@@ -15,6 +15,11 @@
         <Compiler>"GCC"</Compiler>
         <CompilerFlags>{ "Wall", "Wextra", "Werror" }</CompilerFlags>
     </Linux>
+    <Android>
+        <Language Name="Rust" Standard="2024"/>
+        <Compiler>"Clang"</Compiler>
+        <CompilerFlags>{ "Wall", "Wextra", "Werror" }</CompilerFlags>
+    </Android>
     <AllowNonRoyaltyFreeCodecs>False</AllowNonRoyaltyFreeCodecs>
     <Features>{ "Video", "Audio", "TrackerModules", "Models" }</Features>
     <AppSettings>"App/App.bechaml"</AppSettings>

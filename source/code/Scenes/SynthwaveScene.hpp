@@ -16,6 +16,8 @@ namespace DemoApp
         explicit SynthwaveScene(RetroFuturaGUI::Window* parentWindow) : SynthwaveScene_p(parentWindow) {}
 
     privateSlots:
+        void FitToScreen() override;
+
         /// @brief Keeps the backdrop looking the same at any window size
         void FitBackdrop() override;
 
@@ -84,6 +86,13 @@ namespace DemoApp
         /// @brief Turns both reels, or holds them where they are
         void turnReels(const bool isTurning);
 
+        /// @brief On Android, has the cassette sway around the view's middle, further from the eye so it fits a phone's narrow
+        ///        screen. The controls beside it on the desktop lie below it there
+        void fitCassetteToScreen();
+
+        /// @brief On Android, squares the corners that follow the window's, which the whole screen doesn't round
+        void squareCorners();
+
         /// @brief Shows the pause icon on the Play/Pause button while the track plays, the play icon otherwise
         void showPlayPause(const bool isPlaying);
 
@@ -92,6 +101,9 @@ namespace DemoApp
 
         /// @brief Turns a reel, or holds it where it is. The markup gives it its turn
         static void turnReel(const RetroFuturaGUI::ModelMeshReference& reel, const bool isTurning);
+
+        /// @brief Gives one Play/Pause button its icon. Each platform has one of them. Controls' on the desktop, MobileTransport's on Android
+        static void showPlayPauseOn(const RetroFuturaGUI::WidgetReference<RetroFuturaGUI::Button>& button, std::string_view iconPath);
 
         static constexpr f32 _eyeDistance { 2.5f }; //in the backdrop's units. The markup's depths count on it
 

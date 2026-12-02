@@ -17,7 +17,8 @@
             <Text String="Synthwave"/>
         </Button>
 
-        <!-- RetroFuturaGUI's ColorSetup to try it -->
+        <!-- RetroFuturaGUI's ColorSetup to try it
         <Prefab:ColorSetup Name="Colors" Row=1 Column=2 RowSpan=4 Padding=12.0/>
+        -->
     </Lasagna>
 </Scene>

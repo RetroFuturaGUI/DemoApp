@@ -12,7 +12,7 @@ DemoApp::MainWindow::MainWindow()
     RetroFuturaGUI::FontManager::AddCharset("ChineseExtensionG", std::array { CJKUnifiedIdeographsExtensionGFirst }); //𰻝
     RetroFuturaGUI::FontManager::AddCharset("Emoji", std::array { MiscellaneousSymbolsFirst, EnclosedAlphanumericSupplementFirst, DingbatsFirst, EmoticonsFirst, MiscellaneousSymbolsAndPictographsFirst, TransportAndMapSymbolsFirst, SupplementalSymbolsandPictographsFirst, SymbolsandPictographsExtendedAFirst }); //☕ ❤ 🇫🇮 😀 🚀
 
-#if defined(TARGET_PLATFORM_LINUX)
+#if defined(TARGET_PLATFORM_LINUX) || defined(TARGET_PLATFORM_ANDROID) //Android has the same Noto fonts
     RetroFuturaGUI::FontManager::SetCharsetFont("Japanese", "Noto Sans CJK JP");
     RetroFuturaGUI::FontManager::SetCharsetFont("Thai", "Noto Sans Thai");
     RetroFuturaGUI::FontManager::SetCharsetFont("ChineseExtensionG", "Noto Sans CJK JP"); //recent Noto Sans CJK has 𰻝

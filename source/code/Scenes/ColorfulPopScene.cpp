@@ -68,3 +68,15 @@ void DemoApp::ColorfulPopScene::showView(const View view)
     _rootLasagna->ShowWidget("Bars", View::Bars == view);
     _rootLasagna->ShowWidget("Picker", View::Color == view);
 }
+
+void DemoApp::ColorfulPopScene::FitToScreen()
+{
+#if defined(TARGET_PLATFORM_ANDROID)
+    RetroFuturaGUI::Scene* scene { GetScene() };
+
+    if(!scene)
+        return;
+
+    scene->GetBackground().SetCornerRadii(glm::vec4(0.0f));
+#endif
+}
