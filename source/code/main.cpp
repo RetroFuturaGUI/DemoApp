@@ -51,16 +51,29 @@ extern "C" EXPORT_API void InitRetroFuturaGUI()
     windows.push_back(DemoApp::GeneratedWindow::Create<DemoApp::MainWindow>());
 }
 
-extern "C" EXPORT_API void Draw()
+//Runs one frame, for a host that runs the frames itself and does its own work between them (Goose). false, running none,
+//once the start window closed: Terminate comes next
+extern "C" EXPORT_API bool RunFrame()
 {
-    DemoApp::GeneratedWindow::RunFrames(windows);
+    return DemoApp::GeneratedWindow::RunFrame(windows);
+}
 
+//Ends the app after its last frame
+extern "C" EXPORT_API void Terminate()
+{
     //The windows go while their contexts exist, the start window last; left to the library's unloading, they crash it
     while(!windows.empty())
         windows.pop_back();
 
     PlatformBridge::Input::Stop();
     RetroFuturaGUI::PlatformTerminate();
+}
+
+//Runs the frames until the start window closes, then ends the app
+extern "C" EXPORT_API void Draw()
+{
+    DemoApp::GeneratedWindow::RunFrames(windows);
+    Terminate();
 }
 
 extern "C" EXPORT_API void ConnectSlot(const char* id, RetroFuturaGUI::CallbackType callback, const i32 action, const bool async)
@@ -71,6 +84,34 @@ extern "C" EXPORT_API void ConnectSlot(const char* id, RetroFuturaGUI::CallbackT
 extern "C" EXPORT_API void DisconnectSlot(const char* id, RetroFuturaGUI::CallbackType callback, const i32 action)
 {
     RetroFuturaGUI::DynamicLibWidgetManager::DisconnectSlot(id, callback, action);
+}
+
+//A signal queues an event number in place of calling back, for a host that takes them with PollEvent between frames
+extern "C" EXPORT_API void ConnectEvent(const char* id, const i32 action, const i32 eventNumber)
+{
+    RetroFuturaGUI::DynamicLibWidgetManager::ConnectEvent(id, action, eventNumber);
+}
+
+extern "C" EXPORT_API void DisconnectEvent(const char* id, const i32 action, const i32 eventNumber)
+{
+    RetroFuturaGUI::DynamicLibWidgetManager::DisconnectEvent(id, action, eventNumber);
+}
+
+//A scene's loads queue an event number, so a host sets up the widgets each load makes anew
+extern "C" EXPORT_API void ConnectSceneEvent(const char* sceneName, const i32 eventNumber)
+{
+    RetroFuturaGUI::DynamicLibWidgetManager::ConnectSceneEvent(sceneName, eventNumber);
+}
+
+extern "C" EXPORT_API void DisconnectSceneEvent(const char* sceneName, const i32 eventNumber)
+{
+    RetroFuturaGUI::DynamicLibWidgetManager::DisconnectSceneEvent(sceneName, eventNumber);
+}
+
+//The oldest queued event number, or -1 when none is queued
+extern "C" EXPORT_API i32 PollEvent()
+{
+    return RetroFuturaGUI::DynamicLibWidgetManager::PollEvent();
 }
 
 extern "C" EXPORT_API void SetRotation(const char* id, f32 x, f32 y, f32 z)

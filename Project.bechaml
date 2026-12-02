@@ -6,17 +6,17 @@
     <Platforms>{ "Windows", "Linux", "Android" }</Platforms>
 
     <Windows>
-        <Language Name="C++" Standard="23"/>
+        <Language Name="Goose" Standard="latest"/>
         <Compiler>"MSVC"</Compiler>
         <CompilerFlags>{ "Wall", "Werror" }</CompilerFlags>
     </Windows>
     <Linux>
-        <Language Name="C++" Standard="23"/>
+        <Language Name="Goose" Standard="latest"/>
         <Compiler>"GCC"</Compiler>
         <CompilerFlags>{ "Wall", "Wextra", "Werror" }</CompilerFlags>
     </Linux>
     <Android>
-        <Language Name="Rust" Standard="2024"/>
+        <Language Name="Goose" Standard="latest"/>
         <Compiler>"Clang"</Compiler>
         <CompilerFlags>{ "Wall", "Wextra", "Werror" }</CompilerFlags>
     </Android>

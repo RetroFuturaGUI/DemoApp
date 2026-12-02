@@ -9,5 +9,7 @@ namespace DemoApp
         explicit MainScene(RetroFuturaGUI::Window* parentWindow) : MainScene_p(parentWindow) {}
 
     privateSlots:
+        /// @brief Fills the ScrollViews the platform has with the buttons that load the featured scenes
+        void AddSceneButtons() override;
     };
 }

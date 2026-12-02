@@ -6,6 +6,7 @@
     <Scene Name="MainScene" Start/>
     <Scene Name="ColorfulPopScene"/>
     <Scene Name="NoteScene"/>
+    <Scene Name="TestScene"/>
     <Scene Name="Y2KFuturismScene"/>
     <Scene Name="SynthwaveScene"/>
 </Window>

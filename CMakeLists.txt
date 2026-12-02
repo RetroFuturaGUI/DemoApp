@@ -31,7 +31,7 @@ endif()
 
 # >>> Roux: target. Rewritten on every Generate. The files come from source/code/ and source/generated/
 if(ANDROID)
-    # Android loads the app as a library (libDemoApp.so), which the APK holds (assets region). A binding's
+    # Android loads the app as a library: libDemoApp.so, which the APK holds (assets region). A binding's
     # host loads it by the name it has on the desktop: libDemoAppNative.so
     add_library("DemoApp" SHARED ${ROUX_SOURCES})
 
@@ -110,7 +110,7 @@ add_custom_target("DemoAppAssets" ALL
 )
 add_dependencies("DemoAppAssets" "DemoApp")
 
-# the library and the assets packed into a signed APK, and a target that installs and starts it
+# Android: the library and the assets packed into a signed APK, and a target that installs and starts it
 if(ANDROID)
     include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/AndroidPackage.cmake")
     set(ROUX_APK_DEPENDS "DemoAppAssets")
@@ -178,4 +178,8 @@ elseif(LANG MATCHES "Python")
         "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/Resources/Bindings/RetroFuturaGuiBinding.py"
         "${CMAKE_CURRENT_SOURCE_DIR}/source/code/Python/RetroFuturaGuiBinding.py"
     )
+elseif(LANG MATCHES "Goose")
+    # goose compiles GooseProject to C, built into the DemoAppHost program beside the library. Start that to run the app
+    include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/GooseHost.cmake")
+    rfg_goose_host("DemoApp" CODE "${CMAKE_CURRENT_SOURCE_DIR}/source/code" NAME "DemoAppHost")
 endif()

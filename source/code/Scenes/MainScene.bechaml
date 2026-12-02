@@ -1,24 +1,13 @@
-<!-- The main menu: navigation to all featured scenes, in RetroFuturaGUI's FlatDesign Aesthetic -->
-<Scene Name="MainScene" Aesthetic=Aesthetics.FlatDesign>
-    <Lasagna Name="RootLasagna" Rows=6 Columns=3 Layers=1>
-        <Button Name="ColorfulPopButton" Row=1 Column=1 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.ColorfulPopScene), Slots.UnloadScene(Scenes.MainScene) }>
-            <Text String="ColorfulPop"/>
-        </Button>
+<!-- The main menu: navigation to all featured scenes, in RetroFuturaGUI's FlatDesign Aesthetic. The scenes that show an
+     Aesthetic are in one ScrollView, the rest in another: side by side on the desktop, one above the other on Android.
+     The scene's code adds their buttons (AddSceneButtons), as Roux can't write a ScrollView's widgets yet -->
+<Scene Name="MainScene" Aesthetic=Aesthetics.FlatDesign OnLoad=Slots.AddSceneButtons>
+    <Slot>void AddSceneButtons()</Slot>
 
-        <Button Name="NoteButton" Row=2 Column=1 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.NoteScene), Slots.UnloadScene(Scenes.MainScene) }>
-            <Text String="Note"/>
-        </Button>
-
-        <Button Name="Y2KFuturismButton" Row=3 Column=1 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.Y2KFuturismScene), Slots.UnloadScene(Scenes.MainScene) }>
-            <Text String="Y2K Futurism"/>
-        </Button>
-
-        <Button Name="SynthwaveButton" Row=4 Column=1 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.SynthwaveScene), Slots.UnloadScene(Scenes.MainScene) }>
-            <Text String="Synthwave"/>
-        </Button>
-
-        <!-- RetroFuturaGUI's ColorSetup to try it
-        <Prefab:ColorSetup Name="Colors" Row=1 Column=2 RowSpan=4 Padding=12.0/>
-        -->
+    <Lasagna Name="RootLasagna" Rows={ 0.05, 0.425, 0.05, 0.425, 0.05 } Columns={ 0.05, 0.425, 0.05, 0.425, 0.05 } Layers=1>
+        <ScrollView Name="AestheticsScrollView" Row=1 Column=1 RowSpan=3 ExcludeOn={ "Android" }/>
+        <ScrollView Name="OtherScrollView" Row=1 Column=3 RowSpan=3 ExcludeOn={ "Android" }/>
+        <ScrollView Name="MobileAestheticsScrollView" Row=1 Column=1 ColSpan=3 ExcludeOn={ "Desktop" }/>
+        <ScrollView Name="MobileOtherScrollView" Row=3 Column=1 ColSpan=3 ExcludeOn={ "Desktop" }/>
     </Lasagna>
 </Scene>

@@ -68,13 +68,17 @@
                   SizingMode="FILL" Padding=-20.0 ImageFit="Stretch"/>
 
         <Button Name="TextButton" Row=1 Column=5 SizingMode="FIXED" Size={ 380.0, 88.0, 0.01 } RotateY=-20.0 OnClick=Slots.ShowText>
+            <ScaleX:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleX:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
             <Background Colors:Enabled={ #5CE1FF, #22C7F0, #2E6BFF } Colors:Hover={ #7FE8FF, #3FD0F5, #4A80FF } Colors:Clicked={ #22C7F0, #1A9FD0, #2050D0 }
                         FillType="LinearShift" GradientDegree=0.0 Skew=12.0
                         RasterPattern="Dotted" PrimaryRasterColor={ 0.07, 0.07, 0.07, 0.7 } RasterSpacing=4.0 RasterDegree=30.0
                         PrimaryRasterWidthTransfer={ 0.0, 0.0, 0.0, 1.5, 4.0, 7.0, 9.0 } RasterAnimationSpeed:Hover=-24.0 RasterAnimationSpeed:Clicked=-24.0>
                 <DropShadow Shown Colors=#111111 Distance=9.0 Degree=-45.0 Blur=0.0/>
             </Background>
-            <Border Colors=#111111 Width=4.0 Skew=12.0/>
+            <Border Colors:Enabled=#111111 Colors:Hover=#111111 Colors:Clicked=#111111 Width=4.0 Skew=12.0/>
             <Text String="TEXT" FontFamily="Rounded Mplus 1c" FontSize=32.0 FontWeight="Black" Alignment="Center" Colors=#FFFFFF>
                 <Outline Colors=#111111 Width=3.0/>
                 <DropShadow Shown Colors=#111111 Distance=4.0 Degree=-45.0 Blur=0.0/>
@@ -82,13 +86,17 @@
         </Button>
 
         <Button Name="BarsButton" Row=2 Column=5 SizingMode="FIXED" Size={ 380.0, 88.0, 0.01 } RotateY=-20.0 OnClick=Slots.ShowBars>
+            <ScaleX:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleX:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
             <Background Colors:Enabled={ #FFFFFF, #F2F2F7, #DADAE6 } Colors:Hover={ #FFFFFF, #FFFFFF, #E8E8F2 } Colors:Clicked={ #E0E0EA, #D0D0DD, #BCBCCC }
                         FillType="LinearShift" GradientDegree=0.0 Skew=12.0
                         RasterPattern="Dotted" PrimaryRasterColor={ 0.07, 0.07, 0.07, 0.7 } RasterSpacing=4.0 RasterDegree=30.0
                         PrimaryRasterWidthTransfer={ 0.0, 0.0, 0.0, 1.5, 4.0, 7.0, 9.0 } RasterAnimationSpeed:Hover=-24.0 RasterAnimationSpeed:Clicked=-24.0>
                 <DropShadow Shown Colors=#111111 Distance=9.0 Degree=-45.0 Blur=0.0/>
             </Background>
-            <Border Colors=#111111 Width=4.0 Skew=12.0/>
+            <Border Colors:Enabled=#111111 Colors:Hover=#111111 Colors:Clicked=#111111 Width=4.0 Skew=12.0/>
             <Text String="HISTOGRAM" FontFamily="Rounded Mplus 1c" FontSize=32.0 FontWeight="Black" Alignment="Center" Colors=#FFFFFF>
                 <Outline Colors=#111111 Width=3.0/>
                 <DropShadow Shown Colors=#111111 Distance=4.0 Degree=-45.0 Blur=0.0/>
@@ -96,13 +104,17 @@
         </Button>
 
         <Button Name="ColorButton" Row=3 Column=5 SizingMode="FIXED" Size={ 380.0, 88.0, 0.01 } RotateY=-20.0 OnClick=Slots.ShowColor>
+            <ScaleX:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleX:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
             <Background Colors:Enabled={ #FFE45C, #FFD21F, #FF9F1C } Colors:Hover={ #FFEC85, #FFDB4D, #FFB347 } Colors:Clicked={ #FFD21F, #F0B800, #E08800 }
                         FillType="LinearShift" GradientDegree=0.0 Skew=12.0
                         RasterPattern="Dotted" PrimaryRasterColor={ 0.07, 0.07, 0.07, 0.7 } RasterSpacing=4.0 RasterDegree=30.0
                         PrimaryRasterWidthTransfer={ 0.0, 0.0, 0.0, 1.5, 4.0, 7.0, 9.0 } RasterAnimationSpeed:Hover=-24.0 RasterAnimationSpeed:Clicked=-24.0>
                 <DropShadow Shown Colors=#111111 Distance=9.0 Degree=-45.0 Blur=0.0/>
             </Background>
-            <Border Colors=#111111 Width=4.0 Skew=12.0/>
+            <Border Colors:Enabled=#111111 Colors:Hover=#111111 Colors:Clicked=#111111 Width=4.0 Skew=12.0/>
             <Text String="COLOR" FontFamily="Rounded Mplus 1c" FontSize=32.0 FontWeight="Black" Alignment="Center" Colors=#FFFFFF>
                 <Outline Colors=#111111 Width=3.0/>
                 <DropShadow Shown Colors=#111111 Distance=4.0 Degree=-45.0 Blur=0.0/>
@@ -110,13 +122,17 @@
         </Button>
 
         <Button Name="MenuButton" Row=4 Column=5 SizingMode="FIXED" Size={ 380.0, 88.0, 0.01 } RotateY=-20.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ColorfulPopScene) }>
+            <ScaleX:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Hover From=1.0 To=1.08 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleX:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
+            <ScaleY:Clicked From=1.04 To=1.12 Speed=0.8 Easing="EaseOut" Repeat=1/>
             <Background Colors:Enabled={ #FF62B8, #FF2E9A, #C21DFF } Colors:Hover={ #FF85C8, #FF4FAD, #D04AFF } Colors:Clicked={ #FF2E9A, #E0157F, #A010E0 }
                         FillType="LinearShift" GradientDegree=0.0 Skew=12.0
                         RasterPattern="Dotted" PrimaryRasterColor={ 0.07, 0.07, 0.07, 0.7 } RasterSpacing=4.0 RasterDegree=30.0
                         PrimaryRasterWidthTransfer={ 0.0, 0.0, 0.0, 1.5, 4.0, 7.0, 9.0 } RasterAnimationSpeed:Hover=-24.0 RasterAnimationSpeed:Clicked=-24.0>
                 <DropShadow Shown Colors=#111111 Distance=9.0 Degree=-45.0 Blur=0.0/>
             </Background>
-            <Border Colors=#111111 Width=4.0 Skew=12.0/>
+            <Border Colors:Enabled=#111111 Colors:Hover=#111111 Colors:Clicked=#111111 Width=4.0 Skew=12.0/>
             <Text String="MAIN MENU" FontFamily="Rounded Mplus 1c" FontSize=32.0 FontWeight="Black" Alignment="Center" Colors=#FFFFFF>
                 <Outline Colors=#111111 Width=3.0/>
                 <DropShadow Shown Colors=#111111 Distance=4.0 Degree=-45.0 Blur=0.0/>
