@@ -1,0 +1,28 @@
+<!-- The widget shape test -->
+<Scene Name="ShapeScene" Title="Widget shapes" OnLoad=Slots.SetUp OnUpdate=Slots.FollowOrientation>
+    <Slot>void SetUp()</Slot>
+    <Slot>void FollowOrientation()</Slot>
+
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.02, 0.0001, 0.9599, 0.0001, 0.02 }
+             Columns={ 0.02, 0.57594, 0.0001, 0.38396, 0.02 }
+             Layers=2>
+
+        <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.6, 0.2, 0.2 } Columns={ 0.5, 0.5 } Layers=1>
+            <Button Name="ShapeButton" Row=0 Column=0 ColSpan=2 Padding=36.0>
+                <Text String="Shape" FontSize=32.0 FontUnit="Points" Alignment="Center"/>
+            </Button>
+            <CheckBox Name="ShapeCheckBox" Row=1 Column=0 Padding=18.0 Value=True/>
+            <Slider Name="ShapeSlider" Row=1 Column=1 Padding=18.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.4/>
+            <ComboBox Name="ShapeComboBox" Row=2 Column=0 Padding=18.0 Items={ "First", "Second", "Third" }/>
+            <ProgressBar Name="ShapeProgressBar" Row=2 Column=1 Padding=18.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.65/>
+        </Lasagna>
+
+        <!-- The page choice goes into row 0, column 0 and the pages into row 1, both added by the code -->
+        <Lasagna Name="Controls" Row=2 Column=2 RowSpan=2 ColSpan=2 Layer=1 Padding=6.0 Rows={ 0.07, 0.93 } Columns={ 0.7, 0.3 } Layers=1>
+            <Button Name="BackButton" Row=0 Column=1 Padding=3.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ShapeScene) }>
+                <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+            </Button>
+        </Lasagna>
+    </Lasagna>
+</Scene>
