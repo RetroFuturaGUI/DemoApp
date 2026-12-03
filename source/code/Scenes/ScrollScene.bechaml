@@ -1,0 +1,37 @@
+<!-- The scroll view test -->
+<Scene Name="ScrollScene" Title="Scroll views" OnLoad=Slots.SetUp OnUpdate=Slots.Tick>
+    <Slot>void SetUp()</Slot>
+    <Slot>void Tick()</Slot>
+    <Slot>void ScrollFromXBar()</Slot>
+    <Slot>void ScrollFromYBar()</Slot>
+    <Slot>void ScrollFromZBar()</Slot>
+
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.02, 0.0001, 0.9599, 0.0001, 0.02 }
+             Columns={ 0.02, 0.62393, 0.0001, 0.33597, 0.02 }
+             Layers=2>
+
+        <!-- The view in the middle, the read-out above it; Z's bar on the left, Y's on the right, X's below -->
+        <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.07, 0.86, 0.07 } Columns={ 0.06, 0.88, 0.06 } Layers=1>
+            <Label Name="ZBarLabel" Row=0 Column=0>
+                <Text String="Z" FontSize=13.0 FontUnit="Points" Alignment="Center"/>
+            </Label>
+            <Label Name="PositionLabel" Row=0 Column=1>
+                <Text String="" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Slider Name="ZBar" Row=1 Column=0 Padding=4.0 Orientation="Vertical" TrackDirection="Inverted" Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0 OnValueChanged=Slots.ScrollFromZBar/>
+            <ScrollView Name="Viewport" Row=1 Column=1 SizingMode="FILL_XY" Padding=4.0>
+                <Border Width=1.0 Colors=#5D6D7E/>
+            </ScrollView>
+            <Slider Name="YBar" Row=1 Column=2 Padding=4.0 Orientation="Vertical" TrackDirection="Inverted" Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0 OnValueChanged=Slots.ScrollFromYBar/>
+            <Slider Name="XBar" Row=2 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0 OnValueChanged=Slots.ScrollFromXBar/>
+        </Lasagna>
+
+        <!-- The page choice goes into row 0, column 0 and the pages into row 1, both added by the code -->
+        <Lasagna Name="Controls" Row=2 Column=2 RowSpan=2 ColSpan=2 Layer=1 Padding=6.0 Rows={ 0.07, 0.93 } Columns={ 0.7, 0.3 } Layers=1>
+            <Button Name="BackButton" Row=0 Column=1 Padding=3.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ScrollScene) }>
+                <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+            </Button>
+        </Lasagna>
+    </Lasagna>
+</Scene>

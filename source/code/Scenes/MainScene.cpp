@@ -26,7 +26,12 @@ namespace
     //The rest.
     constexpr std::array OtherSceneButtons
     {
-        SceneButton { ._Name = "NoteButton", ._Scene = "NoteScene", ._Label = "Note" },
+        SceneButton { ._Name = "TextButton", ._Scene = "TextScene", ._Label = "Text" },
+        SceneButton { ._Name = "ShapeButton", ._Scene = "ShapeScene", ._Label = "Widget shapes" },
+        SceneButton { ._Name = "ScrollButton", ._Scene = "ScrollScene", ._Label = "Scroll views" },
+#if !defined(TARGET_PLATFORM_ANDROID) //an app there fills the screen: no frame, and no second window to dock
+        SceneButton { ._Name = "WindowButton", ._Scene = "WindowScene", ._Label = "Window" },
+#endif
         SceneButton { ._Name = "TestButton", ._Scene = "TestScene", ._Label = "Test" }
     };
 
