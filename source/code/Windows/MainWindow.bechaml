@@ -5,7 +5,7 @@
     <Scene Name="TitleBarScene" Start ExcludeOn={ "Android" }/> <!-- Android draws its own status bar, and an app there is never minimized or moved -->
     <Scene Name="MainScene" Start/>
     <Scene Name="ColorfulPopScene"/>
-    <Scene Name="NoteScene"/>
+    <Scene Name="TextScene"/>
     <Scene Name="TestScene"/>
     <Scene Name="Y2KFuturismScene"/>
     <Scene Name="SynthwaveScene"/>
