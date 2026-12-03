@@ -9,18 +9,19 @@
              Layers=2>
 
         <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.82, 0.18 } Columns={ 0.5, 0.5 } Layers=1>
-            <MultilineTextBox Name="NoteTextBox" Row=0 Column=0 ColSpan=2 Padding=4.0>
-                <Text String="RetroFuturaGUI\nText effects\nFill, raster, fog\nGlass, metal, outline"
-                      FontSize=40.0 FontUnit="Points" Alignment="Left" Padding=8.0/>
+            <!-- The three share their look, the TextPreview flavor, which the controls start from. What is the note's alone
+                 stays on it: its text and alignment. The Label and the Button keep theirs centered -->
+            <MultilineTextBox Name="NoteTextBox" Row=0 Column=0 ColSpan=2 Padding=4.0 Flavors={ Flavors.TextPreview }>
+                <Text String="RetroFuturaGUI\nText effects\nFill, raster, fog\nGlass, metal, outline" Alignment="Left"/>
                 <Placeholder String="Type here..."/>
                 <Caret BlinkTime=750.0/>
             </MultilineTextBox>
 
-            <Label Name="SampleLabel" Row=1 Column=0 Padding=4.0>
-                <Text String="Label" FontSize=28.0 FontUnit="Points" Alignment="Center"/>
+            <Label Name="SampleLabel" Row=1 Column=0 Padding=4.0 Flavors={ Flavors.TextPreview }>
+                <Text String="Label" Alignment="Center"/>
             </Label>
-            <Button Name="SampleButton" Row=1 Column=1 Padding=4.0>
-                <Text String="Button" FontSize=28.0 FontUnit="Points" Alignment="Center"/>
+            <Button Name="SampleButton" Row=1 Column=1 Padding=4.0 Flavors={ Flavors.TextPreview }>
+                <Text String="Button" Alignment="Center"/>
             </Button>
         </Lasagna>
 

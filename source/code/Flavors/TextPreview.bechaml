@@ -1,0 +1,24 @@
+<!-- The Text scene's preview. One appearance shared by its note, Label and Button, which the scene's controls start from -->
+<Flavors>
+    <!-- Blue, pink and yellow, the same in every state, and gradient speeds for when the fill type is changed to one. The
+         raster, fog, effects and outline are set up but off (no widths, no density, not shown, no width), ready for the
+         controls to turn them on. An image's fit, and a mask's mode and span, make the metal image under the chrome mask
+         chrome text. -->
+    <Flavor Name="TextPreview">
+        <Text FontSize=40.0 FontUnit="Points" Padding=8.0
+              Colors:Enabled={ { 0.25, 0.6, 1.0 }, { 1.0, 0.3, 0.65 }, { 1.0, 0.85, 0.2 } }
+              Colors:Hover={ { 0.25, 0.6, 1.0 }, { 1.0, 0.3, 0.65 }, { 1.0, 0.85, 0.2 } }
+              Colors:Clicked={ { 0.25, 0.6, 1.0 }, { 1.0, 0.3, 0.65 }, { 1.0, 0.85, 0.2 } }
+              Colors:Disabled={ { 0.25, 0.6, 1.0 }, { 1.0, 0.3, 0.65 }, { 1.0, 0.85, 0.2 } }
+              GradientDegree=0.0 GradientAnimationSpeed=0.18 GradientRotationSpeed=12.0
+              RasterPattern="Dotted" RasterSpacing=2.0 RasterDegree=35.0 RasterAnimationSpeed=-3.0 DotTransparencyTransfer=0.4
+              PrimaryRasterColor={ 0.05, 0.05, 0.1, 0.9 } SecondaryRasterColor={ 0.85, 0.9, 1.0, 0.7 }
+              FogAlpha=0.8 FogSpeed=7.2 FogClearing=0.1
+              ImageFit="Fill" MaskMode="Shade" MaskSpan="EachLine">
+            <Outline Colors={ 0.05, 0.05, 0.2 }/>
+            <DropShadow Colors={ 0.0, 0.0, 0.0, 0.6 } Distance=4.0 Degree=-45.0 Blur=1.0/>
+            <Glow Colors={ 0.16, 0.55, 1.0, 0.6 } Width=10.0/>
+            <InnerGlow Colors={ 1.0, 1.0, 1.0, 0.5 } Width=2.0 Distance=1.0 Degree=-45.0/>
+        </Text>
+    </Flavor>
+</Flavors>

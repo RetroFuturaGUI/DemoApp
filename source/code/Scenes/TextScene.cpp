@@ -1,6 +1,4 @@
 #include "TextScene.hpp"
-#include "ResourceManager.hpp"
-#include "Texture.hpp"
 #include <array>
 #include <span>
 #include <string_view>
@@ -31,6 +29,8 @@ namespace
 
     constexpr auto ImageLabels { DemoApp::TextureLabels(DemoApp::ImageChoices) };
     constexpr auto MaskLabels { DemoApp::TextureLabels(DemoApp::MaskChoices) };
+    constexpr std::string_view GlassBackdrop { "Resources/Images/FrutigerAero.png" };
+    constexpr f32 GlassFillOpacity { 0.35f };
 
     PlatformBridge::Fonts::Weight weightAt(const uSize index)
     {
@@ -48,35 +48,42 @@ namespace
         return static_cast<Enum>(std::min(index, N - 1));
     }
 
-    //The texts' starting colors. blue, pink and yellow, the same in every state
-    DemoApp::FillSettings startingFill()
+    /// @brief The image file of the texture choice at the index, empty for None
+    std::string_view choicePath(std::span<const DemoApp::TextureChoice> choices, const uSize index)
     {
-        DemoApp::FillSettings fill {};
+        return choices[std::min(index, choices.size() - 1)]._Path;
+    }
 
-        for(std::array<glm::vec4, 3>& stops : fill._Colors)
-            stops = { glm::vec4(0.25f, 0.6f, 1.0f, 1.0f), glm::vec4(1.0f, 0.3f, 0.65f, 1.0f), glm::vec4(1.0f, 0.85f, 0.2f, 1.0f) };
-
-        fill._StopCount = 3;
-        fill._AnimationSpeed = 0.18f;
-        fill._RotationSpeed = 12.0f;
-        return fill;
+    /// @brief Shows the image file on a text or outline, none for an empty path
+    template<class Part> void showImage(Part& part, std::string_view path)
+    {
+        if(path.empty())
+            part.SetImageTextureID(0);
+        else
+            part.SetImage(path);
     }
 }
 
 void DemoApp::TextScene::SetUp()
 {
-    _fill = startingFill();
+    if(!_noteTextBox)
+        return;
+
+    //The three preview texts share the markup's TextPreview flavor, so the note shows the look of all of them
+    const RetroFuturaGUI::WidgetText& note { _noteTextBox->GetText() };
+    _fill = ReadFill(note);
     _controlPanel.Build(_controls.Get(), PageNames, RowsPerPage);
 
-    addSampleAndFontPage(_controlPanel.GetPage(0));
+    addSampleAndFontPage(_controlPanel.GetPage(0), note);
     AddFillControls(_controlPanel.GetPage(1), _fill, [this]() { applyFill(); });
-    addOutlinePage(_controlPanel.GetPage(2));
-    addEffectsPage(_controlPanel.GetPage(3));
-    addGlowPage(_controlPanel.GetPage(4));
-    AddRasterControls(_controlPanel.GetPage(5), _raster, [this]() { applyRaster(); });
-    addFogAndGlassPage(_controlPanel.GetPage(6));
-    addTexturePage(_controlPanel.GetPage(7));
-    applyAll();
+    addOutlinePage(_controlPanel.GetPage(2), note);
+    addEffectPages(_controlPanel.GetPage(3), _controlPanel.GetPage(4), note);
+    AddRasterControls(_controlPanel.GetPage(5), ReadRaster(note), [this](const RasterSettings& raster)
+    {
+        forEachPreviewText([&raster](RetroFuturaGUI::WidgetText& text) { ApplyRaster(text, raster); });
+    });
+    addFogAndGlassPage(_controlPanel.GetPage(6), note);
+    addTexturePage(_controlPanel.GetPage(7), note);
     FollowOrientation();
 }
 
@@ -100,43 +107,69 @@ template<class Fn> void DemoApp::TextScene::forEachPreviewText(Fn&& fn)
         fn(_sampleButton->GetText());
 }
 
-void DemoApp::TextScene::addSampleAndFontPage(ControlPage& page)
+template<class Value, class Set> std::function<void(Value)> DemoApp::TextScene::onPreviews(Set set)
 {
-    page.AddComboBox("Sample", SampleNames, static_cast<uSize>(_sample), [this](const uSize index) { showSample(choiceAt<TextSample>(index, SampleNames)); });
-    page.AddComboBox("Font", FontFamilies, 0, [this](const uSize index)
+    return [this, set](const Value value) { forEachPreviewText([&set, value](RetroFuturaGUI::WidgetText& text) { set(text, value); }); };
+}
+
+template<class Value, class Set> std::function<void(Value)> DemoApp::TextScene::onNote(Set set)
+{
+    return [this, set](const Value value)
     {
-        _fontFamily = std::min(index, FontFamilies.size() - 1);
-        _isFontFamilySet = true;
-        applyFont();
+        if(!_noteTextBox)
+            return;
+
+        set(_noteTextBox->GetText(), value);
+    };
+}
+
+void DemoApp::TextScene::addSampleAndFontPage(ControlPage& page, const RetroFuturaGUI::WidgetText& note)
+{
+    using RetroFuturaGUI::WidgetText;
+
+    //The note starts with the first sample's text, Effects, and the font starts as Default. The note shows the Aesthetic's
+    //family as it would one of its own, so reading it would show the Aesthetic's as a choice of the list
+    page.AddComboBox("Sample", SampleNames, 0, [this](const uSize index) { showSample(choiceAt<TextSample>(index, SampleNames)); });
+    page.AddComboBox("Font", FontFamilies, 0, [this](const uSize index) { setFontFamily(index); });
+    _sizeSlider = page.AddSlider("Size", 8.0f, 96.0f, note.GetFontSize(_fontUnit), 0, [this](const f32 size) { setFontSize(size); });
+    page.AddComboBox("Size unit", FontUnitNames, static_cast<uSize>(_fontUnit), [this](const uSize index)
+    {
+        _fontUnit = choiceAt<RetroFuturaGUI::FontSizeUnit>(index, FontUnitNames);
+
+        if(!_sizeSlider)
+            return;
+
+        setFontSize(_sizeSlider->GetValue<f32>()); //the same number, in the other unit
     });
-    page.AddSlider("Size", 8.0f, 96.0f, _fontSize, 0, [this](const f32 value) { _fontSize = value; applyFont(); });
-    page.AddComboBox("Size unit", FontUnitNames, static_cast<uSize>(_fontUnit), [this](const uSize index) { _fontUnit = choiceAt<RetroFuturaGUI::FontSizeUnit>(index, FontUnitNames); applyFont(); });
-    page.AddComboBox("Weight", WeightNames, weightIndex(_weight), [this](const uSize index) { _weight = weightAt(index); applyFont(); });
-    page.AddComboBox("Slant", SlantNames, static_cast<uSize>(_slant), [this](const uSize index) { _slant = choiceAt<PlatformBridge::Fonts::Slant>(index, SlantNames); applyFont(); });
-    _alignmentChoice = page.AddComboBox("Alignment", AlignmentNames, static_cast<uSize>(_alignment), [this](const uSize index) { _alignment = choiceAt<RetroFuturaGUI::TextAlignment>(index, AlignmentNames); applyFont(); });
-    _flowChoice = page.AddComboBox("Flow", FlowNames, static_cast<uSize>(_flow), [this](const uSize index)
+    page.AddComboBox("Weight", WeightNames, weightIndex(note.GetFontWeight()), onPreviews<uSize>([](WidgetText& text, const uSize index) { text.SetFontWeight(weightAt(index)); }));
+    page.AddComboBox("Slant", SlantNames, static_cast<uSize>(note.GetFontSlant()), onPreviews<uSize>([](WidgetText& text, const uSize index)
     {
-        _flow = choiceAt<RetroFuturaGUI::TextFlow>(index, FlowNames);
+        text.SetFontSlant(choiceAt<PlatformBridge::Fonts::Slant>(index, SlantNames));
+    }));
+    _alignmentChoice = page.AddComboBox("Alignment", AlignmentNames, static_cast<uSize>(note.GetAlignment()), onNote<uSize>([](WidgetText& text, const uSize index)
+    {
+        text.SetAlignment(choiceAt<RetroFuturaGUI::TextAlignment>(index, AlignmentNames));
+    }));
+    _flowChoice = page.AddComboBox("Flow", FlowNames, static_cast<uSize>(note.GetFlow()), [this](const uSize index)
+    {
+        if(!_noteTextBox)
+            return;
 
         //Columns start at the side they read from, as the vertical sample's do; the alignment can be changed after
-        if(RetroFuturaGUI::TextFlow::Horizontal != _flow)
+        const RetroFuturaGUI::TextFlow flow { choiceAt<RetroFuturaGUI::TextFlow>(index, FlowNames) };
+        const RetroFuturaGUI::TextAlignment alignment
         {
-            _alignment = RetroFuturaGUI::TextFlow::VerticalRightToLeft == _flow ? RetroFuturaGUI::TextAlignment::Right : RetroFuturaGUI::TextAlignment::Left;
-
-            if(_alignmentChoice)
-                _alignmentChoice->SetIndex(static_cast<uSize>(_alignment), false);
-        }
-
-        applyFont();
+            RetroFuturaGUI::TextFlow::VerticalRightToLeft == flow ? RetroFuturaGUI::TextAlignment::Right :
+            RetroFuturaGUI::TextFlow::VerticalLeftToRight == flow ? RetroFuturaGUI::TextAlignment::Left : _noteTextBox->GetText().GetAlignment()
+        };
+        showLayout(flow, alignment);
     });
-    page.AddCheckBox("Word wrap", _isWordWrapped, [this](const bool isOn) { _isWordWrapped = isOn; applyFont(); });
-    page.AddSlider("Spacing", -4.0f, 24.0f, _letterSpacing, 1, [this](const f32 value) { _letterSpacing = value; applyFont(); });
-    page.AddSlider("Padding", 0.0f, 48.0f, _padding, 0, [this](const f32 value) { _padding = value; applyFont(); });
-    page.AddSlider("Emoji tint", 0.0f, 1.0f, _glyphTint, 2, [this](const f32 value) { _glyphTint = value; applyFont(); });
-    page.AddCheckBox("Enabled", _isPreviewEnabled, [this](const bool isOn)
+    page.AddCheckBox("Word wrap", note.IsWordWrapEnabled(), onNote<bool>([](WidgetText& text, const bool isOn) { text.EnableWordWrap(isOn); }));
+    page.AddSlider("Spacing", -4.0f, 24.0f, note.GetLetterSpacing(), 1, onPreviews<f32>([](WidgetText& text, const f32 spacing) { text.SetLetterSpacing(spacing); }));
+    page.AddSlider("Padding", 0.0f, 48.0f, note.GetPadding(), 0, onPreviews<f32>([](WidgetText& text, const f32 padding) { text.SetPadding(padding); }));
+    page.AddSlider("Emoji tint", 0.0f, 1.0f, note.GetColorGlyphTint(), 2, onPreviews<f32>([](WidgetText& text, const f32 tint) { text.SetColorGlyphTint(tint); }));
+    page.AddCheckBox("Enabled", _noteTextBox && _noteTextBox->IsEnabled(), [this](const bool isOn)
     {
-        _isPreviewEnabled = isOn;
-
         if(_noteTextBox)
             _noteTextBox->SetEnabled(isOn, false);
 
@@ -145,70 +178,129 @@ void DemoApp::TextScene::addSampleAndFontPage(ControlPage& page)
     });
 }
 
-void DemoApp::TextScene::addOutlinePage(ControlPage& page)
+void DemoApp::TextScene::addOutlinePage(ControlPage& page, const RetroFuturaGUI::WidgetText& note)
 {
-    page.AddSlider("Outline width", 0.0f, 12.0f, _outlineWidth, 1, [this](const f32 value) { _outlineWidth = value; applyOutline(); });
-    page.AddComboBox("Outline image", ImageLabels, _outlineImage, [this](const uSize index) { _outlineImage = std::min(index, ImageChoices.size() - 1); applyOutline(); });
-    page.AddComboBox("Image fit", ImageFitNames, static_cast<uSize>(_outlineImageFit), [this](const uSize index) { _outlineImageFit = choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames); applyOutline(); });
-    AddFillControls(page, _outlineFill, [this]() { applyOutline(); });
+    using RetroFuturaGUI::WidgetText;
+    const RetroFuturaGUI::Outline& outline { note.GetOutline() };
+
+    page.AddSlider("Outline width", 0.0f, 12.0f, outline.GetWidth(), 1, onPreviews<f32>([](WidgetText& text, const f32 width) { text.GetOutline().SetWidth(width); }));
+    page.AddComboBox("Outline image", ImageLabels, TextureChoiceIndex(ImageChoices, outline.GetImageTextureID()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        showImage(text.GetOutline(), choicePath(ImageChoices, index));
+    }));
+    page.AddComboBox("Image fit", ImageFitNames, static_cast<uSize>(outline.GetImageFit()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        text.GetOutline().SetImageFit(choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames));
+    }));
+    AddFillControls(page, ReadFill(outline), [this](const FillSettings& fill)
+    {
+        forEachPreviewText([&fill](WidgetText& text) { ApplyFill(text.GetOutline(), fill); });
+    });
 }
 
-void DemoApp::TextScene::addEffectsPage(ControlPage& page)
+void DemoApp::TextScene::addEffectPages(ControlPage& shadowPage, ControlPage& glowPage, const RetroFuturaGUI::WidgetText& note)
 {
-    AddEffectControls(page, "Shadow", EffectKind::DropShadow, _dropShadow, [this]() { applyEffects(); });
+    using RetroFuturaGUI::WidgetText;
+
+    AddEffectControls(shadowPage, "Shadow", EffectKind::DropShadow, ReadEffect(note.GetDropShadow()), [this](const EffectSettings& shadow)
+    {
+        forEachPreviewText([&shadow](WidgetText& text) { ApplyDropShadow(text.GetDropShadow(), shadow); });
+    });
+    AddEffectControls(glowPage, "Glow", EffectKind::Glow, ReadEffect(note.GetGlow()), [this](const EffectSettings& glow)
+    {
+        forEachPreviewText([&glow](WidgetText& text) { ApplyGlow(text.GetGlow(), glow); });
+    });
+    AddEffectControls(glowPage, "Inner", EffectKind::InnerGlow, ReadEffect(note.GetInnerGlow()), [this](const EffectSettings& innerGlow)
+    {
+        forEachPreviewText([&innerGlow](WidgetText& text) { ApplyInnerGlow(text.GetInnerGlow(), innerGlow); });
+    });
 }
 
-void DemoApp::TextScene::addGlowPage(ControlPage& page)
+void DemoApp::TextScene::addFogAndGlassPage(ControlPage& page, const RetroFuturaGUI::WidgetText& note)
 {
-    AddEffectControls(page, "Glow", EffectKind::Glow, _glow, [this]() { applyEffects(); });
-    AddEffectControls(page, "Inner", EffectKind::InnerGlow, _innerGlow, [this]() { applyEffects(); });
-}
+    using RetroFuturaGUI::WidgetText;
 
-void DemoApp::TextScene::addFogAndGlassPage(ControlPage& page)
-{
-    AddFogControls(page, _fog, [this]() { applyFog(); });
+    AddFogControls(page, ReadFog(note), [this](const FogSettings& fog)
+    {
+        forEachPreviewText([&fog](WidgetText& text) { ApplyFog(text, fog); });
+    });
     page.SkipRow();
 
     //The glass shows the window's backdrop through the glyphs, so the fill turns see-through with it
-    page.AddCheckBox("Glass", _isGlass, [this](const bool isOn)
+    page.AddCheckBox("Glass", 0 != note.GetWindowBackgroundImageTextureID(), [this](const bool isOn)
     {
-        _isGlass = isOn;
-        setFillOpacity(isOn ? 0.35f : 1.0f);
-        applyGlass();
+        setFillOpacity(isOn ? GlassFillOpacity : 1.0f);
+        forEachPreviewText([isOn](WidgetText& text)
+        {
+            if(isOn)
+                text.SetWindowBackgroundImage(GlassBackdrop);
+            else
+                text.SetWindowBackgroundImageTextureID(0);
+        });
     });
-    page.AddSlider("Glass cells", 8.0f, 512.0f, _glassNoise._CellSize, 0, [this](const f32 value) { _glassNoise._CellSize = value; applyGlass(); });
-    page.AddSlider("Glass distortion", 0.0f, 48.0f, _glassNoise._Distortion, 1, [this](const f32 value) { _glassNoise._Distortion = value; applyGlass(); });
-    page.AddSlider("Glass seed", 0.0f, 16.0f, 0.0f, 0, [this](const f32 value) { _glassNoise._Seed = static_cast<u32>(value); applyGlass(); });
+
+    const RetroFuturaGUI::GlassNoise& noise { note.GetGlassNoise() };
+    page.AddSlider("Glass cells", 8.0f, 512.0f, noise._CellSize, 0, [this](const f32 value) { editGlassNoise([value](RetroFuturaGUI::GlassNoise& edited) { edited._CellSize = value; }); });
+    page.AddSlider("Glass distortion", 0.0f, 48.0f, noise._Distortion, 1, [this](const f32 value) { editGlassNoise([value](RetroFuturaGUI::GlassNoise& edited) { edited._Distortion = value; }); });
+    page.AddSlider("Glass seed", 0.0f, 16.0f, static_cast<f32>(noise._Seed), 0, [this](const f32 value)
+    {
+        editGlassNoise([value](RetroFuturaGUI::GlassNoise& edited) { edited._Seed = static_cast<u32>(value); });
+    });
 }
 
-void DemoApp::TextScene::addTexturePage(ControlPage& page)
+void DemoApp::TextScene::addTexturePage(ControlPage& page, const RetroFuturaGUI::WidgetText& note)
 {
+    using RetroFuturaGUI::WidgetText;
+
     _fillOpacitySlider = page.AddSlider("Fill opacity", 0.0f, 1.0f, _fillOpacity, 2, [this](const f32 value) { _fillOpacity = value; applyFill(); });
 
     //An image shows alone at first, the fill cleared over it. The opacity brings the fill back as a tint
-    _imageChoice = page.AddComboBox("Image", ImageLabels, _image, [this](const uSize index)
+    _imageChoice = page.AddComboBox("Image", ImageLabels, TextureChoiceIndex(ImageChoices, note.GetImageTextureID()), [this](const uSize index)
     {
-        const uSize image { std::min(index, ImageChoices.size() - 1) };
+        if(!_noteTextBox)
+            return;
 
-        if(0 == _image && 0 != image)
+        const RetroFuturaGUI::WidgetText& shown { _noteTextBox->GetText() };
+        const std::string_view path { choicePath(ImageChoices, index) };
+
+        if(0 == shown.GetImageTextureID() && !path.empty())
             setFillOpacity(0.0f);
-        else if(0 == image)
-            setFillOpacity(_isGlass ? 0.35f : 1.0f);
+        else if(path.empty())
+            setFillOpacity(0 != shown.GetWindowBackgroundImageTextureID() ? GlassFillOpacity : 1.0f);
 
-        _image = image;
-        applyTexture();
+        forEachPreviewText([path](WidgetText& text) { showImage(text, path); });
     });
-    page.AddComboBox("Image fit", ImageFitNames, static_cast<uSize>(_imageFit), [this](const uSize index) { _imageFit = choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames); applyTexture(); });
-    page.AddSlider("Image padding", 0.0f, 32.0f, _imagePadding, 0, [this](const f32 value) { _imagePadding = value; applyTexture(); });
+    page.AddComboBox("Image fit", ImageFitNames, static_cast<uSize>(note.GetImageFit()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        text.SetImageFit(choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames));
+    }));
+    page.AddSlider("Image padding", 0.0f, 32.0f, note.GetImagePadding(), 0, onPreviews<f32>([](WidgetText& text, const f32 padding) { text.SetImagePadding(padding); }));
     page.SkipRow();
-    _maskChoice = page.AddComboBox("Mask", MaskLabels, _mask, [this](const uSize index) { _mask = std::min(index, MaskChoices.size() - 1); applyTexture(); });
-    page.AddComboBox("Mask mode", MaskModeNames, static_cast<uSize>(_maskMode), [this](const uSize index) { _maskMode = choiceAt<RetroFuturaGUI::MaskMode>(index, MaskModeNames); applyTexture(); });
-    page.AddComboBox("Mask fit", ImageFitNames, static_cast<uSize>(_maskFit), [this](const uSize index) { _maskFit = choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames); applyTexture(); });
-    page.AddComboBox("Mask span", MaskSpanNames, static_cast<uSize>(_maskSpan), [this](const uSize index) { _maskSpan = choiceAt<RetroFuturaGUI::MaskSpan>(index, MaskSpanNames); applyTexture(); });
+    _maskChoice = page.AddComboBox("Mask", MaskLabels, TextureChoiceIndex(MaskChoices, note.GetMaskTextureID()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        const std::string_view path { choicePath(MaskChoices, index) };
+
+        if(path.empty())
+            text.SetMaskTextureID(0);
+        else
+            text.SetMask(path);
+    }));
+    page.AddComboBox("Mask mode", MaskModeNames, static_cast<uSize>(note.GetMaskMode()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        text.SetMaskMode(choiceAt<RetroFuturaGUI::MaskMode>(index, MaskModeNames));
+    }));
+    page.AddComboBox("Mask fit", ImageFitNames, static_cast<uSize>(note.GetMaskFit()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        text.SetMaskFit(choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames));
+    }));
+    page.AddComboBox("Mask span", MaskSpanNames, static_cast<uSize>(note.GetMaskSpan()), onPreviews<uSize>([](WidgetText& text, const uSize index)
+    {
+        text.SetMaskSpan(choiceAt<RetroFuturaGUI::MaskSpan>(index, MaskSpanNames));
+    }));
     page.SkipRow();
 
-    //What the Note scene's Metal button does... the metal image under the chrome mask. With the fit, mask mode and span as they
-    //start (Fill, Shade, Each line), the metal keeps its proportions and each line is shaded into chrome
+    //What the Note scene's Metal button did... the metal image under the chrome mask. With the fit, mask mode and span the
+    //markup starts with (Fill, Shade, Each line), the metal keeps its proportions and each line is shaded into chrome
     page.AddButton("Chrome preset", [this]()
     {
         if(_imageChoice)
@@ -221,150 +313,63 @@ void DemoApp::TextScene::addTexturePage(ControlPage& page)
 
 void DemoApp::TextScene::showSample(const TextSample sample)
 {
+    if(!_noteTextBox)
+        return;
+
     //Columns run right to left, so they start at the box's right edge, and Hebrew and Arabic are set against it too. Every other sample reads from the left
     const bool
         isVertical { TextSample::Vertical == sample },
         isRightAligned { isVertical || TextSample::RightToLeft == sample };
-    _sample = sample;
-    _flow = isVertical ? RetroFuturaGUI::TextFlow::VerticalRightToLeft : RetroFuturaGUI::TextFlow::Horizontal;
-    _alignment = isRightAligned ? RetroFuturaGUI::TextAlignment::Right : RetroFuturaGUI::TextAlignment::Left;
 
-    if(_flowChoice)
-        _flowChoice->SetIndex(static_cast<uSize>(_flow), false);
-
-    if(_alignmentChoice)
-        _alignmentChoice->SetIndex(static_cast<uSize>(_alignment), false);
-
-    if(_noteTextBox)
-        _noteTextBox->GetText().SetString(getSampleText(sample), false);
-
-    applyFont();
+    _noteTextBox->GetText().SetString(getSampleText(sample), false);
+    showLayout(isVertical ? RetroFuturaGUI::TextFlow::VerticalRightToLeft : RetroFuturaGUI::TextFlow::Horizontal,
+               isRightAligned ? RetroFuturaGUI::TextAlignment::Right : RetroFuturaGUI::TextAlignment::Left);
 }
 
-void DemoApp::TextScene::applyFont()
+void DemoApp::TextScene::showLayout(const RetroFuturaGUI::TextFlow flow, const RetroFuturaGUI::TextAlignment alignment)
 {
-    forEachPreviewText([this](RetroFuturaGUI::WidgetText& text)
-    {
-        if(_isFontFamilySet && 0 != _fontFamily)
-            text.SetFontFamily(FontFamilies[_fontFamily], _fontSize, _fontUnit, _slant, _weight);
-        else if(_isFontFamilySet)
-            text.ResetSetting(RetroFuturaGUI::StyleSetting::FontFamily); //back to the Aesthetic's
-
-        text.SetFontSize(_fontSize, _fontUnit);
-        text.SetFontSlant(_slant);
-        text.SetFontWeight(_weight);
-        text.SetLetterSpacing(_letterSpacing);
-        text.SetPadding(_padding);
-        text.SetColorGlyphTint(_glyphTint);
-    });
-
-    //The Label and the Button keep their text centered on one line; only the note follows the alignment, flow and wrapping
     if(!_noteTextBox)
         return;
 
-    _noteTextBox->GetText().SetAlignment(_alignment);
-    _noteTextBox->GetText().SetFlow(_flow);
-    _noteTextBox->GetText().EnableWordWrap(_isWordWrapped);
+    _noteTextBox->GetText().SetFlow(flow);
+    _noteTextBox->GetText().SetAlignment(alignment);
+
+    if(_flowChoice)
+        _flowChoice->SetIndex(static_cast<uSize>(flow), false);
+
+    if(_alignmentChoice)
+        _alignmentChoice->SetIndex(static_cast<uSize>(alignment), false);
+}
+
+void DemoApp::TextScene::setFontSize(const f32 size)
+{
+    forEachPreviewText([this, size](RetroFuturaGUI::WidgetText& text) { text.SetFontSize(size, _fontUnit); });
+}
+
+void DemoApp::TextScene::setFontFamily(const uSize index)
+{
+    forEachPreviewText([this, index](RetroFuturaGUI::WidgetText& text)
+    {
+        if(0 == index)
+            text.ResetSetting(RetroFuturaGUI::StyleSetting::FontFamily); //back to the Aesthetic's
+        else
+            text.SetFontFamily(FontFamilies[std::min(index, FontFamilies.size() - 1)], text.GetFontSize(_fontUnit), _fontUnit, text.GetFontSlant(), text.GetFontWeight());
+    });
+}
+
+template<class Edit> void DemoApp::TextScene::editGlassNoise(Edit&& edit)
+{
+    if(!_noteTextBox)
+        return;
+
+    RetroFuturaGUI::GlassNoise noise { _noteTextBox->GetText().GetGlassNoise() };
+    edit(noise);
+    forEachPreviewText([&noise](RetroFuturaGUI::WidgetText& text) { text.SetGlassNoise(noise); });
 }
 
 void DemoApp::TextScene::applyFill()
 {
     forEachPreviewText([this](RetroFuturaGUI::WidgetText& text) { ApplyFill(text, _fill, _fillOpacity); });
-}
-
-void DemoApp::TextScene::applyOutline()
-{
-    const std::string_view imagePath { ImageChoices[std::min(_outlineImage, ImageChoices.size() - 1)]._Path };
-
-    forEachPreviewText([this, imagePath](RetroFuturaGUI::WidgetText& text)
-    {
-        RetroFuturaGUI::Outline& outline { text.GetOutline() };
-        ApplyFill(outline, _outlineFill);
-        outline.SetWidth(_outlineWidth);
-        outline.SetImageFit(_outlineImageFit);
-
-        if(imagePath.empty())
-            outline.SetImageTextureID(0);
-        else
-            outline.SetImage(imagePath);
-    });
-}
-
-void DemoApp::TextScene::applyEffects()
-{
-    forEachPreviewText([this](RetroFuturaGUI::WidgetText& text)
-    {
-        ApplyDropShadow(text.GetDropShadow(), _dropShadow);
-        ApplyGlow(text.GetGlow(), _glow);
-        ApplyInnerGlow(text.GetInnerGlow(), _innerGlow);
-    });
-}
-
-void DemoApp::TextScene::applyRaster()
-{
-    forEachPreviewText([this](RetroFuturaGUI::WidgetText& text) { ApplyRaster(text, _raster); });
-}
-
-void DemoApp::TextScene::applyFog()
-{
-    forEachPreviewText([this](RetroFuturaGUI::WidgetText& text) { ApplyFog(text, _fog); });
-}
-
-void DemoApp::TextScene::applyGlass()
-{
-    u32 backdropID { 0 };
-
-    if(_isGlass)
-    {
-        RetroFuturaGUI::Texture* backdrop { RetroFuturaGUI::ResourceManager::GetTexture("Resources/Images/FrutigerAero.png") };
-
-        if(backdrop)
-            backdropID = backdrop->GetID();
-    }
-
-    forEachPreviewText([this, backdropID](RetroFuturaGUI::WidgetText& text)
-    {
-        text.SetGlassNoise(_glassNoise);
-        text.SetWindowBackgroundImageTextureID(backdropID);
-    });
-}
-
-void DemoApp::TextScene::applyTexture()
-{
-    const std::string_view
-        imagePath { ImageChoices[std::min(_image, ImageChoices.size() - 1)]._Path },
-        maskPath { MaskChoices[std::min(_mask, MaskChoices.size() - 1)]._Path };
-
-    forEachPreviewText([this, imagePath, maskPath](RetroFuturaGUI::WidgetText& text)
-    {
-        if(imagePath.empty())
-            text.SetImageTextureID(0);
-        else
-            text.SetImage(imagePath);
-
-        if(maskPath.empty())
-            text.SetMaskTextureID(0);
-        else
-            text.SetMask(maskPath);
-
-        text.SetImageFit(_imageFit);
-        text.SetImagePadding(_imagePadding);
-        text.SetMaskMode(_maskMode);
-        text.SetMaskFit(_maskFit);
-        text.SetMaskSpan(_maskSpan);
-    });
-}
-
-void DemoApp::TextScene::applyAll()
-{
-    applyFont();
-    applyFill();
-    applyOutline();
-    applyEffects();
-    applyRaster();
-    applyFog();
-    applyGlass();
-    applyTexture();
 }
 
 void DemoApp::TextScene::setFillOpacity(const f32 opacity)

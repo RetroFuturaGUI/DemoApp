@@ -7,6 +7,7 @@
 #include <functional>
 #include <span>
 #include <string_view>
+#include <vector>
 
 //What the Text and Shape test scenes set on a text, background, border or outline, and the controls that edit it. Those parts
 //share the setters' names but no base class, so the Apply functions are templates over the part
@@ -64,6 +65,10 @@ namespace DemoApp
         return labels;
     }
 
+    /// @brief The index of the choice whose image the texture is, 0 (None) for no texture or one that isn't among them. Only
+    ///        loaded choices are compared: a texture that shows was loaded, so finding it loads no other
+    uSize TextureChoiceIndex(std::span<const TextureChoice> choices, const u32 textureID);
+
     /// @brief Colors per state, up to three of them making a gradient, and how the gradient moves
     struct FillSettings
     {
@@ -102,6 +107,46 @@ namespace DemoApp
         part.SetGradientRotationSpeed(settings._RotationSpeed);
     }
 
+    /// @brief The colors a part shows in a state, its flavors' among them. A part that can't tell those, its own, else its Enabled ones
+    template<class Part> const std::vector<glm::vec4>& ShownColors(const Part& part, const RetroFuturaGUI::ColorState state)
+    {
+        if constexpr (requires { part.GetShownColors(state); })
+            return part.GetShownColors(state);
+        else
+            return part.GetColors(state).empty() ? part.GetColors(RetroFuturaGUI::ColorState::Enabled) : part.GetColors(state);
+    }
+
+    /// @brief A part's colors and gradient as the settings, so its controls start from what the markup gave it. Up to three
+    ///        stops, a state with fewer repeating its last
+    template<class Part> FillSettings ReadFill(const Part& part)
+    {
+        FillSettings settings {};
+        uSize stopCount { 0 };
+
+        for(uSize state = 0; state < EditedColorStates.size(); ++state)
+        {
+            const std::vector<glm::vec4>& colors { ShownColors(part, EditedColorStates[state]) };
+
+            if(colors.empty())
+                continue;
+
+            stopCount = std::max(stopCount, std::min<uSize>(colors.size(), 3));
+
+            for(uSize stop = 0; stop < settings._Colors[state].size(); ++stop)
+                settings._Colors[state][stop] = colors[std::min(stop, colors.size() - 1)];
+        }
+
+        if(0 != stopCount)
+            settings._StopCount = static_cast<u32>(stopCount);
+
+        settings._FillType = part.GetFillType();
+        settings._Degree = part.GetGradientDegree();
+        settings._Offset = part.GetGradientOffset();
+        settings._AnimationSpeed = part.GetGradientAnimationSpeed();
+        settings._RotationSpeed = part.GetGradientRotationSpeed();
+        return settings;
+    }
+
     /// @brief A raster laid over a part: its pattern, where it lies, how its dots grow and move, and its colors
     struct RasterSettings
     {
@@ -122,6 +167,9 @@ namespace DemoApp
     inline constexpr std::array<std::string_view, 4> RasterWidthPresetNames { "Even", "Fade in", "Bold", "Wave" };
     std::span<const f32> RasterWidthPreset(const uSize preset);
 
+    /// @brief The preset whose widths these are, or fallback when none is
+    uSize RasterWidthPresetIndex(std::span<const f32> widths, const uSize fallback);
+
     template<class Part> void ApplyRaster(Part& part, const RasterSettings& settings)
     {
         part.SetRasterPattern(settings._Pattern);
@@ -132,6 +180,23 @@ namespace DemoApp
         part.SetPrimaryRasterColor(settings._PrimaryColor);
         part.SetSecondaryRasterColor(settings._SecondaryColor);
         part.SetPrimaryRasterWidthTransfer(settings._IsOn ? RasterWidthPreset(settings._WidthPreset) : std::span<const f32>()); //none turns it off
+    }
+
+    /// @brief A part's raster as the settings. Widths that are none of the presets show as the first
+    template<class Part> RasterSettings ReadRaster(const Part& part)
+    {
+        RasterSettings settings {};
+        const std::span<const f32> widths { part.GetPrimaryRasterWidthTransfer() };
+        settings._IsOn = !widths.empty();
+        settings._WidthPreset = RasterWidthPresetIndex(widths, 0);
+        settings._Pattern = part.GetRasterPattern();
+        settings._Spacing = part.GetRasterSpacing();
+        settings._Degree = part.GetRasterDegree();
+        settings._AnimationSpeed = part.GetRasterAnimationSpeed();
+        settings._DotTransparency = part.GetDotTransparencyTransfer();
+        settings._PrimaryColor = part.GetPrimaryRasterColor();
+        settings._SecondaryColor = part.GetSecondaryRasterColor();
+        return settings;
     }
 
     /// @brief Fog drifting over a part
@@ -148,12 +213,28 @@ namespace DemoApp
     inline constexpr std::array<std::string_view, 3> FogDensityPresetNames { "Thinning", "Even", "Thickening" };
     std::span<const f32> FogDensityPreset(const uSize preset);
 
+    /// @brief The preset whose density this is, or fallback when none is
+    uSize FogDensityPresetIndex(std::span<const f32> density, const uSize fallback);
+
     template<class Part> void ApplyFog(Part& part, const FogSettings& settings)
     {
         part.SetFogAlpha(settings._Alpha);
         part.SetFogSpeed(settings._Speed);
         part.SetFogClearing(settings._Clearing);
         part.SetFogDensity(settings._IsOn ? FogDensityPreset(settings._DensityPreset) : std::span<const f32>()); //none turns it off
+    }
+
+    /// @brief A part's fog as the settings. A density that is none of the presets shows as the first
+    template<class Part> FogSettings ReadFog(const Part& part)
+    {
+        FogSettings settings {};
+        const std::span<const f32> density { part.GetFogDensity() };
+        settings._IsOn = !density.empty();
+        settings._DensityPreset = FogDensityPresetIndex(density, 0);
+        settings._Alpha = part.GetFogAlpha();
+        settings._Speed = part.GetFogSpeed();
+        settings._Clearing = part.GetFogClearing();
+        return settings;
     }
 
     /// @brief A drop shadow, glow or inner glow. whether it shows, its color and its numbers (each effect uses some)
@@ -195,6 +276,34 @@ namespace DemoApp
         innerGlow.Show(settings._IsShown);
     }
 
+    /// @brief A drop shadow, glow or inner glow as the settings. Whether it shows, its Enabled color and the numbers it has.
+    ///        What it has none of stays as EffectSettings starts it
+    template<class Effect> EffectSettings ReadEffect(const Effect& effect)
+    {
+        EffectSettings settings {};
+        settings._IsShown = effect.IsShown();
+
+        if(const std::vector<glm::vec4>& colors { ShownColors(effect, RetroFuturaGUI::ColorState::Enabled) }; !colors.empty())
+            settings._Color = colors.front();
+
+        if constexpr (requires { effect.GetWidth(); })
+            settings._Width = effect.GetWidth();
+
+        if constexpr (requires { effect.GetDegree(); })
+            settings._Degree = effect.GetDegree();
+
+        if constexpr (requires { effect.GetDistance(); })
+            settings._Distance = effect.GetDistance();
+
+        if constexpr (requires { effect.GetBlur(); })
+            settings._Blur = effect.GetBlur();
+
+        if constexpr (requires { effect.GetScale(); })
+            settings._Scale = effect.GetScale();
+
+        return settings;
+    }
+
     //The controls that edit the settings above, added to a page. Each calls apply after it changed the settings, which must outlive the page's widgets (members of the scene)
 
     /// @brief State, "all states", stop count, edited stop, color (3 rows), fill type and the gradient's four numbers. 12 rows
@@ -216,4 +325,12 @@ namespace DemoApp
 
     /// @brief Shown, color and the effect's numbers, each caption prefixed. 5 to 8 rows
     void AddEffectControls(ControlPage& page, std::string_view prefix, const EffectKind kind, EffectSettings& settings, std::function<void()> apply);
+
+    //The same controls holding their settings themselves, for a scene that keeps none. They start as start, and apply gets
+    //the settings after every change
+
+    void AddFillControls(ControlPage& page, const FillSettings& start, std::function<void(const FillSettings&)> apply);
+    void AddRasterControls(ControlPage& page, const RasterSettings& start, std::function<void(const RasterSettings&)> apply);
+    void AddFogControls(ControlPage& page, const FogSettings& start, std::function<void(const FogSettings&)> apply);
+    void AddEffectControls(ControlPage& page, std::string_view prefix, const EffectKind kind, const EffectSettings& start, std::function<void(const EffectSettings&)> apply);
 }

@@ -7,6 +7,7 @@
 #include "StyleSettings.hpp"
 #include "TextLayout.hpp"
 #include "WidgetText.hpp"
+#include <functional>
 #include <string_view>
 
 namespace DemoApp
@@ -18,7 +19,7 @@ namespace DemoApp
         explicit TextScene(RetroFuturaGUI::Window* parentWindow) : TextScene_p(parentWindow) {}
 
     privateSlots:
-        /// @brief Builds the controls and gives the preview's texts their starting style
+        /// @brief Builds the controls, starting from the look the note shows
         void SetUp() override;
 
         /// @brief Lays the scene out side by side or stacked, as the scene is wider or taller
@@ -41,27 +42,40 @@ namespace DemoApp
         static std::string_view getSampleText(const TextSample sample);
 
         /// @brief Calls fn with the text of each preview widget. The note, the Label and the Button
-        template<class Fn> void forEachPreviewText(Fn&& fn);
+        template<typename Fn> void forEachPreviewText(Fn&& fn);
 
-    //controls
-        void addSampleAndFontPage(ControlPage& page);
-        void addOutlinePage(ControlPage& page);
-        void addEffectsPage(ControlPage& page);
-        void addGlowPage(ControlPage& page);
-        void addFogAndGlassPage(ControlPage& page);
-        void addTexturePage(ControlPage& page);
+        /// @brief A control's slot calling set with each preview text and the control's value
+        template<typename Value, typename Set> std::function<void(Value)> onPreviews(Set set);
 
-    //Apply
+        /// @brief A control's slot calling set with the note's text and the control's value, for what only the note follows.
+        ///        The alignment, flow and wrapping. The Label and the Button keep their text centered on one line
+        template<typename Value, typename Set> std::function<void(Value)> onNote(Set set);
+
+    //controls, starting from the note's text
+        void addSampleAndFontPage(ControlPage& page, const RetroFuturaGUI::WidgetText& note);
+        void addOutlinePage(ControlPage& page, const RetroFuturaGUI::WidgetText& note);
+        void addEffectPages(ControlPage& shadowPage, ControlPage& glowPage, const RetroFuturaGUI::WidgetText& note);
+        void addFogAndGlassPage(ControlPage& page, const RetroFuturaGUI::WidgetText& note);
+        void addTexturePage(ControlPage& page, const RetroFuturaGUI::WidgetText& note);
+
+    //what changes more than one setting or control
+        /// @brief Puts the sample into the note, with the flow and alignment it reads in
         void showSample(const TextSample sample);
-        void applyFont();
+
+        /// @brief Sets the note's flow and alignment and shows them on their choices
+        void showLayout(const RetroFuturaGUI::TextFlow flow, const RetroFuturaGUI::TextAlignment alignment);
+
+        /// @brief Sets the size, in the size unit chosen
+        void setFontSize(const f32 size);
+
+        /// @brief Sets the family of the choice at the index, keeping the size and style. The first leaves it to the Aesthetic
+        void setFontFamily(const uSize index);
+
+        /// @brief Changes the glass's noise as edit does, starting from the note's
+        template<typename Edit> void editGlassNoise(Edit&& edit);
+
+        /// @brief Sets the fill, its colors' alpha scaled by the fill opacity
         void applyFill();
-        void applyOutline();
-        void applyEffects();
-        void applyRaster();
-        void applyFog();
-        void applyGlass();
-        void applyTexture();
-        void applyAll();
 
         /// @brief Sets the fill's opacity, through its slider so that shows it too
         void setFillOpacity(const f32 opacity);
@@ -69,62 +83,20 @@ namespace DemoApp
         OrientationLayout _layout { 0.6f, 0.42f, 0.02f };
         ControlPanel _controlPanel {};
 
-    //Sample and font
-        TextSample _sample { TextSample::Effects };
-        uSize _fontFamily { 0 };
-        bool _isFontFamilySet { false }; //the Aesthetic's font until one is picked
-        f32
-            _fontSize { 40.0f },
-            _letterSpacing { 0.0f },
-            _padding { 8.0f },
-            _glyphTint { 0.0f };
+        //The size's unit as the size slider shows it. The slider's number goes to the texts in it
         RetroFuturaGUI::FontSizeUnit _fontUnit { RetroFuturaGUI::FontSizeUnit::Points };
-        PlatformBridge::Fonts::Slant _slant { PlatformBridge::Fonts::Slant::Roman };
-        PlatformBridge::Fonts::Weight _weight { PlatformBridge::Fonts::Weight::Normal };
-        RetroFuturaGUI::TextAlignment _alignment { RetroFuturaGUI::TextAlignment::Left };
-        RetroFuturaGUI::TextFlow _flow { RetroFuturaGUI::TextFlow::Horizontal };
-        bool _isWordWrapped { false };
-        RetroFuturaGUI::ComboBox
-            * _alignmentChoice { nullptr },
-            * _flowChoice { nullptr };
 
-    //Colors
+        //The one copy kept. The fill opacity scales the fill's alpha, so it needs the colors before scaling. Read from the note
         FillSettings _fill {};
         f32 _fillOpacity { 1.0f };
-        RetroFuturaGUI::Slider* _fillOpacitySlider { nullptr };
-        bool _isPreviewEnabled { true };
 
-    //Outline
-        FillSettings _outlineFill { FillSettings::Uniform(glm::vec4(0.05f, 0.05f, 0.2f, 1.0f)) };
-        f32 _outlineWidth { 0.0f };
-        uSize _outlineImage { 0 };
-        RetroFuturaGUI::ImageFit _outlineImageFit { RetroFuturaGUI::ImageFit::Stretch };
-
-    //Effects
-        EffectSettings
-            _dropShadow {},
-            _glow { ._Color = glm::vec4(0.16f, 0.55f, 1.0f, 0.6f), ._Width = 10.0f },
-            _innerGlow { ._Color = glm::vec4(1.0f, 1.0f, 1.0f, 0.5f), ._Width = 2.0f, ._Distance = 1.0f };
-
-    //Raster and fog
-        RasterSettings _raster {};
-        FogSettings _fog {};
-
-    //Glass
-        bool _isGlass { false };
-        RetroFuturaGUI::GlassNoise _glassNoise {};
-
-    //Image and mask in the glyphs
-        uSize
-            _image { 0 },
-            _mask { 0 };
-        f32 _imagePadding { 0.0f };
-        RetroFuturaGUI::ImageFit
-            _imageFit { RetroFuturaGUI::ImageFit::Fill },
-            _maskFit { RetroFuturaGUI::ImageFit::Stretch };
-        RetroFuturaGUI::MaskMode _maskMode { RetroFuturaGUI::MaskMode::Shade };
-        RetroFuturaGUI::MaskSpan _maskSpan { RetroFuturaGUI::MaskSpan::EachLine };
+    //Controls
+        RetroFuturaGUI::Slider
+            * _sizeSlider { nullptr },
+            * _fillOpacitySlider { nullptr };
         RetroFuturaGUI::ComboBox
+            * _alignmentChoice { nullptr },
+            * _flowChoice { nullptr },
             * _imageChoice { nullptr },
             * _maskChoice { nullptr };
     };

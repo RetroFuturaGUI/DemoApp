@@ -1,4 +1,6 @@
 #include "StyleSettings.hpp"
+#include "ResourceManager.hpp"
+#include <algorithm>
 #include <cmath>
 #include <format>
 #include <memory>
@@ -27,6 +29,32 @@ namespace
 
         return std::format("{} {}", prefix, caption);
     }
+
+    /// @brief The index of the preset holding these values, or fallback
+    template<uSize N> uSize presetIndex(std::span<const f32> values, std::span<const f32> (*preset)(const uSize), const uSize fallback)
+    {
+        for(uSize index = 0; index < N; ++index)
+            if(std::ranges::equal(values, preset(index)))
+                return index;
+
+        return fallback;
+    }
+}
+
+uSize DemoApp::TextureChoiceIndex(std::span<const TextureChoice> choices, const u32 textureID)
+{
+    if(0 == textureID)
+        return 0;
+
+    for(uSize index = 0; index < choices.size(); ++index)
+    {
+        const std::string_view path { choices[index]._Path };
+
+        if(!path.empty() && RetroFuturaGUI::ResourceManager::IsLoaded(path) && textureID == RetroFuturaGUI::ResourceManager::GetTextureID(path))
+            return index;
+    }
+
+    return 0;
 }
 
 DemoApp::FillSettings DemoApp::FillSettings::Uniform(const glm::vec4& color)
@@ -54,6 +82,11 @@ std::span<const f32> DemoApp::RasterWidthPreset(const uSize preset)
     }
 }
 
+uSize DemoApp::RasterWidthPresetIndex(std::span<const f32> widths, const uSize fallback)
+{
+    return presetIndex<RasterWidthPresetNames.size()>(widths, &RasterWidthPreset, fallback);
+}
+
 std::span<const f32> DemoApp::FogDensityPreset(const uSize preset)
 {
     switch(preset)
@@ -65,6 +98,11 @@ std::span<const f32> DemoApp::FogDensityPreset(const uSize preset)
         default:
             return ThinningFog;
     }
+}
+
+uSize DemoApp::FogDensityPresetIndex(std::span<const f32> density, const uSize fallback)
+{
+    return presetIndex<FogDensityPresetNames.size()>(density, &FogDensityPreset, fallback);
 }
 
 void DemoApp::AddFillControls(ControlPage& page, FillSettings& settings, std::function<void()> apply)
@@ -192,4 +230,29 @@ void DemoApp::AddEffectControls(ControlPage& page, std::string_view prefix, cons
 
     page.AddSlider(prefixed(prefix, "blur"), 0.0f, 8.0f, settings._Blur, 2, [&settings, apply](const f32 value) { settings._Blur = value; apply(); });
     page.AddSlider(prefixed(prefix, "scale"), 0.5f, 1.5f, settings._Scale, 2, [&settings, apply](const f32 value) { settings._Scale = value; apply(); });
+}
+
+//The owning controls' settings live as long as the controls. Every control's slot holds the apply, which holds them
+void DemoApp::AddFillControls(ControlPage& page, const FillSettings& start, std::function<void(const FillSettings&)> apply)
+{
+    const std::shared_ptr<FillSettings> settings { std::make_shared<FillSettings>(start) };
+    AddFillControls(page, *settings, [settings, apply]() { apply(*settings); });
+}
+
+void DemoApp::AddRasterControls(ControlPage& page, const RasterSettings& start, std::function<void(const RasterSettings&)> apply)
+{
+    const std::shared_ptr<RasterSettings> settings { std::make_shared<RasterSettings>(start) };
+    AddRasterControls(page, *settings, [settings, apply]() { apply(*settings); });
+}
+
+void DemoApp::AddFogControls(ControlPage& page, const FogSettings& start, std::function<void(const FogSettings&)> apply)
+{
+    const std::shared_ptr<FogSettings> settings { std::make_shared<FogSettings>(start) };
+    AddFogControls(page, *settings, [settings, apply]() { apply(*settings); });
+}
+
+void DemoApp::AddEffectControls(ControlPage& page, std::string_view prefix, const EffectKind kind, const EffectSettings& start, std::function<void(const EffectSettings&)> apply)
+{
+    const std::shared_ptr<EffectSettings> settings { std::make_shared<EffectSettings>(start) };
+    AddEffectControls(page, prefix, kind, *settings, [settings, apply]() { apply(*settings); });
 }
