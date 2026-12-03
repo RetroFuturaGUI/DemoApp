@@ -4,17 +4,17 @@ import events;
 
 namespace main_window;
 
-// The Note button sits in a ScrollView in MainScene's root Lasagna, which MainScene.bechaml has side by side with another
+// The Text button sits in a ScrollView in MainScene's root Lasagna, which MainScene.bechaml has side by side with another
 // on the desktop and one above the other on Android, under names of their own
-fn note_button() -> const u8[:]
+fn text_button() -> const u8[:]
 {
     if rfg::is_android()
     {
-        "MainWindow/MainScene/RootContainer/MobileOtherScrollView/NoteButton"
+        "MainWindow/MainScene/RootContainer/MobileOtherScrollView/TextButton"
     }
     else
     { 
-        "MainWindow/MainScene/RootContainer/OtherScrollView/NoteButton"
+        "MainWindow/MainScene/RootContainer/OtherScrollView/TextButton"
     }
 }
 
@@ -30,14 +30,14 @@ fn handle(event_number: i32) -> bool
     if event_number == events::MAIN_SCENE_LOADED
     {
         // Shows at a glance that Goose runs the app
-        rfg::set_text(note_button(), "Note (Goose)");
-        rfg::connect_event(note_button(), rfg::ON_CLICK, events::NOTE_CLICKED);
+        rfg::set_text(text_button(), "Text (Goose)");
+        rfg::connect_event(text_button(), rfg::ON_CLICK, events::TEXT_CLICKED);
         return true;
     }
 
-    if event_number == events::NOTE_CLICKED
+    if event_number == events::TEXT_CLICKED
     {
-        print("This is a function written in Goose! The Note button was clicked");
+        print("This is a function written in Goose! The Text button was clicked");
         return true;
     }
 

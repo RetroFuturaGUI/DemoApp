@@ -3,6 +3,6 @@
 namespace events;
 
 let MAIN_SCENE_LOADED: i32 = 0;
-let NOTE_CLICKED: i32 = 1;
+let TEXT_CLICKED: i32 = 1;
 let TEST_SCENE_LOADED: i32 = 2;
 let HONK_CLICKED: i32 = 3;
