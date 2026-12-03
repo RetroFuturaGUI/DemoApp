@@ -6,8 +6,8 @@
     <Platforms>{ "Windows", "Linux", "Android" }</Platforms>
 
     <Windows>
-        <Language Name="Goose" Standard="latest"/>
-        <Compiler>"MSVC"</Compiler>
+        <Language Name="C++" Standard="23"/>
+        <Compiler>"GCC"</Compiler>
         <CompilerFlags>{ "Wall", "Werror" }</CompilerFlags>
     </Windows>
     <Linux>
