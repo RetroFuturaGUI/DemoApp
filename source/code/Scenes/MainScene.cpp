@@ -29,6 +29,7 @@ namespace
         SceneButton { ._Name = "TextButton", ._Scene = "TextScene", ._Label = "Text" },
         SceneButton { ._Name = "ShapeButton", ._Scene = "ShapeScene", ._Label = "Widget shapes" },
         SceneButton { ._Name = "ScrollButton", ._Scene = "ScrollScene", ._Label = "Scroll views" },
+        SceneButton { ._Name = "GraphButton", ._Scene = "GraphScene", ._Label = "Graphs" },
 #if !defined(TARGET_PLATFORM_ANDROID) //an app there fills the screen: no frame, and no second window to dock
         SceneButton { ._Name = "WindowButton", ._Scene = "WindowScene", ._Label = "Window" },
 #endif
