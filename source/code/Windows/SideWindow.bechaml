@@ -1,0 +1,5 @@
+<!-- The window test's second window, which WindowScene opens and docks to the main window. Dragged by its title near one of
+     the main window's edges, it shows where it would dock and docks there when let go -->
+<Window Name="SideWindow" Title="Side window" Width=420 Height=320 Aesthetic=Aesthetics.FlatDesign>
+    <Scene Name="SideScene" Start/>
+</Window>

@@ -6,6 +6,7 @@
     <Scene Name="MainScene" Start/>
     <Scene Name="ColorfulPopScene"/>
     <Scene Name="TextScene"/>
+    <Scene Name="WindowScene" ExcludeOn={ "Android" }/> <!-- An app on Android fills the screen: it has no frame, and no second window to dock -->
     <Scene Name="TestScene"/>
     <Scene Name="Y2KFuturismScene"/>
     <Scene Name="SynthwaveScene"/>
