@@ -20,7 +20,6 @@ namespace
     constexpr std::array<std::string_view, 2> SpacingNames { "By index", "Stretched" };
     constexpr std::array<std::string_view, 2> OrientationNames { "Horizontal", "Vertical" };
     constexpr std::array<std::string_view, 2> DirectionNames { "Normal", "Inverted" };
-    constexpr std::array<std::string_view, 2> ModeNames { "Bars", "Wave" };
 
     constexpr std::array StartingColors
     {
@@ -236,7 +235,6 @@ void DemoApp::GraphScene::addHistogramPage(ControlPage& page)
     page.AddButton("Clear and bin again", [this]() { regenerateBars(); });
     page.AddCheckBox("Auto range", _isBarAutoRange, [this](const bool isOn) { _isBarAutoRange = isOn; bindBars(); });
     page.AddSlider("Bar gap", 0.0f, 16.0f, _barInterstice, 1, [this](const f32 value) { _barInterstice = value; applyBarLook(); });
-    page.AddComboBox("Mode", ModeNames, static_cast<uSize>(_barMode), [this](const uSize index) { _barMode = choiceAt<RetroFuturaGUI::GraphMode>(index, ModeNames); applyBarLook(); });
     page.AddComboBox("Orientation", OrientationNames, static_cast<uSize>(_barOrientation), [this](const uSize index)
     {
         _barOrientation = choiceAt<RetroFuturaGUI::IRangedValue::Orientation>(index, OrientationNames);
@@ -444,7 +442,6 @@ void DemoApp::GraphScene::applyBarLook()
 
     _bars->SetBarInterstice(_barInterstice);
     _bars->SetOrientation(_barOrientation);
-    _bars->GetGraph().SetMode(_barMode);
     ApplyFill(_bars->GetGraph(), _barFill);
     ApplyRaster(_bars->GetGraph(), _barRaster);
 }

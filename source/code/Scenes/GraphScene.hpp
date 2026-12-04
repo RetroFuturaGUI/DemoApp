@@ -132,7 +132,6 @@ namespace DemoApp
         bool
             _isBarLive { false },
             _isBarAutoRange { true };
-        RetroFuturaGUI::GraphMode _barMode { RetroFuturaGUI::GraphMode::Bar };
         RetroFuturaGUI::IRangedValue::Orientation _barOrientation { RetroFuturaGUI::IRangedValue::Orientation::Horizontal };
         FillSettings _barFill {};
         RasterSettings _barRaster {};
