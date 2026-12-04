@@ -1,0 +1,17 @@
+<!-- The Carousel scene's Flavor -->
+<Flavors>
+    <!-- A rounded tile, white in its middle and pale blue toward its edges, in a thin light rim that glows blue while hovered
+         and flashes when clicked. Its text is a dark blue gray -->
+    <Flavor Name="PlazaTile">
+        <Background Colors:Enabled={ #FFFFFFF0, #E6F0FAE0, #C4DAF0D0 } Colors:Hover={ #FFFFFFFF, #EEF6FFF0, #CFE6FFE0 }
+                    Colors:Clicked={ #E6F0FAFF, #CFE2F5F0, #A9C8EAE0 } Colors:Disabled={ #B0B4BAC0, #9CA2AAB0, #8A9098A0 }
+                    FillType="RadialShift" GradientAnimationSpeed=0.0 CornerRadii={ 18.0, 18.0, 18.0, 18.0 }/>
+        <Border Colors={ #FFFFFFC0 } Width=2.0 CornerRadii={ 18.0, 18.0, 18.0, 18.0 }>
+            <Glow Shown Width=12.0 Colors:Enabled={ 0.3, 0.6, 1.0, 0.0 } Colors:Hover={ 0.3, 0.6, 1.0, 0.6 } Colors:Clicked={ 0.3, 0.6, 1.0, 0.6 }>
+                <Flash On="Clicked" Opacities={ 1.0, 0.0 } Widths={ 8.0, 0.0 } StartTime=60 EndTime=540/>
+            </Glow>
+        </Border>
+        <Text FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#24364F/>
+        <Icon Colors=#24364F/>
+    </Flavor>
+</Flavors>

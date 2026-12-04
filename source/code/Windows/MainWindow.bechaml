@@ -10,6 +10,7 @@
     <Scene Name="ScrollScene"/>
     <Scene Name="GraphScene"/>
     <Scene Name="PrefabScene"/>
+    <Scene Name="CarouselScene"/>
     <Scene Name="WindowScene" ExcludeOn={ "Android" }/> <!-- An app on Android fills the screen: it has no frame, and no second window to dock -->
     <Scene Name="TestScene"/>
     <Scene Name="Y2KFuturismScene"/>

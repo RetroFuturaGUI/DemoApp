@@ -1,0 +1,65 @@
+<!-- The Carousel. Widgets on a ring that turns one place at a time. Every widget faces
+     the eye wherever it is on the ring. The portal and the bobbing tile each sit in a Node, which faces the eye for them,
+     while they keep their own motions inside it -->
+<Scene Name="CarouselScene" Title="Carousel">
+    <Slot>void ChangeAxis()</Slot>
+
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.08, 0.74, 0.09, 0.09 }
+             Columns={ 0.05, 0.2, 0.075, 0.35, 0.075, 0.2, 0.05 }
+             Layers=1>
+
+        <Label Name="Title" Row=0 Column=1 ColSpan=5>
+            <Text String="Carousel: Previous and Next turn the ring, the axis it turns around is picked below" FontSize=15.0 FontUnit="Points" Alignment="Left"/>
+        </Label>
+
+        <!-- Seen a little from above, so the back of the ring shows over its front. The ring is 2.6 units wide, 1.4 high and
+             1.3 deep, and lies along the two that aren't its axis. Its widgets are sized in its height -->
+        <Environment Name="Plaza" Row=1 Column=0 ColSpan=7 Extent={ 1.7777778, 1.0, 1.0 } Fit="Contain" Perspective=900.0 Rotation={ -12.0, 0.0, 0.0 }>
+            <Carousel Name="Ring" Size={ 2.6, 1.4, 1.3 } Axis="Y">
+                <TurnTransition Duration=450 Easing="EaseInOut"/>
+
+                <Button Name="PlayTile" Size={ 0.32, 0.38, 0.01 } Flavors={ Flavors.PlazaTile }>
+                    <Text String="Play"/>
+                </Button>
+                <Button Name="ShopTile" Size={ 0.32, 0.38, 0.01 } Flavors={ Flavors.PlazaTile }>
+                    <Text String="Shop"/>
+                </Button>
+                <SvgImage Name="CatTile" SvgImagePath=RetroFuturaGUI.Images.cat.svg Size={ 0.3, 0.3, 0.01 }/>
+                <!-- The portal model turning around its own upright axis inside the Node that faces the eye -->
+                <Node Name="PortalNode" Size={ 0.4, 0.4, 0.4 }>
+                    <Model Name="Portal" ModelPath=RetroFuturaGUI.Models.Portal.Portal.obj Size={ 0.5, 0.5, 0.5 }>
+                        <RotateY From=0.0 To=360.0 Speed=20.0/>
+                    </Model>
+                </Node>
+                <Slider Name="VolumeTile" Size={ 0.36, 0.08, 0.01 } Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.6/>
+                <!-- A tile bobbing up and down inside its Node, which faces the eye for it -->
+                <Node Name="BobNode" Size={ 0.38, 0.38, 0.38 }>
+                    <Button Name="NewsTile" Size={ 0.84, 1.0, 0.01 } Flavors={ Flavors.PlazaTile }>
+                        <Text String="News"/>
+                        <MoveY From=-0.06 To=0.06 Speed=0.12 Easing="EaseInOut" Alternate/>
+                    </Button>
+                </Node>
+                <Label Name="ClockTile" Size={ 0.32, 0.16, 0.01 }>
+                    <Text String="12:00" FontSize=28.0 FontWeight="Bold" Colors=#FFFFFF/>
+                </Label>
+            </Carousel>
+        </Environment>
+
+        <Button Name="PreviousButton" Row=2 Column=1 Padding=6.0 OnClick=@Ring.Previous>
+            <Text String="Previous" FontSize=15.0 FontUnit="Points"/>
+        </Button>
+        <!-- Opens upward, as it sits at the window's bottom. The Aesthetic colors its text, but gives it no font -->
+        <ComboBox Name="AxisChoice" Row=2 Column=3 Padding=6.0 Items={ "X axis", "Y axis", "Z axis" } Index=1 DropDownPosition="Top"
+                  OnIndexChanged=Slots.ChangeAxis>
+            <ItemText FontFamily={ "Arial", 15.0, "Points", "Roman", "Normal" } Alignment="Center"/>
+        </ComboBox>
+        <Button Name="NextButton" Row=2 Column=5 Padding=6.0 OnClick=@Ring.Next>
+            <Text String="Next" FontSize=15.0 FontUnit="Points"/>
+        </Button>
+
+        <Button Name="BackButton" Row=3 Column=5 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.CarouselScene) }>
+            <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+        </Button>
+    </Lasagna>
+</Scene>

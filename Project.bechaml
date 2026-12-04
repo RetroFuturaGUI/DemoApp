@@ -11,7 +11,7 @@
         <CompilerFlags>{ "Wall", "Werror" }</CompilerFlags>
     </Windows>
     <Linux>
-        <Language Name="Goose" Standard="latest"/>
+        <Language Name="C++" Standard="23"/>
         <Compiler>"GCC"</Compiler>
         <CompilerFlags>{ "Wall", "Wextra", "Werror" }</CompilerFlags>
     </Linux>

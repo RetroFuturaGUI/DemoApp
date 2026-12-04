@@ -1,5 +1,6 @@
 #include "ControlPanel.hpp"
 #include "FontManager.hpp"
+#include "LabeledCheckBox_prefab.hpp"
 #include "TextLayout.hpp"
 #include <format>
 #include <utility>
@@ -14,7 +15,6 @@ namespace
         RowPadding { 3.0f },
         CaptionFontSize { 13.0f };
 
-    constexpr glm::vec3 CheckBoxSize { 26.0f, 26.0f, 0.01f };
 
     void styleCaption(RetroFuturaGUI::WidgetText& text, std::string_view string, const RetroFuturaGUI::TextAlignment alignment)
     {
@@ -22,6 +22,14 @@ namespace
         text.SetFontSize(CaptionFontSize, RetroFuturaGUI::FontSizeUnit::Points);
         text.SetAlignment(alignment);
         text.SetPadding(4.0f);
+    }
+
+    void captionCheckBox(RetroFuturaGUI::Button* caption, std::string_view string)
+    {
+        if(!caption)
+            return;
+
+        styleCaption(caption->GetText(), string, RetroFuturaGUI::TextAlignment::Left);
     }
 
     std::string formatValue(const f32 value, const u32 decimals)
@@ -91,14 +99,14 @@ RetroFuturaGUI::CheckBox* DemoApp::ControlPage::AddCheckBox(std::string_view cap
     if(!takeRows(1, row))
         return nullptr;
 
-    addCaption(caption, row);
-
-    RetroFuturaGUI::CheckBox* checkBox { _lasagna->AddWidget<RetroFuturaGUI::CheckBox>(nextName("CheckBox"), RetroFuturaGUI::CellPlacement { ._Row = row, ._Column = 1, ._SizingMode = RetroFuturaGUI::SizingMode::FIXED }) };
+    //The box with its caption beside it, across the whole row: a click on the caption toggles it too
+    const RetroFuturaGUI::Prefabs::LabeledCheckBox labeled { RetroFuturaGUI::Prefabs::LabeledCheckBox::Build(*_lasagna, nextName("CheckBox"), RetroFuturaGUI::CellPlacement { ._Row = row, ._Column = 0, ._ColSpan = 3 }) };
+    RetroFuturaGUI::CheckBox* checkBox { labeled._Box.Get() };
 
     if(!checkBox)
         return nullptr;
 
-    checkBox->SetSize(CheckBoxSize);
+    captionCheckBox(labeled._Caption.Get(), caption);
     checkBox->SetValue(value, false);
     checkBox->Connect_OnValueChanged([checkBox, onChange = std::move(onChange)]()
     {
