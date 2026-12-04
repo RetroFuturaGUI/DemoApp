@@ -1,17 +1,18 @@
 <!-- The side window's only scene: a title bar to drag it by, with buttons to undock and close it, and a note on docking -->
 <Scene Name="SideScene" Title="Side window">
     <Lasagna Name="RootLasagna" Rows={ 0.16, 0.84 } Columns=1 Layers=1>
-        <MenuBar Name="TitleBar" Row=0 Column=0 DockingEdge="Top">
+        <!-- The right end keeps the close button off the bar's border -->
+        <MenuBar Name="TitleBar" Row=0 Column=0 DockingEdge="Top" InnerPadding={ 0.0, 4.0, 0.0, 0.0 }>
             <Label Name="Title" FlexSizing="Star" Width=1.0 IsWindowDrag Size={ 300.0, 40.0, 0.01 }>
                 <Text String="Side window" FontSize=16.0 Alignment="Left" Colors=#FFFFFF Padding=8.0/>
             </Label>
             <Button Name="UndockButton" FlexSizing="Fixed" Width=90.0 OnClick=Window.Undock Size={ 90.0, 38.0, 0.01 }>
                 <Text String="Undock" FontSize=14.0 Alignment="Center" Colors=#FFFFFF/>
             </Button>
-            <Button Name="CloseButton" FlexSizing="Square" OnClick=Window.CloseWindow Size={ 40.0, 38.0, 0.01 }>
-                <Background Colors:Enabled={ 0, 0, 0, 0 } Colors:Hover=#C42B1CFF Colors:Clicked=#A3261AFF FillType="Solid"/>
-                <Border Width=0.0/>
-                <Text String="×" FontSize=18.0 Alignment="Center" Colors=#FFFFFF/>
+            <!-- The menu bar button, red while hovered and pressed -->
+            <Button Name="CloseButton" FlexSizing="Square" OnClick=Window.CloseWindow Size={ 40.0, 38.0, 0.01 } Flavors={ Flavors.FlatDesignMenuBarButton }>
+                <Background Colors:Hover=#C42B1C Colors:Clicked=#A3261A/>
+                <Text String="×"/>
             </Button>
         </MenuBar>
         <Label Name="Note" Row=1 Column=0 Padding=12.0>
