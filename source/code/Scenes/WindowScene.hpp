@@ -34,6 +34,7 @@ namespace DemoApp
     private:
         void addCornersPage(ControlPage& page);
         void addDockingPage(ControlPage& page);
+        void addGlowPage(ControlPage& page);
 
         /// @brief Docks the side window to an edge of this window, opening it first when it isn't open
         void dockSideWindow(const RetroFuturaGUI::DockEdge edge);
@@ -48,6 +49,8 @@ namespace DemoApp
         void applyShape();
         void applyFrame();
         void applyFills();
+        void applyGlows();
+        void applySquaringTime();
 
         OrientationLayout _layout { 0.55f, 0.35f, 0.02f };
         ControlPanel _controlPanel {};
@@ -72,8 +75,16 @@ namespace DemoApp
             _isBackgroundEdited { false },
             _isFrameEdited { false };
 
+    //Frame glow
+        EffectSettings
+            _frameGlow { ._Color = glm::vec4(0.36f, 0.68f, 0.89f, 0.7f), ._Width = 10.0f },
+            _frameInnerGlow { ._Color = glm::vec4(1.0f, 1.0f, 1.0f, 0.4f), ._Width = 3.0f, ._Distance = 1.0f };
+        bool _isGlowOverBackground { false };
+
     //Docking
-        f32 _dockingPadding { 0.0f };
+        f32
+            _dockingPadding { 0.0f },
+            _squaringTime { 0.0f }; //in milliseconds
         bool _squaresDockedCorners { true };
         std::optional<RetroFuturaGUI::DockEdge> _pendingDock {};
 

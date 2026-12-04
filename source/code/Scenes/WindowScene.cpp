@@ -9,7 +9,7 @@
 
 namespace
 {
-    constexpr std::array<std::string_view, 4> PageNames { "Corners & frame", "Background colors", "Frame colors", "Docking" };
+    constexpr std::array<std::string_view, 5> PageNames { "Corners & frame", "Background colors", "Frame colors", "Frame glow", "Docking" };
     constexpr u32 RowsPerPage { 15 };
     constexpr std::array<std::string_view, 4> CornerNames { "Top left", "Top right", "Bottom right", "Bottom left" };
     constexpr std::array<std::string_view, 4> CutNames { "Cut top left", "Cut top right", "Cut bottom right", "Cut bottom left" };
@@ -27,6 +27,15 @@ namespace
         for(const RetroFuturaGUI::ColorState state : DemoApp::EditedColorStates)
             part.SetColors(std::span<const glm::vec4> {}, state); //no colors of its own. the Aesthetic's again
     }
+
+    template<class Effect> void resetEffect(Effect& effect)
+    {
+        for(const RetroFuturaGUI::EffectSetting setting : { RetroFuturaGUI::EffectSetting::Shown, RetroFuturaGUI::EffectSetting::Width,
+            RetroFuturaGUI::EffectSetting::Degree, RetroFuturaGUI::EffectSetting::Distance })
+            effect.ResetSetting(setting);
+
+        DemoApp::ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { effect.SetColors(std::span<const glm::vec4> {}, state); });
+    }
 }
 
 DemoApp::WindowScene::~WindowScene()
@@ -40,8 +49,12 @@ DemoApp::WindowScene::~WindowScene()
         return;
 
     _parentWindow->SetDockingPadding(0.0f);
+    _parentWindow->ResetTransition(RetroFuturaGUI::TransitionProperty::CornerRadii);
     resetPart(_parentWindow->GetBackground());
     resetPart(_parentWindow->GetBorder());
+    resetEffect(_parentWindow->GetBorder().GetGlow());
+    resetEffect(_parentWindow->GetBorder().GetInnerGlow());
+    _parentWindow->GetBorder().EnableGlowOverBackground(false);
     _parentWindow->GetBorder().ResetSetting(RetroFuturaGUI::StyleSetting::Width);
     _parentWindow->SetBorderGap(0.0f); //lays the scenes out again inside the frame's width as it is now
 }
@@ -52,13 +65,15 @@ void DemoApp::WindowScene::SetUp()
     {
         _frameWidth = _parentWindow->GetBorder().GetWidth();
         _frameGap = _parentWindow->GetBorderGap();
+        _squaringTime = static_cast<f32>(_parentWindow->GetTransition(RetroFuturaGUI::TransitionProperty::CornerRadii)._Duration.count());
     }
 
     _controlPanel.Build(_controls.Get(), PageNames, RowsPerPage);
     addCornersPage(_controlPanel.GetPage(0));
     AddFillControls(_controlPanel.GetPage(1), _backgroundFill, [this]() { _isBackgroundEdited = true; applyFills(); });
     AddFillControls(_controlPanel.GetPage(2), _frameFill, [this]() { _isFrameEdited = true; applyFills(); });
-    addDockingPage(_controlPanel.GetPage(3));
+    addGlowPage(_controlPanel.GetPage(3));
+    addDockingPage(_controlPanel.GetPage(4));
 
     Tick();
 }
@@ -163,6 +178,15 @@ void DemoApp::WindowScene::addDockingPage(ControlPage& page)
         RetroFuturaGUI::Window::EnableSquaredCornersWhenDocked(isOn);
         applyShape(); //the corners are worked out again
     });
+
+    page.AddSlider("Squaring time (ms)", 0.0f, 1000.0f, _squaringTime, 0, [this](const f32 value) { _squaringTime = value; applySquaringTime(); });
+}
+
+void DemoApp::WindowScene::addGlowPage(ControlPage& page)
+{
+    AddEffectControls(page, "Glow", EffectKind::Glow, _frameGlow, [this]() { applyGlows(); });
+    page.AddCheckBox("Glow over background", _isGlowOverBackground, [this](const bool isOn) { _isGlowOverBackground = isOn; applyGlows(); });
+    AddEffectControls(page, "Inner", EffectKind::InnerGlow, _frameInnerGlow, [this]() { applyGlows(); });
 }
 
 void DemoApp::WindowScene::dockSideWindow(const RetroFuturaGUI::DockEdge edge)
@@ -227,6 +251,27 @@ void DemoApp::WindowScene::applyFrame()
 
     _parentWindow->GetBorder().SetWidth(_frameWidth);
     _parentWindow->SetBorderGap(_frameGap); //lays the scenes out again, inside the new width too
+}
+
+void DemoApp::WindowScene::applyGlows()
+{
+    if(!_parentWindow)
+        return;
+
+    RetroFuturaGUI::Border& border { _parentWindow->GetBorder() };
+    ApplyGlow(border.GetGlow(), _frameGlow);
+    ApplyInnerGlow(border.GetInnerGlow(), _frameInnerGlow);
+    border.EnableGlowOverBackground(_isGlowOverBackground); //the glow from the frame's inner edge, while there is a gap
+}
+
+void DemoApp::WindowScene::applySquaringTime()
+{
+    if(!_parentWindow)
+        return;
+
+    RetroFuturaGUI::Transition transition { _parentWindow->GetTransition(RetroFuturaGUI::TransitionProperty::CornerRadii) };
+    transition._Duration = std::chrono::milliseconds(static_cast<i64>(_squaringTime));
+    _parentWindow->SetTransition(RetroFuturaGUI::TransitionProperty::CornerRadii, transition);
 }
 
 void DemoApp::WindowScene::applyFills()
