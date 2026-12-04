@@ -21,16 +21,16 @@ namespace
         return static_cast<Enum>(std::min(index, N - 1));
     }
 
-    //FlatDesign's button: slate, lighter while hovered, darker while clicked and disabled
+    //FlatDesign's button: dark gray, lighter while hovered and clicked, darker while disabled
     DemoApp::FillSettings startingBackgroundFill()
     {
         DemoApp::FillSettings fill {};
         constexpr std::array stateColors
         {
-            glm::vec4(0.204f, 0.286f, 0.369f, 1.0f),
-            glm::vec4(0.255f, 0.357f, 0.463f, 1.0f),
-            glm::vec4(0.173f, 0.243f, 0.314f, 1.0f),
-            glm::vec4(0.173f, 0.243f, 0.314f, 1.0f)
+            glm::vec4(0.2f, 0.2f, 0.2f, 1.0f),
+            glm::vec4(0.3f, 0.3f, 0.3f, 1.0f),
+            glm::vec4(0.4f, 0.4f, 0.4f, 1.0f),
+            glm::vec4(0.1f, 0.1f, 0.1f, 1.0f)
         };
 
         for(uSize state = 0; state < fill._Colors.size(); ++state)
