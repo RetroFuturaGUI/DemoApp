@@ -52,7 +52,7 @@ namespace DemoApp
         struct ColorSliders
         {
             RetroFuturaGUI::Slider
-                * _Value { nullptr },
+                * _Brightness { nullptr },
                 * _Alpha { nullptr };
         };
 

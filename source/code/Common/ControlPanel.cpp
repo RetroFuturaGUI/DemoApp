@@ -192,7 +192,7 @@ DemoApp::ControlPage::ColorSliders DemoApp::ControlPage::addColorSliders(RetroFu
     const RetroFuturaGUI::AxisDefinition axis
     {
         ._RowDefinition = { 0.5f, 0.5f },
-        ._ColumnDefinition = { 0.36f, 0.64f },
+        ._ColumnDefinition = { 0.5f, 0.5f },
         ._LayerDefinition = { 1.0f }
     };
     RetroFuturaGUI::Lasagna* lasagna { _lasagna->AddWidget<RetroFuturaGUI::Lasagna>(nextName("ColorSliders"), RetroFuturaGUI::CellPlacement { ._Row = row, ._Column = 0, ._RowSpan = rowSpan }, axis) };
@@ -226,13 +226,13 @@ DemoApp::ControlPage::ColorSliders DemoApp::ControlPage::addColorSliders(RetroFu
         return slider;
     };
 
-    return ColorSliders { ._Value = addSlider("Value", 0, false), ._Alpha = addSlider("Alpha", 1, true) };
+    return ColorSliders { ._Brightness = addSlider("Brightness", 0, false), ._Alpha = addSlider("Alpha", 1, true) };
 }
 
 void DemoApp::ControlPage::followPicker(const RetroFuturaGUI::ColorPicker& picker, const ColorSliders& sliders)
 {
-    if(sliders._Value)
-        sliders._Value->SetValue<f32>(picker.GetBrightness(), false);
+    if(sliders._Brightness)
+        sliders._Brightness->SetValue<f32>(picker.GetBrightness(), false);
 
     if(sliders._Alpha)
         sliders._Alpha->SetValue<f32>(picker.GetAlpha(), false);
