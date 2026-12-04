@@ -22,6 +22,9 @@ NAME_ARGS=(
     -o -iname "*.vs" -o -iname "*.fs" -o -iname "*.gs"
     -o -iname "*.glsl" -o -iname "*.hlsl" -o -iname "*.comp"
     -o -iname "*.vert" -o -iname "*.frag" -o -iname "*.geom"
+    -o -iname "*.cs"  -o -iname "*.css"  -o -iname "*.js"
+    -o -iname "*.html" -o -iname "*.ts"  -o -iname "*.py"
+    -o -iname "*.rs"
 )
 
 # Directories to always skip (build output, VCS metadata).

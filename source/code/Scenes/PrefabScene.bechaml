@@ -1,44 +1,102 @@
-<!-- The prefabs RetroFuturaGUI ships, placed as they come and with an instance's own settings: ColorSetup on the left, the
-     SpinBoxes, StepperSliders and LabeledCheckBoxes on the right -->
-<Scene Name="PrefabScene" Title="Prefabs">
-    <Lasagna Name="RootLasagna"
-             Rows={ 0.04, 0.06, 0.1, 0.1, 0.06, 0.1, 0.1, 0.06, 0.08, 0.08, 0.08, 0.1, 0.04 }
-             Columns={ 0.03, 0.55, 0.04, 0.35, 0.03 }
-             Layers=1>
+<!-- The prefabs RetroFuturaGUI ships, placed as they come and with an instance's own settings, on three pages. Prefabs: ColorSetup
+     on the left, the SpinBoxes, StepperSliders and LabeledCheckBoxes on the right. MediaPlayer: the player, and beside it the
+     metadata of the file it plays, read by the scene's code. ScrollTable: a table too big for its view either way, and a list
+     that only overflows downward, both filled by the scene's code -->
+<Scene Name="PrefabScene" Title="Prefabs" OnLoad={ Slots.FollowMediaPlayer, Slots.FillScrollTables }>
+    <Slot>void FollowMediaPlayer()</Slot>
+    <Slot>void FillScrollTables()</Slot>
 
-        <Label Name="ColorSetupLabel" Row=1 Column=1>
-            <Text String="ColorSetup" FontSize=15.0 FontUnit="Points" Alignment="Left"/>
-        </Label>
-        <Prefab:ColorSetup Name="ColorSetup" Row=2 Column=1 RowSpan=10/>
+    <Lasagna Name="RootLasagna" Rows={ 0.92, 0.08 } Columns={ 0.03, 0.59, 0.35, 0.03 } Layers=1>
+        <Tab Name="Pages" Row=0 Column=0 ColSpan=4>
+            <Lasagna Name="PrefabsPage" Title="Prefabs"
+                     Rows={ 0.04, 0.07, 0.11, 0.11, 0.07, 0.11, 0.11, 0.07, 0.09, 0.09, 0.09, 0.04 }
+                     Columns={ 0.03, 0.55, 0.04, 0.35, 0.03 }
+                     Layers=1>
 
-        <Label Name="SpinBoxLabel" Row=1 Column=3>
-            <Text String="SpinBox: as it comes, and F32 from 0 to 1 by 0.1" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
-        </Label>
-        <Prefab:SpinBox Name="CountSpinBox" Row=2 Column=3 Padding=4.0/>
-        <Prefab:SpinBox Name="FractionSpinBox" Row=3 Column=3 Padding=4.0>
-            <@ValueBox Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.1 Value=0.5/>
-        </Prefab:SpinBox>
+                <Label Name="ColorSetupLabel" Row=1 Column=1>
+                    <Text String="ColorSetup" FontSize=15.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:ColorSetup Name="ColorSetup" Row=2 Column=1 RowSpan=9/>
 
-        <Label Name="StepperSliderLabel" Row=4 Column=3>
-            <Text String="StepperSlider: as it comes, and I32 from 0 to 10" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
-        </Label>
-        <Prefab:StepperSlider Name="FractionStepper" Row=5 Column=3 Padding=4.0/>
-        <Prefab:StepperSlider Name="CountStepper" Row=6 Column=3 Padding=4.0>
-            <@ActualSlider Type="I32" MinValue=0 MaxValue=10 StepSize=1 Value=5/>
-        </Prefab:StepperSlider>
+                <Label Name="SpinBoxLabel" Row=1 Column=3>
+                    <Text String="SpinBox: as it comes, and F32 from 0 to 1 by 0.1" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:SpinBox Name="CountSpinBox" Row=2 Column=3 Padding=4.0/>
+                <Prefab:SpinBox Name="FractionSpinBox" Row=3 Column=3 Padding=4.0>
+                    <@ValueBox Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.1 Value=0.5/>
+                </Prefab:SpinBox>
 
-        <Label Name="LabeledCheckBoxLabel" Row=7 Column=3>
-            <Text String="LabeledCheckBox: as it comes, and checked with its own text" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
-        </Label>
-        <Prefab:LabeledCheckBox Name="PlainCheck" Row=8 Column=3 Padding=2.0/>
-        <Prefab:LabeledCheckBox Name="GridCheck" Row=9 Column=3 Padding=2.0>
-            <@Box Value=True/>
-            <@Caption>
-                <Text String="Show grid"/>
-            </@Caption>
-        </Prefab:LabeledCheckBox>
+                <Label Name="StepperSliderLabel" Row=4 Column=3>
+                    <Text String="StepperSlider: as it comes, and I32 from 0 to 10" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:StepperSlider Name="FractionStepper" Row=5 Column=3 Padding=4.0/>
+                <Prefab:StepperSlider Name="CountStepper" Row=6 Column=3 Padding=4.0>
+                    <@ActualSlider Type="I32" MinValue=0 MaxValue=10 StepSize=1 Value=5/>
+                </Prefab:StepperSlider>
 
-        <Button Name="BackButton" Row=11 Column=3 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.PrefabScene) }>
+                <Label Name="LabeledCheckBoxLabel" Row=7 Column=3>
+                    <Text String="LabeledCheckBox: as it comes, and checked with its own text" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:LabeledCheckBox Name="PlainCheck" Row=8 Column=3 Padding=2.0/>
+                <Prefab:LabeledCheckBox Name="GridCheck" Row=9 Column=3 Padding=2.0>
+                    <@Box Value=True/>
+                    <@Caption>
+                        <Text String="Show grid"/>
+                    </@Caption>
+                </Prefab:LabeledCheckBox>
+            </Lasagna>
+
+            <!-- The player on the left. On the right the playing file's cover art, its title, scrolling when it doesn't fit, and
+                 below them everything the file says about itself, one field a row: its tags, its format and every other tag it
+                 carries. The wheel scrolls through a long list -->
+            <Lasagna Name="MediaPlayerPage" Title="MediaPlayer"
+                     Rows={ 0.04, 0.07, 0.85, 0.04 }
+                     Columns={ 0.03, 0.6, 0.03, 0.31, 0.03 }
+                     Layers=1>
+
+                <Label Name="MediaPlayerLabel" Row=1 Column=1>
+                    <Text String="MediaPlayer: a video, or an audio file's spectrum. Open remembers the files for Previous and Next" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:MediaPlayer Name="MediaPlayer" Row=2 Column=1 Padding=4.0/>
+
+                <Label Name="MetadataLabel" Row=1 Column=3>
+                    <Text String="Metadata" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Lasagna Name="Metadata" Row=2 Column=3 Rows={ 0.4, 0.08, 0.52 } Columns={ 1.0 } Layers=1>
+                    <Image Name="CoverArt" Row=0 Column=0 Padding=8.0/>
+                    <Label Name="TrackTitle" Row=1 Column=0 ScrollSpeed=24.0 ScrollRepeat ScrollRepeatGap=32.0 ScrollWhenCut>
+                        <Text String="Nothing open" FontSize=15.0 FontUnit="Points" FontWeight="Bold" Alignment="Left" Padding=6.0/>
+                    </Label>
+                    <Table Name="Details" Row=2 Column=0 Padding=4.0 RowSelection="None">
+                        <CellStyle FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } TextAlignment="Left" TextPadding=6.0/>
+                    </Table>
+                </Lasagna>
+            </Lasagna>
+
+            <!-- Left a sheet wider and taller than its view, so both sliders show; right a list as wide as its view, so only the
+                 vertical one does -->
+            <Lasagna Name="ScrollTablePage" Title="ScrollTable"
+                     Rows={ 0.04, 0.07, 0.85, 0.04 }
+                     Columns={ 0.03, 0.55, 0.04, 0.35, 0.03 }
+                     Layers=1>
+
+                <Label Name="SheetLabel" Row=1 Column=1>
+                    <Text String="ScrollTable: 200 rows and 26 columns, selecting several rows" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:ScrollTable Name="Sheet" Row=2 Column=1 Padding=4.0>
+                    <@Content RowSelection="Multiple"/>
+                </Prefab:ScrollTable>
+
+                <Label Name="ListLabel" Row=1 Column=3>
+                    <Text String="A list that fits across, selecting one row" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+                </Label>
+                <Prefab:ScrollTable Name="List" Row=2 Column=3 Padding=4.0>
+                    <@Content RowSelection="Single"/>
+                </Prefab:ScrollTable>
+            </Lasagna>
+        </Tab>
+
+        <Button Name="BackButton" Row=1 Column=2 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.PrefabScene) }>
             <Text String="Back" FontSize=15.0 FontUnit="Points"/>
         </Button>
     </Lasagna>

@@ -59,7 +59,7 @@ void DemoApp::ScrollScene::SetUp()
     {
         _viewport->Connect_OnXScrolled([this]() { followOnBar(_xBar.Get(), ScrollAxis::X); }, false);
         _viewport->Connect_OnYScrolled([this]() { followOnBar(_yBar.Get(), ScrollAxis::Y); }, false);
-        _viewport->Connect_OnZScrolled([this]() { followOnBar(_zBar.Get(), ScrollAxis::Z); }, false);
+        _viewport->Connect_OnZScrolled([this]() { followOnBar(_zKnob.Get(), ScrollAxis::Z); }, false);
         _viewport->SetWheelScrollStep(_wheelStep);
     }
 
@@ -81,7 +81,7 @@ void DemoApp::ScrollScene::Tick()
     //A bar can only scroll while its axis is on and the content reaches past the view along it, which changes as the view resizes
     for(const ScrollAxis axis : { ScrollAxis::X, ScrollAxis::Y, ScrollAxis::Z })
     {
-        RetroFuturaGUI::Slider* bar { getBar(axis) };
+        RetroFuturaGUI::IRangedSingleValue* bar { getBar(axis) };
 
         if(!bar)
             continue;
@@ -111,9 +111,9 @@ void DemoApp::ScrollScene::ScrollFromYBar()
     scrollFromBar(_yBar.Get(), ScrollAxis::Y);
 }
 
-void DemoApp::ScrollScene::ScrollFromZBar()
+void DemoApp::ScrollScene::ScrollFromZKnob()
 {
-    scrollFromBar(_zBar.Get(), ScrollAxis::Z);
+    scrollFromBar(_zKnob.Get(), ScrollAxis::Z);
 }
 
 void DemoApp::ScrollScene::addAxesPage(ControlPage& page)
@@ -285,7 +285,7 @@ void DemoApp::ScrollScene::applyScrollAxes()
     Tick(); //the bars follow at once
 }
 
-void DemoApp::ScrollScene::scrollFromBar(RetroFuturaGUI::Slider* bar, const ScrollAxis axis)
+void DemoApp::ScrollScene::scrollFromBar(RetroFuturaGUI::IRangedSingleValue* bar, const ScrollAxis axis)
 {
     if(!bar)
         return;
@@ -296,7 +296,7 @@ void DemoApp::ScrollScene::scrollFromBar(RetroFuturaGUI::Slider* bar, const Scro
     _viewport->SetScrollPosition(axis, bar->GetValue<f32>() * _viewport->GetMaxScrollPosition(axis));
 }
 
-void DemoApp::ScrollScene::followOnBar(RetroFuturaGUI::Slider* bar, const ScrollAxis axis)
+void DemoApp::ScrollScene::followOnBar(RetroFuturaGUI::IRangedSingleValue* bar, const ScrollAxis axis)
 {
     if(!bar)
         return;
@@ -308,14 +308,14 @@ void DemoApp::ScrollScene::followOnBar(RetroFuturaGUI::Slider* bar, const Scroll
     bar->SetValue<f32>(0.0f < maxPosition ? _viewport->GetScrollPosition(axis) / maxPosition : 0.0f, false);
 }
 
-RetroFuturaGUI::Slider* DemoApp::ScrollScene::getBar(const ScrollAxis axis) const
+RetroFuturaGUI::IRangedSingleValue* DemoApp::ScrollScene::getBar(const ScrollAxis axis) const
 {
     switch(axis)
     {
         case ScrollAxis::Y:
             return _yBar.Get();
         case ScrollAxis::Z:
-            return _zBar.Get();
+            return _zKnob.Get();
         default:
             return _xBar.Get();
     }

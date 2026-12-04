@@ -23,10 +23,10 @@ namespace DemoApp
         /// @brief Follows the orientation, and shows the scroll positions and which bars can scroll
         void Tick() override;
 
-        //A bar dragged scrolls the view along its axis, its 0 to 1 spread over how far the view can scroll
+        //A bar dragged, or the knob turned, scrolls the view along its axis, its 0 to 1 spread over how far the view can scroll
         void ScrollFromXBar() override;
         void ScrollFromYBar() override;
-        void ScrollFromZBar() override;
+        void ScrollFromZKnob() override;
 
     private:
         using ScrollAxis = RetroFuturaGUI::ScrollView::ScrollAxis;
@@ -44,13 +44,14 @@ namespace DemoApp
         /// @brief Switches the view's axes as the check boxes say, and the bars with them
         void applyScrollAxes();
 
-        /// @brief Scrolls the view along an axis to a bar's value
-        void scrollFromBar(RetroFuturaGUI::Slider* bar, const ScrollAxis axis);
+        /// @brief Scrolls the view along an axis to a bar's or the knob's value
+        void scrollFromBar(RetroFuturaGUI::IRangedSingleValue* bar, const ScrollAxis axis);
 
-        /// @brief Shows the view's scroll position along an axis on its bar, without the bar scrolling the view again
-        void followOnBar(RetroFuturaGUI::Slider* bar, const ScrollAxis axis);
+        /// @brief Shows the view's scroll position along an axis on its bar or the knob, without it scrolling the view again
+        void followOnBar(RetroFuturaGUI::IRangedSingleValue* bar, const ScrollAxis axis);
 
-        RetroFuturaGUI::Slider* getBar(const ScrollAxis axis) const;
+        /// @brief The X and Y bars, or the Z knob
+        RetroFuturaGUI::IRangedSingleValue* getBar(const ScrollAxis axis) const;
 
         OrientationLayout _layout { 0.64f, 0.5f, 0.02f };
         ControlPanel _controlPanel {};
