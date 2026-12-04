@@ -1,9 +1,8 @@
 <!-- The prefabs RetroFuturaGUI ships, placed as they come and with an instance's own settings, on three pages. Prefabs: ColorSetup
      on the left, the SpinBoxes, StepperSliders and LabeledCheckBoxes on the right. MediaPlayer: the player, and beside it the
-     metadata of the file it plays, read by the scene's code. ScrollTable: a table too big for its view either way, and a list
+     metadata of the file it plays, both one prefab. ScrollTable: a table too big for its view either way, and a list
      that only overflows downward, both filled by the scene's code -->
-<Scene Name="PrefabScene" Title="Prefabs" OnLoad={ Slots.FollowMediaPlayer, Slots.FillScrollTables }>
-    <Slot>void FollowMediaPlayer()</Slot>
+<Scene Name="PrefabScene" Title="Prefabs" OnLoad=Slots.FillScrollTables>
     <Slot>void FillScrollTables()</Slot>
 
     <Lasagna Name="RootLasagna" Rows={ 0.92, 0.08 } Columns={ 0.03, 0.59, 0.35, 0.03 } Layers=1>
@@ -46,9 +45,8 @@
                 </Prefab:LabeledCheckBox>
             </Lasagna>
 
-            <!-- The player on the left. On the right the playing file's cover art, its title, scrolling when it doesn't fit, and
-                 below them everything the file says about itself, one field a row: its tags, its format and every other tag it
-                 carries. The wheel scrolls through a long list -->
+            <!-- MediaPlayerWithInfo: the player on the left, and on the right the playing file's cover art, its title and
+                 everything it says about itself, one field a row. The wheel scrolls through a long list -->
             <Lasagna Name="MediaPlayerPage" Title="MediaPlayer"
                      Rows={ 0.04, 0.07, 0.85, 0.04 }
                      Columns={ 0.03, 0.6, 0.03, 0.31, 0.03 }
@@ -57,20 +55,10 @@
                 <Label Name="MediaPlayerLabel" Row=1 Column=1>
                     <Text String="MediaPlayer: a video, or an audio file's spectrum. Open remembers the files for Previous and Next" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
                 </Label>
-                <Prefab:MediaPlayer Name="MediaPlayer" Row=2 Column=1 Padding=4.0/>
-
                 <Label Name="MetadataLabel" Row=1 Column=3>
                     <Text String="Metadata" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
                 </Label>
-                <Lasagna Name="Metadata" Row=2 Column=3 Rows={ 0.4, 0.08, 0.52 } Columns={ 1.0 } Layers=1>
-                    <Image Name="CoverArt" Row=0 Column=0 Padding=8.0/>
-                    <Label Name="TrackTitle" Row=1 Column=0 ScrollSpeed=24.0 ScrollRepeat ScrollRepeatGap=32.0 ScrollWhenCut>
-                        <Text String="Nothing open" FontSize=15.0 FontUnit="Points" FontWeight="Bold" Alignment="Left" Padding=6.0/>
-                    </Label>
-                    <Table Name="Details" Row=2 Column=0 Padding=4.0 RowSelection="None">
-                        <CellStyle FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } TextAlignment="Left" TextPadding=6.0/>
-                    </Table>
-                </Lasagna>
+                <Prefab:MediaPlayerWithInfo Name="MediaPlayer" Row=2 Column=1 ColSpan=3/>
             </Lasagna>
 
             <!-- Left a sheet wider and taller than its view, so both sliders show; right a list as wide as its view, so only the
