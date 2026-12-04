@@ -1,0 +1,45 @@
+<!-- The prefabs RetroFuturaGUI ships, placed as they come and with an instance's own settings: ColorSetup on the left, the
+     SpinBoxes, StepperSliders and LabeledCheckBoxes on the right -->
+<Scene Name="PrefabScene" Title="Prefabs">
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.04, 0.06, 0.1, 0.1, 0.06, 0.1, 0.1, 0.06, 0.08, 0.08, 0.08, 0.1, 0.04 }
+             Columns={ 0.03, 0.55, 0.04, 0.35, 0.03 }
+             Layers=1>
+
+        <Label Name="ColorSetupLabel" Row=1 Column=1>
+            <Text String="ColorSetup" FontSize=15.0 FontUnit="Points" Alignment="Left"/>
+        </Label>
+        <Prefab:ColorSetup Name="ColorSetup" Row=2 Column=1 RowSpan=10/>
+
+        <Label Name="SpinBoxLabel" Row=1 Column=3>
+            <Text String="SpinBox: as it comes, and F32 from 0 to 1 by 0.1" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+        </Label>
+        <Prefab:SpinBox Name="CountSpinBox" Row=2 Column=3 Padding=4.0/>
+        <Prefab:SpinBox Name="FractionSpinBox" Row=3 Column=3 Padding=4.0>
+            <@ValueBox Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.1 Value=0.5/>
+        </Prefab:SpinBox>
+
+        <Label Name="StepperSliderLabel" Row=4 Column=3>
+            <Text String="StepperSlider: as it comes, and I32 from 0 to 10" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+        </Label>
+        <Prefab:StepperSlider Name="FractionStepper" Row=5 Column=3 Padding=4.0/>
+        <Prefab:StepperSlider Name="CountStepper" Row=6 Column=3 Padding=4.0>
+            <@ActualSlider Type="I32" MinValue=0 MaxValue=10 StepSize=1 Value=5/>
+        </Prefab:StepperSlider>
+
+        <Label Name="LabeledCheckBoxLabel" Row=7 Column=3>
+            <Text String="LabeledCheckBox: as it comes, and checked with its own text" FontSize=13.0 FontUnit="Points" Alignment="Left"/>
+        </Label>
+        <Prefab:LabeledCheckBox Name="PlainCheck" Row=8 Column=3 Padding=2.0/>
+        <Prefab:LabeledCheckBox Name="GridCheck" Row=9 Column=3 Padding=2.0>
+            <@Box Value=True/>
+            <@Caption>
+                <Text String="Show grid"/>
+            </@Caption>
+        </Prefab:LabeledCheckBox>
+
+        <Button Name="BackButton" Row=11 Column=3 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.PrefabScene) }>
+            <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+        </Button>
+    </Lasagna>
+</Scene>
