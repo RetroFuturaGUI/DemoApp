@@ -20,6 +20,7 @@ namespace
     constexpr std::array<std::string_view, 2> SpacingNames { "By index", "Stretched" };
     constexpr std::array<std::string_view, 2> OrientationNames { "Horizontal", "Vertical" };
     constexpr std::array<std::string_view, 2> DirectionNames { "Normal", "Inverted" };
+    constexpr std::array<std::string_view, 5> PointMarkerNames { "None", "Cross", "Circle", "Square", "Diamond" }; //None, then the shapes in PointMarkerShape's order
 
     constexpr std::array StartingColors
     {
@@ -211,6 +212,13 @@ void DemoApp::GraphScene::addLineLookPage(ControlPage& page)
         _lineDirection = choiceAt<RetroFuturaGUI::IRangedValue::TrackDirection>(index, DirectionNames);
         applyLineLook();
     });
+    page.AddCheckBox("Axes", _showsLineAxes, [this](const bool isOn) { _showsLineAxes = isOn; applyLineLook(); });
+    page.AddCheckBox("Range lines", _showsLineRangeLines, [this](const bool isOn) { _showsLineRangeLines = isOn; applyLineLook(); });
+    page.AddComboBox("Point markers", PointMarkerNames, _pointMarkerChoice, [this](const uSize index)
+    {
+        _pointMarkerChoice = std::min(index, PointMarkerNames.size() - 1);
+        applyLineLook();
+    });
 }
 
 void DemoApp::GraphScene::addHistogramPage(ControlPage& page)
@@ -246,6 +254,8 @@ void DemoApp::GraphScene::addHistogramPage(ControlPage& page)
         _barRaster._Spacing = 5.0f;
         applyBarLook();
     });
+    page.AddCheckBox("Axes", _showsBarAxes, [this](const bool isOn) { _showsBarAxes = isOn; applyBarLook(); });
+    page.AddCheckBox("Range lines", _showsBarRangeLines, [this](const bool isOn) { _showsBarRangeLines = isOn; applyBarLook(); });
 }
 
 f32 DemoApp::GraphScene::sampleAt(Series& series, const u64 step)
@@ -433,6 +443,18 @@ void DemoApp::GraphScene::applyLineLook()
     _lines->EnableClampToLastValue(_clampsToLastValue);
     _lines->SetOrientation(_lineOrientation);
     _lines->SetTrackDirection(_lineDirection);
+
+    for(RetroFuturaGUI::DiagramAxis* axis : { &_lines->GetHorizontalAxis(), &_lines->GetVerticalAxis() })
+    {
+        axis->Show(_showsLineAxes);
+        axis->ShowRangeLines(_showsLineRangeLines);
+    }
+
+    RetroFuturaGUI::PointMarker& marker { _lines->GetPointMarker() };
+    marker.Show(0 != _pointMarkerChoice);
+
+    if(0 != _pointMarkerChoice)
+        marker.SetShape(static_cast<RetroFuturaGUI::PointMarkerShape>(_pointMarkerChoice - 1));
 }
 
 void DemoApp::GraphScene::applyBarLook()
@@ -442,6 +464,13 @@ void DemoApp::GraphScene::applyBarLook()
 
     _bars->SetBarInterstice(_barInterstice);
     _bars->SetOrientation(_barOrientation);
+
+    for(RetroFuturaGUI::DiagramAxis* axis : { &_bars->GetHorizontalAxis(), &_bars->GetVerticalAxis() })
+    {
+        axis->Show(_showsBarAxes);
+        axis->ShowRangeLines(_showsBarRangeLines);
+    }
+
     ApplyFill(_bars->GetGraph(), _barFill);
     ApplyRaster(_bars->GetGraph(), _barRaster);
 }

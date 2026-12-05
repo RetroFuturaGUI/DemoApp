@@ -110,7 +110,10 @@ namespace DemoApp
             _showsHoverValue { true },
             _showsHoverLineLabel { true },
             _isLineGlowing { false },
-            _clampsToLastValue { false };
+            _clampsToLastValue { false },
+            _showsLineAxes { true },
+            _showsLineRangeLines { true };
+        uSize _pointMarkerChoice { 0 };
         RetroFuturaGUI::LineSpacing _lineSpacing { RetroFuturaGUI::LineSpacing::ByIndex };
         RetroFuturaGUI::IRangedValue::Orientation _lineOrientation { RetroFuturaGUI::IRangedValue::Orientation::Horizontal };
         RetroFuturaGUI::IRangedValue::TrackDirection _lineDirection { RetroFuturaGUI::IRangedValue::TrackDirection::Normal };
@@ -131,7 +134,9 @@ namespace DemoApp
             _barInterstice { 3.0f };
         bool
             _isBarLive { false },
-            _isBarAutoRange { true };
+            _isBarAutoRange { true },
+            _showsBarAxes { true },
+            _showsBarRangeLines { true };
         RetroFuturaGUI::IRangedValue::Orientation _barOrientation { RetroFuturaGUI::IRangedValue::Orientation::Horizontal };
         FillSettings _barFill {};
         RasterSettings _barRaster {};

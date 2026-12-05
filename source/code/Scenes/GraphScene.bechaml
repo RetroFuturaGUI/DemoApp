@@ -15,10 +15,23 @@
             <LineDiagram Name="Lines" Row=1 Column=0 Padding=6.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=10.0 LineThickness=3.0>
                 <Indicator Shown=False/>
                 <Graph Shown/>
+                <HorizontalAxis Shown>
+                    <Title String="Sample"/>
+                </HorizontalAxis>
+                <VerticalAxis Shown>
+                    <Title String="Value"/>
+                </VerticalAxis>
+                <PointMarker Shape="Cross" Size={ 9.0, 9.0 }/>
             </LineDiagram>
             <Histogram Name="Bars" Row=2 Column=0 Padding=6.0 Type="F32" MinValue=0.0 MaxValue=1.0 BarInterstice=3.0 InnerPadding=10.0>
                 <Indicator Shown=False/>
                 <Graph Shown/>
+                <HorizontalAxis Shown>
+                    <Title String="Bin"/>
+                </HorizontalAxis>
+                <VerticalAxis Shown>
+                    <Title String="Samples"/>
+                </VerticalAxis>
             </Histogram>
         </Lasagna>
 

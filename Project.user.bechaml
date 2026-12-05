@@ -1,5 +1,5 @@
 <ProjectUser>
     <BuildType>"Debug"</BuildType>
-    <ActivePlatform>"Linux"</ActivePlatform>
+    <ActivePlatform>"Windows"</ActivePlatform>
     <AndroidDevice>"avd:test"</AndroidDevice>
 </ProjectUser>
