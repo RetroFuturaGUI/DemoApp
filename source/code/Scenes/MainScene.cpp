@@ -44,7 +44,7 @@ namespace
     void addSceneButtons(RetroFuturaGUI::ScrollView* scrollView, std::span<const SceneButton> buttons, const DemoApp::GeneratedScene& menu)
     {
         if(!scrollView)
-            return; //left out of this platform's build.
+            return;
 
         for(const SceneButton& sceneButton : buttons)
         {
@@ -63,9 +63,6 @@ namespace
 
 void DemoApp::MainScene::AddSceneButtons()
 {
-    //Only one ScrollView of each pair is built on a platform; the other's stays empty and is skipped.
     addSceneButtons(_aestheticsScrollView.Get(), AestheticSceneButtons, *this);
     addSceneButtons(_otherScrollView.Get(), OtherSceneButtons, *this);
-    addSceneButtons(_mobileAestheticsScrollView.Get(), AestheticSceneButtons, *this);
-    addSceneButtons(_mobileOtherScrollView.Get(), OtherSceneButtons, *this);
 }

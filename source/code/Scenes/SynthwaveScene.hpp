@@ -102,9 +102,6 @@ namespace DemoApp
         /// @brief Turns a reel, or holds it where it is. The markup gives it its turn
         static void turnReel(const RetroFuturaGUI::ModelMeshReference& reel, const bool isTurning);
 
-        /// @brief Gives one Play/Pause button its icon. Each platform has one of them. Controls' on the desktop, MobileTransport's on Android
-        static void showPlayPauseOn(const RetroFuturaGUI::WidgetReference<RetroFuturaGUI::Button>& button, std::string_view iconPath);
-
         static constexpr f32 _eyeDistance { 2.5f }; //in the backdrop's units. The markup's depths count on it
 
         //The Play/Pause button's icons as the built app finds them; the markup starts it with the play icon

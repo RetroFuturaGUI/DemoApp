@@ -62,7 +62,7 @@ void DemoApp::SynthwaveScene::fitCassetteToScreen()
     fitted._Position.z = 0.45f;
     _backdrop->SetPlacement(_cassette->GetName(), fitted);
 
-    //Android has no controls beside the cassette, which sit below it there (MobileTransport), so it sways around the view's
+    //Android has no controls beside the cassette, which sit below it there (Transport in the footer), so it sways around the view's
     //middle instead of the markup's 0.2 to the right of it. A motion on the same axis takes the markup's place
     _cassette->MoveX(RetroFuturaGUI::MotionRun { ._From = -0.06f, ._To = 0.06f, ._Speed = 0.03f, ._RepeatCount = 0, ._Easing = RetroFuturaGUI::Easing::EaseInOut, ._Alternate = true });
 #endif
@@ -327,17 +327,10 @@ void DemoApp::SynthwaveScene::turnReels(const bool isTurning)
 
 void DemoApp::SynthwaveScene::showPlayPause(const bool isPlaying)
 {
-    const std::string_view iconPath { isPlaying ? _pauseIconPath : _playIconPath };
-    showPlayPauseOn(_playPauseButton, iconPath);
-    showPlayPauseOn(_mobilePlayPauseButton, iconPath);
-}
-
-void DemoApp::SynthwaveScene::showPlayPauseOn(const RetroFuturaGUI::WidgetReference<RetroFuturaGUI::Button>& button, std::string_view iconPath)
-{
-    if(!button)
+    if(!_playPauseButton)
         return;
 
-    button->SetIconPath(iconPath);
+    _playPauseButton->SetIconPath(isPlaying ? _pauseIconPath : _playIconPath);
 }
 
 std::string DemoApp::SynthwaveScene::getStartPath() const
