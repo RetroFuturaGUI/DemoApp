@@ -6,18 +6,21 @@
     <if TargetPlatform not "Android">
         <Scene Name="TitleBarScene" Start/>
     <endif>
+    
     <Scene Name="MainScene" Start/>
     <Scene Name="ColorfulPopScene"/>
     <Scene Name="TextScene"/>
     <Scene Name="ShapeScene"/>
     <Scene Name="ScrollScene"/>
     <Scene Name="GraphScene"/>
+    <Scene Name="Graph3dScene"/>
     <Scene Name="PrefabScene"/>
     <Scene Name="CarouselScene"/>
-    <!-- An app on Android fills the screen: it has no frame, and no second window to dock -->
+    
     <if TargetPlatform not "Android">
         <Scene Name="WindowScene"/>
     <endif>
+
     <Scene Name="TestScene"/>
     <Scene Name="Y2KFuturismScene"/>
     <Scene Name="SynthwaveScene"/>

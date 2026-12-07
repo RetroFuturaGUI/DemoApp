@@ -1,0 +1,114 @@
+<!-- The 3D graph test -->
+<Scene Name="Graph3dScene" Title="3D Graphs" OnLoad=Slots.SetUp OnUpdate=Slots.Tick>
+    <Slot>void SetUp()</Slot>
+    <Slot>void Tick()</Slot>
+    <Slot>void ShowPlayPause(bool isPlaying)</Slot>
+    <Audio Name="Music" File="Audio/omfgdude - ChillLofiR.mp3" Looping Bands=48 History=48 OnPlayingChanged=Slots.ShowPlayPause/>
+
+    <!-- Waves for the Waterfall while no track plays: two across a row, each row a little behind the one before -->
+    <FormulaGrid Name="Idle" Rows=48 Columns=48 Values="0.5 + 0.35 * Math.Sine(720 * Column - 808 * Row + Math.CurrentTime() * 0.1)"/>
+
+    <!-- The Waterfall shows the track's last spectra while it plays, the waves while it doesn't -->
+    <if @Music.IsPlaying is True>
+        <@Waterfall Data=@Music.FrequencyHistory/>
+    <else>
+        <@Waterfall Data=@Idle.Values/>
+    <endif>
+
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.02, 0.0001, 0.9599, 0.0001, 0.02 }
+             Columns={ 0.02, 0.57594, 0.0001, 0.38396, 0.02 }
+             Layers=2>
+
+        <!-- The code binds the graphs' data, their colors and labels -->
+        <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.06, 0.9, 0.04 } Columns={ 0.84, 0.08, 0.08 } Layers=1>
+            <Label Name="HoverLabel" Row=0 Column=0>
+                <Text String="Hover or click a point, drag the box to turn it" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Button Name="PlayPauseButton" Row=0 Column=1 Padding=3.0 IconPath=Assets.Images.play.svg OnClick=@Music.PlayOrPause/>
+            <Button Name="StopButton" Row=0 Column=2 Padding=3.0 IconPath=Assets.Images.stop.svg OnClick=@Music.Close/>
+            <!-- The track's author, under the box -->
+            <Label Name="MusicCredit" Row=2 Column=0 ColSpan=3>
+                <Text String="Music by omfgdude" FontSize=10.0 FontUnit="Points" Alignment="Right" Padding=4.0 Colors=#B3B3B3/>
+            </Label>
+            <Environment Name="Room" Row=1 Column=0 ColSpan=3 Extent={ 1.0, 1.0, 1.0 } Fit="Contain" Perspective=1600.0>
+                <!-- Both graphs in one box, the cloud drawn over the curves -->
+                <GraphHolder Name="Box" Size={ 0.5, 0.5, 0.5 } InteractionMask={ "DragRotation", "Zoom" } MinimumZoom=0.25 MaximumZoom=20.0>
+                    <BoxFaces Colors=#FFFFFF0A/>
+                    <XAxis Shown>
+                        <Title String="X" FontFamily="Arial" FontSize=14.0 FontUnit="Points" FontWeight="Bold"/>
+                        <RangeNumbers FontFamily="Arial" FontSize=10.0 FontUnit="Points"/>
+                    </XAxis>
+                    <YAxis Shown>
+                        <Title String="Y" FontFamily="Arial" FontSize=14.0 FontUnit="Points" FontWeight="Bold"/>
+                        <RangeNumbers FontFamily="Arial" FontSize=10.0 FontUnit="Points"/>
+                    </YAxis>
+                    <ZAxis Shown>
+                        <Title String="Z" FontFamily="Arial" FontSize=14.0 FontUnit="Points" FontWeight="Bold"/>
+                        <RangeNumbers FontFamily="Arial" FontSize=10.0 FontUnit="Points"/>
+                    </ZAxis>
+                    <!-- A cassette at a point of the data, in the middle of the curves, its reels turning -->
+                    <Model Name="Cassette" ModelPath=RetroFuturaGUI.Models.Cassette.Cassette.obj Position={ 0.0, 0.2, 0.0 } Size={ 0.35, 0.35, 0.35 }>
+                        <Wireframe Colors=#1AFFFF Width=1.2/>
+                        <@Reel_Left>
+                            <RotateZ From=0.0 To=360.0 Speed=90.0/>
+                        </@Reel_Left>
+                        <@Reel_Right>
+                            <RotateZ From=0.0 To=360.0 Speed=90.0/>
+                        </@Reel_Right>
+                    </Model>
+                    <Items>
+                        <!-- The track's last spectra, the newest in front: as a terrain, and as a line each -->
+                        <Surface3dGraph Name="Waterfall" XRange={ -1.0, 1.0 } ZRange={ 1.0, -1.0 } ColorRange={ 0.0, 1.0 }/>
+                        <Line3dGraph Name="Ridges" Data=@Music.FrequencyHistory XRange={ -1.0, 1.0 } ZRange={ 1.0, -1.0 } ColorRange={ 0.0, 1.0 } LineThickness=1.5/>
+                        <!-- A rippling floor under the curves, colored by its height -->
+                        <!-- While the audio moves the graphs, the floor rises with the track's last spectra, the newest in front -->
+                        <Surface3dGraph Name="Floor" XRange={ -1.0, 1.0 } ZRange={ 1.0, -1.0 }>
+                            <GridLines Shown Colors=#FFFFFF38/>
+                            <Displacement Data=@Music.FrequencyHistory Amount=0.5/>
+                        </Surface3dGraph>
+                        <!-- Each curve's label in its curve's color. While the audio moves the graphs, the helix breathes outward
+                             by the bands, bass at its start, and grows with the loudness, and the Lissajous figure's glow grows
+                             with the loudness -->
+                        <Line3dGraph Name="Helix">
+                            <Displacement Data=@Music.FrequencyBands Direction="Outward" Amount=0.25/>
+                            <Pulse Level=@Music.Level Amount=0.15/>
+                            <LineLabels>
+                                <Text FontFamily="Arial" FontSize=11.0 FontUnit="Points"/>
+                            </LineLabels>
+                            <HoverText>
+                                <Text FontFamily="Arial" FontSize=11.0 FontUnit="Points"/>
+                            </HoverText>
+                        </Line3dGraph>
+                        <Line3dGraph Name="Lissajous">
+                            <LineGlow Level=@Music.Level LevelWidth=22.0/>
+                            <LineLabels>
+                                <Text FontFamily="Arial" FontSize=11.0 FontUnit="Points"/>
+                            </LineLabels>
+                            <HoverText>
+                                <Text FontFamily="Arial" FontSize=11.0 FontUnit="Points"/>
+                            </HoverText>
+                        </Line3dGraph>
+                        <!-- The cloud's label in its own color -->
+                        <Line3dGraph Name="Cloud" GraphMask={ "Scatter" }>
+                            <PointMarker Shape="Diamond" Size={ 8.0, 8.0 }/>
+                            <LineLabels LineColor=False>
+                                <Text FontFamily="Arial" FontSize=11.0 FontUnit="Points" Colors=#FFFFFF/>
+                            </LineLabels>
+                            <HoverText>
+                                <Text FontFamily="Arial" FontSize=11.0 FontUnit="Points"/>
+                            </HoverText>
+                        </Line3dGraph>
+                    </Items>
+                </GraphHolder>
+            </Environment>
+        </Lasagna>
+
+        <!-- The page choice goes into row 0, column 0 and the pages into row 1, both added by the code -->
+        <Lasagna Name="Controls" Row=2 Column=2 RowSpan=2 ColSpan=2 Layer=1 Padding=6.0 Rows={ 0.07, 0.93 } Columns={ 0.7, 0.3 } Layers=1>
+            <Button Name="BackButton" Row=0 Column=1 Padding=3.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.Graph3dScene) }>
+                <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+            </Button>
+        </Lasagna>
+    </Lasagna>
+</Scene>

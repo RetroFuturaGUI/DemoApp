@@ -106,14 +106,15 @@ namespace DemoApp
         bool
             _isLineLive { true },
             _isLineAutoRange { false },
-            _showsLabels { false },
             _showsHoverValue { true },
-            _showsHoverLineLabel { true },
             _isLineGlowing { false },
             _clampsToLastValue { false },
             _showsLineAxes { true },
             _showsLineRangeLines { true };
-        uSize _pointMarkerChoice { 0 };
+        uSize
+            _graphMaskChoice { 0 },
+            _lineLabelMaskChoice { 2 }; //on hover.
+        RetroFuturaGUI::PointMarkerShape _pointMarkerShape { RetroFuturaGUI::PointMarkerShape::Cross };
         RetroFuturaGUI::LineSpacing _lineSpacing { RetroFuturaGUI::LineSpacing::ByIndex };
         RetroFuturaGUI::IRangedValue::Orientation _lineOrientation { RetroFuturaGUI::IRangedValue::Orientation::Horizontal };
         RetroFuturaGUI::IRangedValue::TrackDirection _lineDirection { RetroFuturaGUI::IRangedValue::TrackDirection::Normal };

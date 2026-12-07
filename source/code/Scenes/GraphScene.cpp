@@ -12,7 +12,7 @@
 namespace
 {
     constexpr std::array<std::string_view, 4> PageNames { "Line data", "Line look", "Histogram", "Bar colors" };
-    constexpr u32 RowsPerPage { 14 };
+    constexpr u32 RowsPerPage { 15 };
 
     constexpr std::array<std::string_view, 3> SeriesNames { "Line 1", "Line 2", "Line 3" };
     constexpr std::array<std::string_view, 5> GeneratorNames { "Sine", "Square", "Sawtooth", "Random walk", "Noise" };
@@ -20,7 +20,22 @@ namespace
     constexpr std::array<std::string_view, 2> SpacingNames { "By index", "Stretched" };
     constexpr std::array<std::string_view, 2> OrientationNames { "Horizontal", "Vertical" };
     constexpr std::array<std::string_view, 2> DirectionNames { "Normal", "Inverted" };
-    constexpr std::array<std::string_view, 5> PointMarkerNames { "None", "Cross", "Circle", "Square", "Diamond" }; //None, then the shapes in PointMarkerShape's order
+    constexpr std::array<std::string_view, 4> LineLabelMaskNames { "None", "Always", "On hover", "Always and on hover" };
+    constexpr std::array LineLabelMasks //in LineLabelMaskNames' order.
+    {
+        RetroFuturaGUI::LineLabelMask::None,
+        RetroFuturaGUI::LineLabelMask::Always,
+        RetroFuturaGUI::LineLabelMask::OnHover,
+        RetroFuturaGUI::LineLabelMask::Always | RetroFuturaGUI::LineLabelMask::OnHover
+    };
+    constexpr std::array<std::string_view, 3> GraphMaskNames { "Lines", "Scatter", "Lines and scatter" };
+    constexpr std::array GraphMasks //in GraphMaskNames' order
+    {
+        RetroFuturaGUI::LineGraphMask::Line,
+        RetroFuturaGUI::LineGraphMask::Scatter,
+        RetroFuturaGUI::LineGraphMask::Line | RetroFuturaGUI::LineGraphMask::Scatter
+    };
+    constexpr std::array<std::string_view, 8> PointMarkerNames { "Cross", "Circle", "Square", "Diamond", "Triangle left", "Triangle right", "Triangle up", "Triangle down" }; //in PointMarkerShape's order
 
     constexpr std::array StartingColors
     {
@@ -197,9 +212,12 @@ void DemoApp::GraphScene::addLineLookPage(ControlPage& page)
 {
     page.AddSlider("Thickness", 1.0f, 16.0f, _lineThickness, 1, [this](const f32 value) { _lineThickness = value; applyLineLook(); });
     page.AddComboBox("Spacing", SpacingNames, static_cast<uSize>(_lineSpacing), [this](const uSize index) { _lineSpacing = choiceAt<RetroFuturaGUI::LineSpacing>(index, SpacingNames); applyLineLook(); });
-    page.AddCheckBox("Line labels", _showsLabels, [this](const bool isOn) { _showsLabels = isOn; applyLineLook(); });
+    page.AddComboBox("Line labels", LineLabelMaskNames, _lineLabelMaskChoice, [this](const uSize index)
+    {
+        _lineLabelMaskChoice = std::min(index, LineLabelMaskNames.size() - 1);
+        applyLineLook();
+    });
     page.AddCheckBox("Hover value", _showsHoverValue, [this](const bool isOn) { _showsHoverValue = isOn; applyLineLook(); });
-    page.AddCheckBox("Hover line label", _showsHoverLineLabel, [this](const bool isOn) { _showsHoverLineLabel = isOn; applyLineLook(); });
     page.AddCheckBox("Glow", _isLineGlowing, [this](const bool isOn) { _isLineGlowing = isOn; applyLineLook(); });
     page.AddCheckBox("Clamp to last value", _clampsToLastValue, [this](const bool isOn) { _clampsToLastValue = isOn; applyLineLook(); });
     page.AddComboBox("Orientation", OrientationNames, static_cast<uSize>(_lineOrientation), [this](const uSize index)
@@ -214,9 +232,14 @@ void DemoApp::GraphScene::addLineLookPage(ControlPage& page)
     });
     page.AddCheckBox("Axes", _showsLineAxes, [this](const bool isOn) { _showsLineAxes = isOn; applyLineLook(); });
     page.AddCheckBox("Range lines", _showsLineRangeLines, [this](const bool isOn) { _showsLineRangeLines = isOn; applyLineLook(); });
-    page.AddComboBox("Point markers", PointMarkerNames, _pointMarkerChoice, [this](const uSize index)
+    page.AddComboBox("Graph", GraphMaskNames, _graphMaskChoice, [this](const uSize index)
     {
-        _pointMarkerChoice = std::min(index, PointMarkerNames.size() - 1);
+        _graphMaskChoice = std::min(index, GraphMaskNames.size() - 1);
+        applyLineLook();
+    });
+    page.AddComboBox("Point markers", PointMarkerNames, static_cast<uSize>(_pointMarkerShape), [this](const uSize index)
+    {
+        _pointMarkerShape = choiceAt<RetroFuturaGUI::PointMarkerShape>(index, PointMarkerNames);
         applyLineLook();
     });
 }
@@ -435,9 +458,8 @@ void DemoApp::GraphScene::applyLineLook()
 
     _lines->SetLineThickness(_lineThickness);
     _lines->SetLineSpacing(_lineSpacing);
-    _lines->ShowLineLabels(_showsLabels);
+    _lines->SetLineLabelMask(LineLabelMasks[_lineLabelMaskChoice]);
     _lines->EnableHoverValue(_showsHoverValue);
-    _lines->EnableHoverLineLabel(_showsHoverLineLabel);
     _lines->GetLineGlow().Show(_isLineGlowing);
     _lines->EnableGlowLineColor(_isLineGlowing);
     _lines->EnableClampToLastValue(_clampsToLastValue);
@@ -450,11 +472,8 @@ void DemoApp::GraphScene::applyLineLook()
         axis->ShowRangeLines(_showsLineRangeLines);
     }
 
-    RetroFuturaGUI::PointMarker& marker { _lines->GetPointMarker() };
-    marker.Show(0 != _pointMarkerChoice);
-
-    if(0 != _pointMarkerChoice)
-        marker.SetShape(static_cast<RetroFuturaGUI::PointMarkerShape>(_pointMarkerChoice - 1));
+    _lines->SetGraphMask(GraphMasks[_graphMaskChoice]);
+    _lines->GetPointMarker().SetShape(_pointMarkerShape);
 }
 
 void DemoApp::GraphScene::applyBarLook()
