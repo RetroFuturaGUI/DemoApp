@@ -30,7 +30,7 @@ namespace
         SceneButton { ._Name = "ShapeButton", ._Scene = "ShapeScene", ._Label = "Widget shapes" },
         SceneButton { ._Name = "ScrollButton", ._Scene = "ScrollScene", ._Label = "Scroll views" },
         SceneButton { ._Name = "GraphButton", ._Scene = "GraphScene", ._Label = "2D Graphing" },
-        SceneButton { ._Name = "Graph3dButton", ._Scene = "Graph3dScene", ._Label = "3D Graphin" },
+        SceneButton { ._Name = "Graph3dButton", ._Scene = "Graph3dScene", ._Label = "3D Graphing" },
         SceneButton { ._Name = "PrefabButton", ._Scene = "PrefabScene", ._Label = "Prefabs" },
         SceneButton { ._Name = "CarouselButton", ._Scene = "CarouselScene", ._Label = "Carousel" },
 #if !defined(TARGET_PLATFORM_ANDROID) //an app there fills the screen: no frame, and no second window to dock

@@ -1,11 +1,14 @@
 #include "TextScene.hpp"
+#include <algorithm>
 #include <array>
+#include <chrono>
+#include <cmath>
 #include <span>
 #include <string_view>
 
 namespace
 {
-    constexpr std::array<std::string_view, 8> PageNames { "Sample & font", "Colors & fill", "Outline", "Drop shadow", "Glow & inner glow", "Raster", "Fog & glass", "Image & mask" };
+    constexpr std::array<std::string_view, 9> PageNames { "Sample & font", "Colors & fill", "Outline", "Drop shadow", "Glow & inner glow", "Raster", "Fog & glass", "Image & mask", "Glyph jitter" };
     constexpr u32 RowsPerPage { 15 };
 
     constexpr std::array<std::string_view, 7> SampleNames { "Effects", "Emoji", "Kanji", "Thai", "Mixed scripts", "Right to left", "Vertical" };
@@ -26,6 +29,20 @@ namespace
     constexpr std::array<std::string_view, 3> FlowNames { "Horizontal", "Vertical, left to right", "Vertical, right to left" };
     constexpr std::array<std::string_view, 2> MaskModeNames { "Alpha", "Shade" };
     constexpr std::array<std::string_view, 2> MaskSpanNames { "Whole text", "Each line" };
+
+    //The states a glyph jitter has, and the axes it moves or scales along, as the choices list them
+    constexpr std::array<std::string_view, 4> JitterStateNames { "Enabled", "Disabled", "Hover", "Clicked" };
+    constexpr std::array<RetroFuturaGUI::ColorState, 4> JitterStates { RetroFuturaGUI::ColorState::Enabled, RetroFuturaGUI::ColorState::Disabled, RetroFuturaGUI::ColorState::Hover, RetroFuturaGUI::ColorState::Clicked };
+    constexpr std::array<std::string_view, 3> AxesNames { "X and Y", "X", "Y" };
+    constexpr std::array<RetroFuturaGUI::Axis, 3> AxesChoices { RetroFuturaGUI::Axis::X | RetroFuturaGUI::Axis::Y, RetroFuturaGUI::Axis::X, RetroFuturaGUI::Axis::Y };
+    constexpr std::array<std::string_view, 4> EasingNames { "Linear", "Ease in", "Ease out", "Ease in and out" };
+
+    /// @brief The axes choice's index showing the axes, the first (both) for any other mask
+    uSize axesIndex(const RetroFuturaGUI::Axis axes)
+    {
+        const auto found { std::ranges::find(AxesChoices, axes) };
+        return AxesChoices.end() == found ? 0 : static_cast<uSize>(found - AxesChoices.begin());
+    }
 
     constexpr auto ImageLabels { DemoApp::TextureLabels(DemoApp::ImageChoices) };
     constexpr auto MaskLabels { DemoApp::TextureLabels(DemoApp::MaskChoices) };
@@ -84,7 +101,7 @@ void DemoApp::TextScene::SetUp()
     });
     addFogAndGlassPage(_controlPanel.GetPage(6), note);
     addTexturePage(_controlPanel.GetPage(7), note);
-    FollowOrientation();
+    addGlyphJitterPage(_controlPanel.GetPage(8));    FollowOrientation();
 }
 
 void DemoApp::TextScene::FollowOrientation()
@@ -309,6 +326,142 @@ void DemoApp::TextScene::addTexturePage(ControlPage& page, const RetroFuturaGUI:
         if(_maskChoice)
             _maskChoice->SetIndex(1, true);
     });
+}
+
+void DemoApp::TextScene::addGlyphJitterPage(ControlPage& page)
+{
+    using RetroFuturaGUI::GlyphJitter;
+    using RetroFuturaGUI::JitterModes;
+    const GlyphJitter& shown { _glyphJitters[_jitterState] };
+
+    //A state the page hasn't edited yet jitters as Enabled does. editing it gives it its own jitter
+    page.AddComboBox("State", JitterStateNames, _jitterState, [this](const uSize index)
+    {
+        _jitterState = std::min(index, JitterStateNames.size() - 1);
+        showGlyphJitter();
+    });
+    _jitterMoveCheckBox = page.AddCheckBox("Move", RetroFuturaGUI::HasJitterMode(shown._Modes, JitterModes::Move), [this](const bool isOn)
+    {
+        editGlyphJitter([isOn](GlyphJitter& jitter) { jitter._Modes = RetroFuturaGUI::WithJitterMode(jitter._Modes, JitterModes::Move, isOn); });
+    });
+    _jitterMoveAxesChoice = page.AddComboBox("Move axes", AxesNames, axesIndex(shown._AxisMovement), [this](const uSize index)
+    {
+        editGlyphJitter([index](GlyphJitter& jitter) { jitter._AxisMovement = AxesChoices[std::min(index, AxesChoices.size() - 1)]; });
+    });
+    _jitterMoveRangeSlider = page.AddSlider("Move range", 0.0f, 12.0f, shown._MoveRange, 1, [this](const f32 range)
+    {
+        editGlyphJitter([range](GlyphJitter& jitter) { jitter._MoveRange = range; });
+    });
+    _jitterScaleCheckBox = page.AddCheckBox("Scale", RetroFuturaGUI::HasJitterMode(shown._Modes, JitterModes::Scale), [this](const bool isOn)
+    {
+        editGlyphJitter([isOn](GlyphJitter& jitter) { jitter._Modes = RetroFuturaGUI::WithJitterMode(jitter._Modes, JitterModes::Scale, isOn); });
+    });
+    _jitterScaleAxesChoice = page.AddComboBox("Scale axes", AxesNames, axesIndex(shown._AxisScale), [this](const uSize index)
+    {
+        editGlyphJitter([index](GlyphJitter& jitter) { jitter._AxisScale = AxesChoices[std::min(index, AxesChoices.size() - 1)]; });
+    });
+    _jitterScaleXYIndividuallyCheckBox = page.AddCheckBox("Scale X and Y individually", shown._ScaleXYIndividually, [this](const bool isOn)
+    {
+        editGlyphJitter([isOn](GlyphJitter& jitter) { jitter._ScaleXYIndividually = isOn; });
+    });
+    _jitterScaleRangeSlider = page.AddSlider("Scale range", 0.0f, 0.5f, shown._ScaleRange, 2, [this](const f32 range)
+    {
+        editGlyphJitter([range](GlyphJitter& jitter) { jitter._ScaleRange = range; });
+    });
+    _jitterRotateCheckBox = page.AddCheckBox("Rotate", RetroFuturaGUI::HasJitterMode(shown._Modes, JitterModes::Rotate), [this](const bool isOn)
+    {
+        editGlyphJitter([isOn](GlyphJitter& jitter) { jitter._Modes = RetroFuturaGUI::WithJitterMode(jitter._Modes, JitterModes::Rotate, isOn); });
+    });
+    _jitterRotateRangeSlider = page.AddSlider("Rotate range", 0.0f, 45.0f, shown._RotateRange, 1, [this](const f32 degrees)
+    {
+        editGlyphJitter([degrees](GlyphJitter& jitter) { jitter._RotateRange = degrees; });
+    });
+    _jitterIntervalSlider = page.AddSlider("Interval (ms)", 16.0f, 1000.0f, static_cast<f32>(shown._Interval.count()), 0, [this](const f32 milliseconds)
+    {
+        editGlyphJitter([milliseconds](GlyphJitter& jitter) { jitter._Interval = std::chrono::milliseconds(std::lround(milliseconds)); });
+    });
+    _jitterSmoothCheckBox = page.AddCheckBox("Smooth", shown._IsSmooth, [this](const bool isOn)
+    {
+        editGlyphJitter([isOn](GlyphJitter& jitter) { jitter._IsSmooth = isOn; });
+    });
+    _jitterEasingChoice = page.AddComboBox("Easing", EasingNames, static_cast<uSize>(shown._Easing), [this](const uSize index)
+    {
+        editGlyphJitter([index](GlyphJitter& jitter) { jitter._Easing = choiceAt<RetroFuturaGUI::Easing>(index, EasingNames); });
+    });
+    page.SkipRow();
+
+    //The reference video's hand-drawn captions: every glyph moves, scales and turns a little, snapping to a new pose about six times a second
+    page.AddButton("Caption preset", [this]()
+    {
+        editGlyphJitter([](GlyphJitter& jitter)
+        {
+            jitter = GlyphJitter
+            {
+                ._Modes = JitterModes::Move | JitterModes::Scale | JitterModes::Rotate,
+                ._AxisMovement = RetroFuturaGUI::Axis::X | RetroFuturaGUI::Axis::Y,
+                ._AxisScale = RetroFuturaGUI::Axis::X | RetroFuturaGUI::Axis::Y,
+                ._ScaleXYIndividually = false,
+                ._MoveRange = 1.5f,
+                ._ScaleRange = 0.04f,
+                ._RotateRange = 4.0f,
+                ._Interval = std::chrono::milliseconds(166),
+                ._IsSmooth = false,
+                ._Easing = RetroFuturaGUI::Easing::EaseInOut
+            };
+        });
+        showGlyphJitter();
+    });
+}
+
+template<class Edit> void DemoApp::TextScene::editGlyphJitter(Edit&& edit)
+{
+    RetroFuturaGUI::GlyphJitter& jitter { _glyphJitters[_jitterState] };
+    edit(jitter);
+
+    const RetroFuturaGUI::ColorState state { JitterStates[_jitterState] };
+    forEachPreviewText([&jitter, state](RetroFuturaGUI::WidgetText& text) { text.SetGlyphJitter(jitter, state); });
+}
+
+void DemoApp::TextScene::showGlyphJitter()
+{
+    using RetroFuturaGUI::JitterModes;
+    const RetroFuturaGUI::GlyphJitter& jitter { _glyphJitters[_jitterState] };
+
+    if(_jitterMoveCheckBox)
+        _jitterMoveCheckBox->SetValue(RetroFuturaGUI::HasJitterMode(jitter._Modes, JitterModes::Move), false);
+
+    if(_jitterScaleCheckBox)
+        _jitterScaleCheckBox->SetValue(RetroFuturaGUI::HasJitterMode(jitter._Modes, JitterModes::Scale), false);
+
+    if(_jitterRotateCheckBox)
+        _jitterRotateCheckBox->SetValue(RetroFuturaGUI::HasJitterMode(jitter._Modes, JitterModes::Rotate), false);
+
+    if(_jitterScaleXYIndividuallyCheckBox)
+        _jitterScaleXYIndividuallyCheckBox->SetValue(jitter._ScaleXYIndividually, false);
+
+    if(_jitterSmoothCheckBox)
+        _jitterSmoothCheckBox->SetValue(jitter._IsSmooth, false);
+
+    if(_jitterMoveAxesChoice)
+        _jitterMoveAxesChoice->SetIndex(axesIndex(jitter._AxisMovement), false);
+
+    if(_jitterScaleAxesChoice)
+        _jitterScaleAxesChoice->SetIndex(axesIndex(jitter._AxisScale), false);
+
+    if(_jitterEasingChoice)
+        _jitterEasingChoice->SetIndex(static_cast<uSize>(jitter._Easing), false);
+
+    if(_jitterMoveRangeSlider)
+        _jitterMoveRangeSlider->SetValue<f32>(jitter._MoveRange, false);
+
+    if(_jitterScaleRangeSlider)
+        _jitterScaleRangeSlider->SetValue<f32>(jitter._ScaleRange, false);
+
+    if(_jitterRotateRangeSlider)
+        _jitterRotateRangeSlider->SetValue<f32>(jitter._RotateRange, false);
+
+    if(_jitterIntervalSlider)
+        _jitterIntervalSlider->SetValue<f32>(static_cast<f32>(jitter._Interval.count()), false);
 }
 
 void DemoApp::TextScene::showSample(const TextSample sample)

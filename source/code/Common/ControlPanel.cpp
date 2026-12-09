@@ -338,8 +338,8 @@ void DemoApp::ControlPanel::Build(RetroFuturaGUI::Lasagna* controls, std::span<c
     {
         DemoApp::StyleComboBoxText(*_pageChoice);
         _pageChoice->SetItems(pageNames, false);
-        _pageChoice->SetIndex(0, false);
-        _pageChoice->Connect_OnIndexChanged([this]() { ShowPage(_pageChoice->GetSelectedIndex()); }, false);
+        _pageChoice->SetMaxVisibleItemCount(pageNames.size()); //every page in view; the list shows no sign of more past its eighth
+        _pageChoice->SetIndex(0, false);        _pageChoice->Connect_OnIndexChanged([this]() { ShowPage(_pageChoice->GetSelectedIndex()); }, false);
     }
 
     //Each page on a layer of its own in the one cell; only the shown one draws and takes input. The layers lie a pixel apart

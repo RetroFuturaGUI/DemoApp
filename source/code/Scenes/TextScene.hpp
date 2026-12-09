@@ -7,6 +7,7 @@
 #include "StyleSettings.hpp"
 #include "TextLayout.hpp"
 #include "WidgetText.hpp"
+#include <array>
 #include <functional>
 #include <string_view>
 
@@ -58,6 +59,9 @@ namespace DemoApp
         void addFogAndGlassPage(ControlPage& page, const RetroFuturaGUI::WidgetText& note);
         void addTexturePage(ControlPage& page, const RetroFuturaGUI::WidgetText& note);
 
+        /// @brief The glyph jitter page. Its controls edit one color state's jitter at a time, the one the state choice picks
+        void addGlyphJitterPage(ControlPage& page);
+
     //what changes more than one setting or control
         /// @brief Puts the sample into the note, with the flow and alignment it reads in
         void showSample(const TextSample sample);
@@ -80,6 +84,12 @@ namespace DemoApp
         /// @brief Sets the fill's opacity, through its slider so that shows it too
         void setFillOpacity(const f32 opacity);
 
+        /// @brief Changes the glyph jitter of the state being edited as edit does, and hands it to the preview texts
+        template<typename Edit> void editGlyphJitter(Edit&& edit);
+
+        /// @brief Shows the glyph jitter of the state being edited on the page's controls, without setting it again
+        void showGlyphJitter();
+
         OrientationLayout _layout { 0.6f, 0.42f, 0.02f };
         ControlPanel _controlPanel {};
 
@@ -90,6 +100,10 @@ namespace DemoApp
         FillSettings _fill {};
         f32 _fillOpacity { 1.0f };
 
+        //The glyph jitter of each state the page edits, in its state choice's order, and the state being edited
+        std::array<RetroFuturaGUI::GlyphJitter, 4> _glyphJitters {};
+        uSize _jitterState { 0 };
+
     //Controls
         RetroFuturaGUI::Slider
             * _sizeSlider { nullptr },
@@ -99,5 +113,22 @@ namespace DemoApp
             * _flowChoice { nullptr },
             * _imageChoice { nullptr },
             * _maskChoice { nullptr };
+
+    //Glyph Jitter
+        RetroFuturaGUI::CheckBox
+            * _jitterMoveCheckBox { nullptr },
+            * _jitterScaleCheckBox { nullptr },
+            * _jitterScaleXYIndividuallyCheckBox { nullptr },
+            * _jitterRotateCheckBox { nullptr },
+            * _jitterSmoothCheckBox { nullptr };
+        RetroFuturaGUI::ComboBox
+            * _jitterMoveAxesChoice { nullptr },
+            * _jitterScaleAxesChoice { nullptr },
+            * _jitterEasingChoice { nullptr };
+        RetroFuturaGUI::Slider
+            * _jitterMoveRangeSlider { nullptr },
+            * _jitterScaleRangeSlider { nullptr },
+            * _jitterRotateRangeSlider { nullptr },
+            * _jitterIntervalSlider { nullptr };
     };
 }
