@@ -97,12 +97,23 @@
             <Slider Name="LowRumbleSlider" Row=6 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
             <Slider Name="HighRumbleSlider" Row=6 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
 
-            <!-- Three columns: five rows of buttons (each name followed by an X while it is held), a gap, then six rows of
-                 details (the controller, its axes, its rumble). The code fills the cells -->
-            <Lasagna Name="Values" Row=7 Column=0 ColSpan=2 Padding=4.0
-                     Rows={ 0.09, 0.09, 0.09, 0.09, 0.09, 0.04, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085 }
-                     Columns={ 0.38, 0.31, 0.31 }
-                     Layers=1/>
+            <!-- The buttons in ControllerButton's order, each followed by an X while it is held, then the details in three
+                 columns: the controller, its axes, its rumble. The code sets the details' values -->
+            <Lasagna Name="Values" Row=7 Column=0 ColSpan=2 Padding=4.0 Rows={ 0.45, 0.04, 0.51 } Columns=1 Layers=1>
+                <StringList Name="Buttons" Row=0 Column=0 Columns=3 Flow="Down"
+                            Items={ "South (A, Cross)", "East (B, Circle)", "West (X, Square)", "North (Y, Triangle)",
+                                    "Left shoulder (L1)", "Right shoulder (R1)", "Left stick pressed", "Right stick pressed",
+                                    "Back (View, Share)", "Start (Menu, Options)", "Guide (Home)", "Directional pad up",
+                                    "Directional pad down", "Directional pad left", "Directional pad right" }>
+                    <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                </StringList>
+                <StringList Name="Details" Row=2 Column=0 Columns=3 Flow="Down"
+                            Items={ "Connected controllers: -", "Name: -", "Vendor and product: -", "Kind: -", "Player: -", "Battery: -",
+                                    "Left stick X: -", "Left stick Y: -", "Right stick X: -", "Right stick Y: -", "Left trigger: -",
+                                    "Right trigger: -", "Rumble: -", "Low-frequency rumble: -", "High-frequency rumble: -" }>
+                    <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                </StringList>
+            </Lasagna>
         </Lasagna>
     </Lasagna>
 </Scene>

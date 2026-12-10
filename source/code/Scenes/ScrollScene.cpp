@@ -92,13 +92,12 @@ void DemoApp::ScrollScene::Tick()
             bar->SetEnabled(canScroll, false);
     }
 
-    if(!_positionLabel)
+    if(!_positions)
         return;
 
-    _positionLabel->GetText().SetString(std::format("X {:.0f} / {:.0f}   Y {:.0f} / {:.0f}   Z {:.0f} / {:.0f}",
-        _viewport->GetScrollPosition(ScrollAxis::X), _viewport->GetMaxScrollPosition(ScrollAxis::X),
-        _viewport->GetScrollPosition(ScrollAxis::Y), _viewport->GetMaxScrollPosition(ScrollAxis::Y),
-        _viewport->GetScrollPosition(ScrollAxis::Z), _viewport->GetMaxScrollPosition(ScrollAxis::Z)), false);
+    _positions->SetItem(0, "X {:.0f} / {:.0f}", _viewport->GetScrollPosition(ScrollAxis::X), _viewport->GetMaxScrollPosition(ScrollAxis::X));
+    _positions->SetItem(1, "Y {:.0f} / {:.0f}", _viewport->GetScrollPosition(ScrollAxis::Y), _viewport->GetMaxScrollPosition(ScrollAxis::Y));
+    _positions->SetItem(2, "Z {:.0f} / {:.0f}", _viewport->GetScrollPosition(ScrollAxis::Z), _viewport->GetMaxScrollPosition(ScrollAxis::Z));
 }
 
 void DemoApp::ScrollScene::ScrollFromXBar()

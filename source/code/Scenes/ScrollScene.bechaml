@@ -14,9 +14,10 @@
         <!-- The view in the middle, the read-out above it; Y's bar on the right, X's below, and Z's knob in the corner between their
              ends -->
         <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.07, 0.86, 0.07 } Columns={ 0.94, 0.06 } Layers=1>
-            <Label Name="PositionLabel" Row=0 Column=0 ColSpan=2>
-                <Text String="" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
+            <!-- Each axis' scroll position out of its furthest, a column each so the numbers stay in place -->
+            <StringList Name="Positions" Row=0 Column=0 ColSpan=2 Columns=3 Items={ "X -", "Y -", "Z -" }>
+                <ItemText FontFamily={ "Arial", 13.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+            </StringList>
             <ScrollView Name="Viewport" Row=1 Column=0 SizingMode="FILL_XY" Padding=4.0>
                 <Border Width=1.0 Colors=#5D6D7E/>
             </ScrollView>

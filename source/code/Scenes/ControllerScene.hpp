@@ -24,7 +24,7 @@ namespace DemoApp
         ~ControllerScene() override;
 
     privateSlots:
-        /// @brief Shows the room in the camera view, colors the graphs' lines and adds a label per value
+        /// @brief Shows the room in the camera view, colors the graphs' lines and keeps the lists' texts from the markup
         void SetUp() override;
 
         /// @brief Follows the shown controller: its values, the graphs, the bars, the cube and the camera
@@ -54,10 +54,7 @@ namespace DemoApp
         /// @brief Shows an X after each held button's name, nothing after the rest
         void showButtons(const PlatformBridge::Controller* controller);
 
-        /// @brief The texts of the detail labels (name, ids, axes, rumble) for the controller or for none
-        std::vector<std::string> describeDetails(const PlatformBridge::Controller* controller) const;
-
-        /// @brief Sets the detail labels whose text changed.
+        /// @brief Shows the controller's details (name, ids, axes, rumble), or the markup's texts without one
         void showDetails(const PlatformBridge::Controller* controller);
 
         /// @brief Sets the shown controller's rumble from the sliders
@@ -77,10 +74,9 @@ namespace DemoApp
         u32 _controllerId { 0 };
         uSize _controllerCount { 0 };
         std::array<std::vector<f32>, 4> _stickHistories {}; //left X, left Y, right X, right Y
-        std::vector<RetroFuturaGUI::Label*> _buttonLabels {};
-        std::vector<i32> _buttonMarkShown {};
-        std::vector<RetroFuturaGUI::Label*> _detailLabels {};
-        std::vector<std::string> _detailTexts {}; //what each detail label shows, so only a changed one is set
+        std::vector<std::string>
+            _buttonNames {}, //the Buttons' items in the markup, in ControllerButton's order
+            _detailsWithoutController {}; //the Details' items in the markup
         glm::vec3
             _cubePosition { 0.0f },
             _cubeRotation { 0.0f };

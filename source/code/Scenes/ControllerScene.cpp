@@ -13,30 +13,9 @@ namespace
     using PlatformBridge::ControllerAxis;
     using PlatformBridge::ControllerButton;
 
-    constexpr uSize ButtonCount { static_cast<uSize>(ControllerButton::Count) };
     constexpr uSize AxisCount { static_cast<uSize>(ControllerAxis::Count) };
 
-    //In ControllerButton's order.
-    constexpr std::array<std::string_view, ButtonCount> ButtonNames
-    {
-        "South (A, Cross)",
-        "East (B, Circle)",
-        "West (X, Square)",
-        "North (Y, Triangle)",
-        "Left shoulder (L1)",
-        "Right shoulder (R1)",
-        "Left stick pressed",
-        "Right stick pressed",
-        "Back (View, Share)",
-        "Start (Menu, Options)",
-        "Guide (Home)",
-        "Directional pad up",
-        "Directional pad down",
-        "Directional pad left",
-        "Directional pad right"
-    };
-
-    //In ControllerAxis' order.
+    //In ControllerAxis' order
     constexpr std::array<std::string_view, AxisCount> AxisNames
     {
         "Left stick X",
@@ -56,10 +35,7 @@ namespace
         glm::vec4(1.0f, 0.42f, 0.62f, 1.0f)
     };
 
-    constexpr uSize
-        ButtonRows { 5 }, //the Values' first rows: three columns of 5 buttons
-        DetailFirstRow { 6 }, //below the buttons and a gap row
-        DetailRows { 6 }; //the controller, its axes and its rumble, a column each
+    constexpr uSize FirstAxisDetail { 6 }; //the Details' place of the first axis, after the count and the five about the controller
     constexpr f32
         DeadZone { 0.15f }, //of a stick's or trigger's travel, which moves nothing, so a resting stick doesn't drift
         CubeSize { 0.25f },
@@ -125,44 +101,17 @@ void DemoApp::ControllerScene::SetUp()
         graph->SetLabel(1, "Y");
     }
 
-    if(RetroFuturaGUI::Lasagna* values { _values.Get() })
+    //The markup's texts. The buttons' names, and the details as they read without a controller
+    if(_buttons)
     {
-        //Down each column: buttons 0..4 in column 0, 5..9 in column 1, 10..14 in column 2. The X goes into the name's own label
-        for(uSize index = 0; ButtonCount > index; ++index)
-        {
-            const RetroFuturaGUI::CellPlacement placement { ._Row = static_cast<u32>(index % ButtonRows), ._Column = static_cast<u32>(index / ButtonRows) };
-            RetroFuturaGUI::Label* label { values->AddWidget<RetroFuturaGUI::Label>(std::format("Button{}", index), placement) };
+        for(uSize index = 0; _buttons->GetItemCount() > index; ++index)
+            _buttonNames.emplace_back(_buttons->GetItem(index));
+    }
 
-            if(label)
-            {
-                label->GetText().SetFontSize(10.0f, RetroFuturaGUI::FontSizeUnit::Points);
-                label->GetText().SetAlignment(RetroFuturaGUI::TextAlignment::Left);
-                label->GetText().SetPadding(4.0f);
-            }
-
-            _buttonLabels.push_back(label);
-        }
-
-        _buttonMarkShown.assign(_buttonLabels.size(), -1);
-
-        //Down each column. Details 0..5 in column 0, 6..11 (the axes) in column 1, 12..14 (the rumble) in column 2
-        const uSize detailCount { describeDetails(nullptr).size() };
-
-        for(uSize index = 0; detailCount > index; ++index)
-        {
-            const RetroFuturaGUI::CellPlacement placement { ._Row = static_cast<u32>(DetailFirstRow + index % DetailRows), ._Column = static_cast<u32>(index / DetailRows) };
-            RetroFuturaGUI::Label* label { values->AddWidget<RetroFuturaGUI::Label>(std::format("Detail{}", index), placement) };
-
-            if(!label)
-                continue;
-
-            label->GetText().SetFontSize(10.0f, RetroFuturaGUI::FontSizeUnit::Points);
-            label->GetText().SetAlignment(RetroFuturaGUI::TextAlignment::Left);
-            label->GetText().SetPadding(4.0f);
-            _detailLabels.push_back(label);
-        }
-
-        _detailTexts.assign(_detailLabels.size(), std::string {});
+    if(_details)
+    {
+        for(uSize index = 0; _details->GetItemCount() > index; ++index)
+            _detailsWithoutController.emplace_back(_details->GetItem(index));
     }
 
     for(RetroFuturaGUI::Slider* slider : { _lowRumbleSlider.Get(), _highRumbleSlider.Get() })
@@ -269,14 +218,14 @@ void DemoApp::ControllerScene::printButtonChanges(const PlatformBridge::Controll
     if(0 == changed)
         return;
 
-    for(uSize index = 0; ButtonCount > index; ++index)
+    for(uSize index = 0; _buttonNames.size() > index; ++index)
     {
         const u32 bit { 1u << static_cast<u32>(index) };
 
         if(0 == (changed & bit))
             continue;
 
-        std::println("ControllerScene: {} {}", ButtonNames[index], 0 != (controller._Buttons & bit) ? "pressed" : "released");
+        std::println("ControllerScene: {} {}", _buttonNames[index], 0 != (controller._Buttons & bit) ? "pressed" : "released");
     }
 }
 
@@ -350,73 +299,51 @@ void DemoApp::ControllerScene::placeCubeAndCamera()
 
 void DemoApp::ControllerScene::showButtons(const PlatformBridge::Controller* controller)
 {
-    for(uSize index = 0; _buttonLabels.size() > index; ++index)
+    if(!_buttons)
+        return;
+
+    for(uSize index = 0; _buttonNames.size() > index; ++index)
     {
-        const i32 isDownNow { controller && 0 != (controller->_Buttons & (1u << static_cast<u32>(index))) ? 1 : 0 };
-
-        if(isDownNow == _buttonMarkShown[index])
-            continue;
-
-        _buttonMarkShown[index] = isDownNow;
-
-        if(_buttonLabels[index])
-            _buttonLabels[index]->GetText().SetString(1 == isDownNow ? std::format("{}  X", ButtonNames[index]) : std::string(ButtonNames[index]), false);
+        if(controller && 0 != (controller->_Buttons & (1u << static_cast<u32>(index))))
+            _buttons->SetItem(index, "{}  X", _buttonNames[index]);
+        else
+            _buttons->SetItem(index, "{}", _buttonNames[index]);
     }
-}
-
-std::vector<std::string> DemoApp::ControllerScene::describeDetails(const PlatformBridge::Controller* controller) const
-{
-    std::vector<std::string> texts {};
-    texts.push_back(std::format("Connected controllers: {}", _controllerCount));
-
-    if(!controller)
-    {
-        texts.push_back("Name: -");
-        texts.push_back("Vendor and product: -");
-        texts.push_back("Kind: -");
-        texts.push_back("Player: -");
-        texts.push_back("Battery: -");
-
-        for(const std::string_view name : AxisNames)
-            texts.push_back(std::format("{}: -", name));
-
-        texts.push_back("Rumble: -");
-        texts.push_back("Low-frequency rumble: -");
-        texts.push_back("High-frequency rumble: -");
-        return texts;
-    }
-
-    const bool canRumble { PlatformBridge::ControllerFeatures::None != (controller->_Features & PlatformBridge::ControllerFeatures::Rumble) };
-    texts.push_back(std::format("Name: {}", controller->_Name));
-    texts.push_back(std::format("Vendor and product: {:04X}:{:04X}", controller->_VendorId, controller->_ProductId));
-    texts.push_back(std::format("Kind: {}", KindNames[static_cast<uSize>(controller->_Kind)]));
-    texts.push_back(0 == controller->_PlayerNumber ? std::string("Player: none") : std::format("Player: {}", controller->_PlayerNumber));
-    texts.push_back(std::format("Battery: {}", BatteryNames[static_cast<uSize>(controller->_Battery)]));
-
-    for(uSize index = 0; AxisCount > index; ++index)
-        texts.push_back(std::format("{}: {:+.3f}", AxisNames[index], controller->_Axes[index]));
-
-    texts.push_back(std::format("Rumble: {}", canRumble ? "yes" : "no"));
-    texts.push_back(std::format("Low-frequency rumble: {:.3f}", controller->_Rumble._LowFrequency));
-    texts.push_back(std::format("High-frequency rumble: {:.3f}", controller->_Rumble._HighFrequency));
-    return texts;
 }
 
 void DemoApp::ControllerScene::showDetails(const PlatformBridge::Controller* controller)
 {
-    std::vector<std::string> texts { describeDetails(controller) };
-    const uSize shownCount { std::min(texts.size(), _detailLabels.size()) };
+    if(!_details)
+        return;
 
-    for(uSize index = 0; shownCount > index; ++index)
+    _details->SetItem(0, "Connected controllers: {}", _controllerCount);
+
+    if(!controller)
     {
-        if(texts[index] == _detailTexts[index])
-            continue;
+        for(uSize index = 1; _detailsWithoutController.size() > index; ++index)
+            _details->SetItem(index, "{}", _detailsWithoutController[index]);
 
-        _detailTexts[index] = std::move(texts[index]);
-
-        if(_detailLabels[index])
-            _detailLabels[index]->GetText().SetString(_detailTexts[index], false);
+        return;
     }
+
+    const bool canRumble { PlatformBridge::ControllerFeatures::None != (controller->_Features & PlatformBridge::ControllerFeatures::Rumble) };
+    _details->SetItem(1, "Name: {}", controller->_Name);
+    _details->SetItem(2, "Vendor and product: {:04X}:{:04X}", controller->_VendorId, controller->_ProductId);
+    _details->SetItem(3, "Kind: {}", KindNames[static_cast<uSize>(controller->_Kind)]);
+
+    if(0 == controller->_PlayerNumber)
+        _details->SetItem(4, "Player: none");
+    else
+        _details->SetItem(4, "Player: {}", controller->_PlayerNumber);
+
+    _details->SetItem(5, "Battery: {}", BatteryNames[static_cast<uSize>(controller->_Battery)]);
+
+    for(uSize index = 0; AxisCount > index; ++index)
+        _details->SetItem(FirstAxisDetail + index, "{}: {:+.3f}", AxisNames[index], controller->_Axes[index]);
+
+    _details->SetItem(FirstAxisDetail + AxisCount, "Rumble: {}", canRumble ? "yes" : "no");
+    _details->SetItem(FirstAxisDetail + AxisCount + 1, "Low-frequency rumble: {:.3f}", controller->_Rumble._LowFrequency);
+    _details->SetItem(FirstAxisDetail + AxisCount + 2, "High-frequency rumble: {:.3f}", controller->_Rumble._HighFrequency);
 }
 
 void DemoApp::ControllerScene::applyRumble()

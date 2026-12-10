@@ -87,17 +87,19 @@ void DemoApp::WindowScene::Tick()
 
     dockPendingSideWindow();
 
-    if(!_stateLabel)
+    if(!_state)
         return;
 
     const RetroFuturaGUI::Window* sideWindow { GetOpenWindow(SideWindowName) };
-    const std::string state
+    const std::string_view state
     {
-        !sideWindow ? std::string("Side window closed") :
-        sideWindow->IsDocked() ? std::string("Side window docked") : std::string("Side window open, not docked")
+        !sideWindow ? "Side window closed" :
+        sideWindow->IsDocked() ? "Side window docked" : "Side window open, not docked"
     };
 
-    _stateLabel->GetText().SetString(std::format("{}   Frame {:.0f} px   Gap {:.0f} px", state, _frameWidth, _frameGap), false);
+    _state->SetItem(0, "{}", state);
+    _state->SetItem(1, "Frame {:.0f} px", _frameWidth);
+    _state->SetItem(2, "Gap {:.0f} px", _frameGap);
 }
 
 void DemoApp::WindowScene::addCornersPage(ControlPage& page)

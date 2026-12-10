@@ -9,9 +9,10 @@
              Layers=2>
 
         <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.2, 0.8 } Columns=1 Layers=1>
-            <Label Name="StateLabel" Row=0 Column=0>
-                <Text String="" FontSize=14.0 FontUnit="Points" Alignment="Left" Padding=8.0/>
-            </Label>
+            <!-- The side window's state, the frame's width and the gap, a column each so the numbers stay in place -->
+            <StringList Name="State" Row=0 Column=0 Columns=3 Items={ "Side window closed", "Frame -", "Gap -" }>
+                <ItemText FontFamily={ "Arial", 14.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=8.0/>
+            </StringList>
             <Label Name="HintLabel" Row=1 Column=0>
                 <Text String="The window itself is the preview." FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=8.0/>
             </Label>
