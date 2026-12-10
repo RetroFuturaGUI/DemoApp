@@ -36,7 +36,8 @@ namespace
 #if !defined(TARGET_PLATFORM_ANDROID) //an app there fills the screen: no frame, and no second window to dock
         SceneButton { ._Name = "WindowButton", ._Scene = "WindowScene", ._Label = "Window" },
 #endif
-        SceneButton { ._Name = "TestButton", ._Scene = "TestScene", ._Label = "Test" }
+        SceneButton { ._Name = "TestButton", ._Scene = "TestScene", ._Label = "Test" },
+        SceneButton { ._Name = "ControllerButton", ._Scene = "ControllerScene", ._Label = "Controller Test" }
     };
 
     constexpr glm::vec3 SceneButtonSize { 280.0f, 56.0f, 0.01f };

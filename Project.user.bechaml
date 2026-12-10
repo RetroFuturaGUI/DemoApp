@@ -2,4 +2,5 @@
     <BuildType>"Debug"</BuildType>
     <ActivePlatform>"Windows"</ActivePlatform>
     <AndroidDevice>"avd:test"</AndroidDevice>
+    <RunAsAdministrator>False</RunAsAdministrator>
 </ProjectUser>

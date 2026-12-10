@@ -1,0 +1,108 @@
+<!-- The controller test scene -->
+<Scene Name="ControllerScene" Title="Controller" OnLoad=Slots.SetUp OnUpdate=Slots.Tick>
+    <Slot>void SetUp()</Slot>
+    <Slot>void Tick()</Slot>
+
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.02, 0.96, 0.02 }
+             Columns={ 0.02, 0.47, 0.02, 0.47, 0.02 }
+             Layers=1>
+
+        <!-- The room as it is, and the room through the camera the right stick moves. The code shows the room in the view.
+             The fourth row (0.22) held the rumble readback panel, now commented out below. its rows were 0.05, 0.40, 0.33, 0.22 -->
+        <Lasagna Name="Views" Row=1 Column=1 Rows={ 0.05, 0.52, 0.43 } Columns=1 Layers=1>
+            <Label Name="StatusLabel" Row=0 Column=0>
+                <Text String="No controller connected" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Environment Name="Room" Row=1 Column=0 Padding=6.0 Extent={ 1.0, 1.0, 1.0 } Fit="Contain" Perspective=1600.0>
+                <Model Name="Cube" ModelPath="Models/Cube/Cube.obj" Size={ 0.25, 0.25, 0.25 }>
+                    <Wireframe Colors=#1AFFFF Width=1.2/>
+                </Model>
+            </Environment>
+            <EnvironmentView Name="CameraView" Row=2 Column=0 Padding=6.0/>
+
+            <!-- 
+            <Lasagna Name="Readback" Row=3 Column=0 Padding=2.0 Rows={ 0.33, 0.34, 0.33 } Columns={ 0.2, 0.18, 0.13, 0.13, 0.36 } Layers=1>
+                <Label Name="ReadbackTitle" Row=0 Column=0 ColSpan=5>
+                    <Text String="Read another program's XInput rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                </Label>
+                <Label Name="PidLabel" Row=1 Column=0>
+                    <Text String="Target PID" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                </Label>
+                <TextBox Name="PidBox" Row=1 Column=1 Padding=3.0 Type="U32" MinValue=0 MaxValue=4000000000/>
+                <Button Name="ReadButton" Row=1 Column=2 Padding=3.0>
+                    <Text String="Read" FontSize=12.0 FontUnit="Points"/>
+                </Button>
+                <Button Name="StopButton" Row=1 Column=3 Padding=3.0>
+                    <Text String="Stop" FontSize=12.0 FontUnit="Points"/>
+                </Button>
+                <Label Name="ReadbackStatus" Row=1 Column=4>
+                    <Text String="Not reading" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                </Label>
+                <Label Name="ReadbackSlots" Row=2 Column=0 ColSpan=5>
+                    <Text String="" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                </Label>
+            </Lasagna>
+            -->
+        </Lasagna>
+
+        <Lasagna Name="Readouts" Row=1 Column=3 Rows={ 0.05, 0.16, 0.16, 0.03, 0.04, 0.03, 0.045, 0.485 } Columns={ 0.5, 0.5 } Layers=1>
+            <Label Name="HintLabel" Row=0 Column=0>
+                <Text String="Values as the controller reports them" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Button Name="BackButton" Row=0 Column=1 Padding=3.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ControllerScene) }>
+                <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+            </Button>
+
+            <!-- Each stick's X and Y over the last seconds -->
+            <LineDiagram Name="LeftStickGraph" Row=1 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
+                <Indicator Shown=False/>
+                <Graph Shown/>
+                <HorizontalAxis Shown=False/>
+                <VerticalAxis Shown>
+                    <Title String="Left stick"/>
+                </VerticalAxis>
+            </LineDiagram>
+            <LineDiagram Name="RightStickGraph" Row=2 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
+                <Indicator Shown=False/>
+                <Graph Shown/>
+                <HorizontalAxis Shown=False/>
+                <VerticalAxis Shown>
+                    <Title String="Right stick"/>
+                </VerticalAxis>
+            </LineDiagram>
+
+            <Label Name="LeftTriggerLabel" Row=3 Column=0>
+                <Text String="Left trigger" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Label Name="RightTriggerLabel" Row=3 Column=1>
+                <Text String="Right trigger" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <!-- Plain fill, no indicator thumb: the trigger reads as a progress bar -->
+            <ProgressBar Name="LeftTriggerBar" Row=4 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
+                <Indicator Shown=False/>
+                <Graph Shown/>
+            </ProgressBar>
+            <ProgressBar Name="RightTriggerBar" Row=4 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
+                <Indicator Shown=False/>
+                <Graph Shown/>
+            </ProgressBar>
+
+            <Label Name="LowRumbleLabel" Row=5 Column=0>
+                <Text String="Low-frequency rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Label Name="HighRumbleLabel" Row=5 Column=1>
+                <Text String="High-frequency rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+            </Label>
+            <Slider Name="LowRumbleSlider" Row=6 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
+            <Slider Name="HighRumbleSlider" Row=6 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
+
+            <!-- Three columns: five rows of buttons (each name followed by an X while it is held), a gap, then six rows of
+                 details (the controller, its axes, its rumble). The code fills the cells -->
+            <Lasagna Name="Values" Row=7 Column=0 ColSpan=2 Padding=4.0
+                     Rows={ 0.09, 0.09, 0.09, 0.09, 0.09, 0.04, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085 }
+                     Columns={ 0.38, 0.31, 0.31 }
+                     Layers=1/>
+        </Lasagna>
+    </Lasagna>
+</Scene>

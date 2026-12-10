@@ -50,6 +50,32 @@ else()
         target_sources("DemoApp" PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/app.manifest")
     endif()
     #-->
+
+    # The program's manifest asks Windows for administrator rights. MSVC's linker writes it into the manifest it
+    # makes; GCC and Clang get a manifest of their own, as a resource
+    if(WIN32 AND ROUX_REQUIRE_ADMINISTRATOR)
+        if(MSVC)
+            target_link_options("DemoApp" PRIVATE "/MANIFESTUAC:level='requireAdministrator'")
+        else()
+            enable_language(RC)
+            set(ROUX_ADMINISTRATOR_MANIFEST "${CMAKE_CURRENT_BINARY_DIR}/RequireAdministrator.manifest")
+            file(GENERATE OUTPUT "${ROUX_ADMINISTRATOR_MANIFEST}" CONTENT
+"<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>
+  <trustInfo xmlns='urn:schemas-microsoft-com:asm.v3'>
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level='requireAdministrator' uiAccess='false'/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>
+")
+            # 1 24: the program's own manifest (resource type RT_MANIFEST)
+            file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/RequireAdministrator.rc" CONTENT "1 24 \"${ROUX_ADMINISTRATOR_MANIFEST}\"\n")
+            target_sources("DemoApp" PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/RequireAdministrator.rc")
+        endif()
+    endif()
 endif()
 
 target_include_directories("DemoApp" PRIVATE ${ROUX_INCLUDE_DIRECTORIES})
@@ -183,3 +209,16 @@ elseif(LANG MATCHES "Goose")
     include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/GooseHost.cmake")
     rfg_goose_host("DemoApp" CODE "${CMAKE_CURRENT_SOURCE_DIR}/source/code" NAME "DemoAppHost")
 endif()
+
+# Rumble readback: commented out, so the rumble read is disabled in DemoApp. Its DLL injection can trip antivirus, so the
+# module stays out of the shipped app. To bring it back, uncomment this block (and the readback code in ControllerScene and
+# its .bechaml panel, then regenerate). Windows only; it builds its helpers beside the app.
+# if(WIN32 AND NOT ANDROID)
+#     option(DEMOAPP_RUMBLE_READBACK "Build the RumbleReadback module and show it in ControllerScene" ON)
+#
+#     if(DEMOAPP_RUMBLE_READBACK)
+#         add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/RumbleReadback")
+#         target_link_libraries("DemoApp" PRIVATE "RumbleReadback")
+#         target_compile_definitions("DemoApp" PRIVATE DEMOAPP_RUMBLE_READBACK=1)
+#     endif()
+# endif()
