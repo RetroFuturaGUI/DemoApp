@@ -3,117 +3,287 @@
     <Slot>void SetUp()</Slot>
     <Slot>void Tick()</Slot>
 
-    <Lasagna Name="RootLasagna"
-             Rows={ 0.02, 0.96, 0.02 }
-             Columns={ 0.02, 0.47, 0.02, 0.47, 0.02 }
-             Layers=1>
+    <!-- Three pages: the gamepads, the Wii Remote and the GameCube controller -->
+    <Lasagna Name="RootLasagna" Rows={ 0.94, 0.06 } Columns={ 0.03, 0.59, 0.35, 0.03 } Layers=1>
+        <Tab Name="Pages" Row=0 Column=0 ColSpan=4>
+            <Lasagna Name="GamepadsPage" Title="Gamepads"
+                     Rows={ 0.02, 0.96, 0.02 }
+                     Columns={ 0.02, 0.47, 0.02, 0.47, 0.02 }
+                     Layers=1>
 
-        <!-- The room as it is, and the room through the camera the right stick moves. The code shows the room in the view.
-             The fourth row (0.22) held the rumble readback panel, now commented out below. its rows were 0.05, 0.40, 0.33, 0.22 -->
-        <Lasagna Name="Views" Row=1 Column=1 Rows={ 0.05, 0.52, 0.43 } Columns=1 Layers=1>
-            <Label Name="StatusLabel" Row=0 Column=0>
-                <Text String="No controller connected" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
-            <Environment Name="Room" Row=1 Column=0 Padding=6.0 Extent={ 1.0, 1.0, 1.0 } Fit="Contain" Perspective=1600.0>
-                <Model Name="Cube" ModelPath="Models/Cube/Cube.obj" Size={ 0.25, 0.25, 0.25 }>
-                    <Wireframe Colors=#1AFFFF Width=1.2/>
-                </Model>
-            </Environment>
-            <EnvironmentView Name="CameraView" Row=2 Column=0 Padding=6.0/>
+                <!-- The room as it is, and the room through the camera the right stick moves. The code shows the room in the view.
+                     The fourth row (0.22) held the rumble readback panel, now commented out below. its rows were 0.05, 0.40, 0.33, 0.22 -->
+                <Lasagna Name="Views" Row=1 Column=1 Rows={ 0.05, 0.52, 0.43 } Columns=1 Layers=1>
+                    <Label Name="StatusLabel" Row=0 Column=0>
+                        <Text String="No controller connected" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Environment Name="Room" Row=1 Column=0 Padding=6.0 Extent={ 1.0, 1.0, 1.0 } Fit="Contain" Perspective=1600.0>
+                        <Model Name="Cube" ModelPath="Models/Cube/Cube.obj" Size={ 0.25, 0.25, 0.25 }>
+                            <Wireframe Colors=#1AFFFF Width=1.2/>
+                        </Model>
+                    </Environment>
+                    <EnvironmentView Name="CameraView" Row=2 Column=0 Padding=6.0/>
 
-            <!-- 
-            <Lasagna Name="Readback" Row=3 Column=0 Padding=2.0 Rows={ 0.33, 0.34, 0.33 } Columns={ 0.2, 0.18, 0.13, 0.13, 0.36 } Layers=1>
-                <Label Name="ReadbackTitle" Row=0 Column=0 ColSpan=5>
-                    <Text String="Read another program's XInput rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-                </Label>
-                <Label Name="PidLabel" Row=1 Column=0>
-                    <Text String="Target PID" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-                </Label>
-                <TextBox Name="PidBox" Row=1 Column=1 Padding=3.0 Type="U32" MinValue=0 MaxValue=4000000000/>
-                <Button Name="ReadButton" Row=1 Column=2 Padding=3.0>
-                    <Text String="Read" FontSize=12.0 FontUnit="Points"/>
-                </Button>
-                <Button Name="StopButton" Row=1 Column=3 Padding=3.0>
-                    <Text String="Stop" FontSize=12.0 FontUnit="Points"/>
-                </Button>
-                <Label Name="ReadbackStatus" Row=1 Column=4>
-                    <Text String="Not reading" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-                </Label>
-                <Label Name="ReadbackSlots" Row=2 Column=0 ColSpan=5>
-                    <Text String="" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-                </Label>
+                    <!--
+                    <Lasagna Name="Readback" Row=3 Column=0 Padding=2.0 Rows={ 0.33, 0.34, 0.33 } Columns={ 0.2, 0.18, 0.13, 0.13, 0.36 } Layers=1>
+                        <Label Name="ReadbackTitle" Row=0 Column=0 ColSpan=5>
+                            <Text String="Read another program's XInput rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                        </Label>
+                        <Label Name="PidLabel" Row=1 Column=0>
+                            <Text String="Target PID" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                        </Label>
+                        <TextBox Name="PidBox" Row=1 Column=1 Padding=3.0 Type="U32" MinValue=0 MaxValue=4000000000/>
+                        <Button Name="ReadButton" Row=1 Column=2 Padding=3.0>
+                            <Text String="Read" FontSize=12.0 FontUnit="Points"/>
+                        </Button>
+                        <Button Name="StopButton" Row=1 Column=3 Padding=3.0>
+                            <Text String="Stop" FontSize=12.0 FontUnit="Points"/>
+                        </Button>
+                        <Label Name="ReadbackStatus" Row=1 Column=4>
+                            <Text String="Not reading" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                        </Label>
+                        <Label Name="ReadbackSlots" Row=2 Column=0 ColSpan=5>
+                            <Text String="" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                        </Label>
+                    </Lasagna>
+                    -->
+                </Lasagna>
+
+                <Lasagna Name="Readouts" Row=1 Column=3 Rows={ 0.05, 0.16, 0.16, 0.03, 0.04, 0.03, 0.045, 0.485 } Columns={ 0.5, 0.5 } Layers=1>
+                    <Label Name="HintLabel" Row=0 Column=0 ColSpan=2>
+                        <Text String="Values as the controller reports them" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+
+                    <!-- Each stick's X and Y over the last seconds -->
+                    <LineDiagram Name="LeftStickGraph" Row=1 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                        <HorizontalAxis Shown=False/>
+                        <VerticalAxis Shown>
+                            <Title String="Left stick"/>
+                        </VerticalAxis>
+                    </LineDiagram>
+                    <LineDiagram Name="RightStickGraph" Row=2 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                        <HorizontalAxis Shown=False/>
+                        <VerticalAxis Shown>
+                            <Title String="Right stick"/>
+                        </VerticalAxis>
+                    </LineDiagram>
+
+                    <Label Name="LeftTriggerLabel" Row=3 Column=0>
+                        <Text String="Left trigger" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Label Name="RightTriggerLabel" Row=3 Column=1>
+                        <Text String="Right trigger" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <!-- Plain fill, no indicator thumb: the trigger reads as a progress bar -->
+                    <ProgressBar Name="LeftTriggerBar" Row=4 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                    </ProgressBar>
+                    <ProgressBar Name="RightTriggerBar" Row=4 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                    </ProgressBar>
+
+                    <Label Name="LowRumbleLabel" Row=5 Column=0>
+                        <Text String="Low-frequency rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Label Name="HighRumbleLabel" Row=5 Column=1>
+                        <Text String="High-frequency rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Slider Name="LowRumbleSlider" Row=6 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
+                    <Slider Name="HighRumbleSlider" Row=6 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
+
+                    <!-- The buttons in ControllerButton's order, each followed by an X while it is held, then the details in three
+                         columns: the controller, its axes, its rumble. The code sets the details' values -->
+                    <Lasagna Name="Values" Row=7 Column=0 ColSpan=2 Padding=4.0 Rows={ 0.45, 0.04, 0.51 } Columns=1 Layers=1>
+                        <StringList Name="Buttons" Row=0 Column=0 Columns=3 Flow="Down"
+                                    Items={ "South (A, Cross)", "East (B, Circle)", "West (X, Square)", "North (Y, Triangle)",
+                                            "Left shoulder (L1)", "Right shoulder (R1)", "Left stick pressed", "Right stick pressed",
+                                            "Back (View, Share)", "Start (Menu, Options)", "Guide (Home)", "Directional pad up",
+                                            "Directional pad down", "Directional pad left", "Directional pad right" }>
+                            <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                        </StringList>
+                        <StringList Name="Details" Row=2 Column=0 Columns=3 Flow="Down"
+                                    Items={ "Connected controllers: -", "Name: -", "Vendor and product: -", "Kind: -", "Player: -", "Battery: -",
+                                            "Left stick X: -", "Left stick Y: -", "Right stick X: -", "Right stick Y: -", "Left trigger: -",
+                                            "Right trigger: -", "Rumble: -", "Low-frequency rumble: -", "High-frequency rumble: -" }>
+                            <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                        </StringList>
+                    </Lasagna>
+                </Lasagna>
             </Lasagna>
-            -->
-        </Lasagna>
 
-        <Lasagna Name="Readouts" Row=1 Column=3 Rows={ 0.05, 0.16, 0.16, 0.03, 0.04, 0.03, 0.045, 0.485 } Columns={ 0.5, 0.5 } Layers=1>
-            <Label Name="HintLabel" Row=0 Column=0>
-                <Text String="Values as the controller reports them" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
-            <Button Name="BackButton" Row=0 Column=1 Padding=3.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ControllerScene) }>
-                <Text String="Back" FontSize=15.0 FontUnit="Points"/>
-            </Button>
+            <Lasagna Name="WiiRemotePage" Title="Wii Remote"
+                     Rows={ 0.02, 0.96, 0.02 }
+                     Columns={ 0.02, 0.47, 0.02, 0.47, 0.02 }
+                     Layers=1>
 
-            <!-- Each stick's X and Y over the last seconds -->
-            <LineDiagram Name="LeftStickGraph" Row=1 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
-                <Indicator Shown=False/>
-                <Graph Shown/>
-                <HorizontalAxis Shown=False/>
-                <VerticalAxis Shown>
-                    <Title String="Left stick"/>
-                </VerticalAxis>
-            </LineDiagram>
-            <LineDiagram Name="RightStickGraph" Row=2 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
-                <Indicator Shown=False/>
-                <Graph Shown/>
-                <HorizontalAxis Shown=False/>
-                <VerticalAxis Shown>
-                    <Title String="Right stick"/>
-                </VerticalAxis>
-            </LineDiagram>
+                <!-- The first Wii Remote connected. Its camera's view with a cube for each dot it sees, its acceleration and its
+                     MotionPlus' turning speed over the last seconds, its rumble, then its buttons and details. The code moves the
+                     dots and sets the values -->
+                <Lasagna Name="WiiRemotePanel" Row=1 Column=1 Rows={ 0.05, 0.27, 0.15, 0.15, 0.045, 0.335 } Columns={ 0.5, 0.5 } Layers=1>
+                    <Label Name="WiiRemoteStatusLabel" Row=0 Column=0 ColSpan=2>
+                        <Text String="No Wii Remote connected" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Environment Name="InfraredView" Row=1 Column=0 ColSpan=2 Padding=6.0 Extent={ 1.0, 0.75, 0.1 } Fit="Contain">
+                        <Model Name="Dot0" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                            <Wireframe Colors=#1AFFFF Width=1.2/>
+                        </Model>
+                        <Model Name="Dot1" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                            <Wireframe Colors=#FF6B9E Width=1.2/>
+                        </Model>
+                        <Model Name="Dot2" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                            <Wireframe Colors=#FFD24A Width=1.2/>
+                        </Model>
+                        <Model Name="Dot3" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                            <Wireframe Colors=#7CFF6B Width=1.2/>
+                        </Model>
+                    </Environment>
 
-            <Label Name="LeftTriggerLabel" Row=3 Column=0>
-                <Text String="Left trigger" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
-            <Label Name="RightTriggerLabel" Row=3 Column=1>
-                <Text String="Right trigger" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
-            <!-- Plain fill, no indicator thumb: the trigger reads as a progress bar -->
-            <ProgressBar Name="LeftTriggerBar" Row=4 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
-                <Indicator Shown=False/>
-                <Graph Shown/>
-            </ProgressBar>
-            <ProgressBar Name="RightTriggerBar" Row=4 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
-                <Indicator Shown=False/>
-                <Graph Shown/>
-            </ProgressBar>
+                    <LineDiagram Name="AccelerationGraph" Row=2 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-3.5 MaxValue=3.5 InnerPadding=8.0 LineThickness=2.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                        <HorizontalAxis Shown=False/>
+                        <VerticalAxis Shown>
+                            <Title String="Acceleration (g)"/>
+                        </VerticalAxis>
+                    </LineDiagram>
+                    <LineDiagram Name="TurningGraph" Row=3 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-720.0 MaxValue=720.0 InnerPadding=8.0 LineThickness=2.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                        <HorizontalAxis Shown=False/>
+                        <VerticalAxis Shown>
+                            <Title String="Turning (degrees/s)"/>
+                        </VerticalAxis>
+                    </LineDiagram>
 
-            <Label Name="LowRumbleLabel" Row=5 Column=0>
-                <Text String="Low-frequency rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
-            <Label Name="HighRumbleLabel" Row=5 Column=1>
-                <Text String="High-frequency rumble" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
-            </Label>
-            <Slider Name="LowRumbleSlider" Row=6 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
-            <Slider Name="HighRumbleSlider" Row=6 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0/>
+                    <!-- The box keeps its square size, its text beside it -->
+                    <Prefab:LabeledCheckBox Name="WiiRumbleCheck" Row=4 Column=0 ColSpan=2 Padding=2.0>
+                        <@Caption>
+                            <Text String="Rumble" FontSize=11.0 FontUnit="Points"/>
+                        </@Caption>
+                    </Prefab:LabeledCheckBox>
 
-            <!-- The buttons in ControllerButton's order, each followed by an X while it is held, then the details in three
-                 columns: the controller, its axes, its rumble. The code sets the details' values -->
-            <Lasagna Name="Values" Row=7 Column=0 ColSpan=2 Padding=4.0 Rows={ 0.45, 0.04, 0.51 } Columns=1 Layers=1>
-                <StringList Name="Buttons" Row=0 Column=0 Columns=3 Flow="Down"
-                            Items={ "South (A, Cross)", "East (B, Circle)", "West (X, Square)", "North (Y, Triangle)",
-                                    "Left shoulder (L1)", "Right shoulder (R1)", "Left stick pressed", "Right stick pressed",
-                                    "Back (View, Share)", "Start (Menu, Options)", "Guide (Home)", "Directional pad up",
-                                    "Directional pad down", "Directional pad left", "Directional pad right" }>
-                    <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
-                </StringList>
-                <StringList Name="Details" Row=2 Column=0 Columns=3 Flow="Down"
-                            Items={ "Connected controllers: -", "Name: -", "Vendor and product: -", "Kind: -", "Player: -", "Battery: -",
-                                    "Left stick X: -", "Left stick Y: -", "Right stick X: -", "Right stick Y: -", "Left trigger: -",
-                                    "Right trigger: -", "Rumble: -", "Low-frequency rumble: -", "High-frequency rumble: -" }>
-                    <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
-                </StringList>
+                    <!-- The buttons in WiiRemoteButton's order, each followed by an X while it is held -->
+                    <Lasagna Name="WiiRemoteValues" Row=5 Column=0 ColSpan=2 Padding=4.0 Rows={ 0.32, 0.04, 0.64 } Columns=1 Layers=1>
+                        <StringList Name="WiiRemoteButtons" Row=0 Column=0 Columns=3 Flow="Down"
+                                    Items={ "A", "B", "1", "2", "Plus", "Minus", "Home", "Directional pad up",
+                                            "Directional pad down", "Directional pad left", "Directional pad right" }>
+                            <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                        </StringList>
+                        <StringList Name="WiiRemoteDetails" Row=2 Column=0 Columns=2 Flow="Down"
+                                    Items={ "Wii Remotes connected: -", "Name: -", "Player: -", "Battery: -", "MotionPlus: -",
+                                            "Acceleration: -", "Turning: -", "Turned since the frame before: -",
+                                            "Dot 1: -", "Dot 2: -", "Dot 3: -", "Dot 4: -", "Position: -", "Facing: -" }>
+                            <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                        </StringList>
+                    </Lasagna>
+                </Lasagna>
+
+                <!-- Where the Wii Remote is, worked out from the two dots of the sensor bar: the bar at the origin, the Wii Remote
+                     as a long cube turned as it is held, and its path over the last 256 frames. The axes count millimetres, x right,
+                     y up and z out of the screen toward the Wii Remote. The code sets the ranges and places the cubes -->
+                <Lasagna Name="WiiSpacePanel" Row=1 Column=3 Rows={ 0.05, 0.95 } Columns=1 Layers=1>
+                    <Label Name="WiiSpaceHint" Row=0 Column=0>
+                        <Text String="Point it at the sensor bar. Drag to turn the box, A resets the turn and the path" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Environment Name="WiiSpaceRoom" Row=1 Column=0 Padding=6.0 Extent={ 1.0, 1.0, 1.0 } Fit="Contain" Perspective=1600.0>
+                        <GraphHolder Name="WiiSpace" Size={ 0.6, 0.6, 0.6 } Rotation={ 20.0, -35.0, 0.0 } InteractionMask={ "DragRotation", "Zoom" } MinimumZoom=0.5 MaximumZoom=10.0>
+                            <BoxFaces Colors=#FFFFFF0A/>
+                            <XAxis Shown>
+                                <Title String="X (mm)" FontFamily="Arial" FontSize=12.0 FontUnit="Points" FontWeight="Bold"/>
+                                <RangeNumbers FontFamily="Arial" FontSize=9.0 FontUnit="Points"/>
+                            </XAxis>
+                            <YAxis Shown>
+                                <Title String="Y (mm)" FontFamily="Arial" FontSize=12.0 FontUnit="Points" FontWeight="Bold"/>
+                                <RangeNumbers FontFamily="Arial" FontSize=9.0 FontUnit="Points"/>
+                            </YAxis>
+                            <ZAxis Shown>
+                                <Title String="Z (mm)" FontFamily="Arial" FontSize=12.0 FontUnit="Points" FontWeight="Bold"/>
+                                <RangeNumbers FontFamily="Arial" FontSize=9.0 FontUnit="Points"/>
+                            </ZAxis>
+                            <Model Name="SensorBar" ModelPath="Models/Cube/Cube.obj">
+                                <Wireframe Colors=#FF6B9E Width=1.2/>
+                            </Model>
+                            <Model Name="WiiRemoteBox" ModelPath="Models/Cube/Cube.obj">
+                                <Wireframe Colors=#1AFFFF Width=1.2/>
+                            </Model>
+                            <Items>
+                                <Line3dGraph Name="WiiPath" LineThickness=1.5/>
+                            </Items>
+                        </GraphHolder>
+                    </Environment>
+                </Lasagna>
             </Lasagna>
-        </Lasagna>
+
+            <Lasagna Name="GameCubePage" Title="GameCube"
+                     Rows={ 0.02, 0.96, 0.02 }
+                     Columns={ 0.02, 0.47, 0.02, 0.47, 0.02 }
+                     Layers=1>
+
+                <!-- The first GameCube controller connected: both sticks over the last seconds, the analog L and R, then its
+                     buttons and axes. No system reads one yet, so this page waits -->
+                <Lasagna Name="GameCubePanel" Row=1 Column=1 ColSpan=3 Rows={ 0.05, 0.16, 0.16, 0.03, 0.04, 0.03, 0.53 } Columns={ 0.5, 0.5 } Layers=1>
+                    <Label Name="GameCubeStatusLabel" Row=0 Column=0 ColSpan=2>
+                        <Text String="No GameCube controller connected" FontSize=13.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+
+                    <LineDiagram Name="ControlStickGraph" Row=1 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                        <HorizontalAxis Shown=False/>
+                        <VerticalAxis Shown>
+                            <Title String="Control stick"/>
+                        </VerticalAxis>
+                    </LineDiagram>
+                    <LineDiagram Name="CStickGraph" Row=2 Column=0 ColSpan=2 Padding=4.0 Type="F32" MinValue=-1.0 MaxValue=1.0 InnerPadding=8.0 LineThickness=2.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                        <HorizontalAxis Shown=False/>
+                        <VerticalAxis Shown>
+                            <Title String="C-stick"/>
+                        </VerticalAxis>
+                    </LineDiagram>
+
+                    <Label Name="GameCubeLLabel" Row=3 Column=0>
+                        <Text String="L" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <Label Name="GameCubeRLabel" Row=3 Column=1>
+                        <Text String="R" FontSize=11.0 FontUnit="Points" Alignment="Left" Padding=4.0/>
+                    </Label>
+                    <ProgressBar Name="GameCubeLBar" Row=4 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                    </ProgressBar>
+                    <ProgressBar Name="GameCubeRBar" Row=4 Column=1 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0>
+                        <Indicator Shown=False/>
+                        <Graph Shown/>
+                    </ProgressBar>
+
+                    <!-- The buttons in GameCubeButton's order, each followed by an X while it is held, then the axes in
+                         GameCubeAxis' order. -->
+                    <Lasagna Name="GameCubeValues" Row=6 Column=0 ColSpan=2 Padding=4.0 Rows={ 0.45, 0.04, 0.51 } Columns=1 Layers=1>
+                        <StringList Name="GameCubeButtons" Row=0 Column=0 Columns=3 Flow="Down"
+                                    Items={ "A", "B", "X", "Y", "Z", "Start", "L (clicked)", "R (clicked)", "Directional pad up",
+                                            "Directional pad down", "Directional pad left", "Directional pad right" }>
+                            <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                        </StringList>
+                        <StringList Name="GameCubeDetails" Row=2 Column=0 Columns=2 Flow="Down"
+                                    Items={ "Name: -", "Player: -", "Control stick X: -", "Control stick Y: -", "C-stick X: -",
+                                            "C-stick Y: -", "L: -", "R: -" }>
+                            <ItemText FontFamily={ "Arial", 10.0, "Points", "Roman", "Normal" } Alignment="Left" Padding=4.0/>
+                        </StringList>
+                    </Lasagna>
+                </Lasagna>
+            </Lasagna>
+        </Tab>
+
+        <Button Name="BackButton" Row=1 Column=2 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ControllerScene) }>
+            <Text String="Back" FontSize=15.0 FontUnit="Points"/>
+        </Button>
     </Lasagna>
 </Scene>

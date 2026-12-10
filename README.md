@@ -36,6 +36,7 @@ scene:
 - ***Scroll views***: A ScrollView with layers of buttons stacked along Z (or X or Y) and a nested ScrollView, a scroll bar per axis (Z included) and check boxes to switch each axis on and off.
 - ***Graphs***: A LineDiagram of up to three generated or streamed series and a Histogram of binned samples, with their ranges, axes, point markers, colors, labels, hover read-outs and bar styles.
 - ***Window*** (desktop only): The window's own corner radii, cut corners, skew, frame width, the gap between frame and scenes, and its colors; a second window to open, dock to any edge and undock.
+- ***Controller***: Every value of the first connected game controller, live: its buttons, stick graphs, trigger bars and details in StringLists, a cube the sticks, shoulders and directional pad move and turn, a camera the right stick turns around it, and two sliders for the rumble. A second page shows the Wii Remote: its camera's dots, acceleration, MotionPlus turning, rumble, and a 3D view of where it is in front of the sensor bar with its path. A third page lays out a GameCube controller.
 - ***Y2K Futurism***: A Scene featuring the [*Y2K Futurism* aesthetic](https://aesthetics.fandom.com/wiki/Y2K_Futurism) (WIP).
 - ***Synthwave***: A Scene featuring the Synthwave aesthetic, a flight through a wireframe valley toward a setting sun (WIP).
 - **Markup:** `source/code/Windows/MainWindow.bechaml`, `source/code/Scenes/*.bechaml`.
