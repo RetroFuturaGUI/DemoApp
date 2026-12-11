@@ -25,4 +25,5 @@
     <Scene Name="ControllerScene"/>
     <Scene Name="Y2KFuturismScene"/>
     <Scene Name="SynthwaveScene"/>
+    <Scene Name="FishtankScene"/>
 </Window>

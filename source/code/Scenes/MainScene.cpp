@@ -37,7 +37,8 @@ namespace
         SceneButton { ._Name = "WindowButton", ._Scene = "WindowScene", ._Label = "Window" },
 #endif
         SceneButton { ._Name = "TestButton", ._Scene = "TestScene", ._Label = "Test" },
-        SceneButton { ._Name = "ControllerButton", ._Scene = "ControllerScene", ._Label = "Controller Test" }
+        SceneButton { ._Name = "ControllerButton", ._Scene = "ControllerScene", ._Label = "Controller Test" },
+        SceneButton { ._Name = "FishtankButton", ._Scene = "FishtankScene", ._Label = "Fishtank VR" }
     };
 
     constexpr glm::vec3 SceneButtonSize { 280.0f, 56.0f, 0.01f };

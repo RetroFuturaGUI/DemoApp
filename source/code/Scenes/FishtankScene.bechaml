@@ -1,0 +1,147 @@
+<!-- The Fishtank VR test scene -->
+<Scene Name="FishtankScene" Title="Fishtank VR" OnLoad={ Slots.FitToScreen, Slots.SetUpCamera } OnUpdate={ Slots.FitBackdrop, Slots.ShowCamera }>
+    <Slot>void FitToScreen()</Slot>
+    <Slot>void FitBackdrop()</Slot>
+    <Slot>void SetUpCamera()</Slot>
+    <Slot>void ShowCamera()</Slot>
+
+    <!-- The backdrop follows the viewer's head. Where the eye comes from and the desk are the user's, in RetroFuturaGUI.ini's
+         [FishtankVR] section. The screens can stand as a box's sides, looked into across its corner, so the eye may go far
+         past the backdrop's middle -->
+    <FishtankVR World=@Backdrop EyeLimit=3.0/>
+
+    <!-- Rows and columns as the Synthwave scene's, so both stay comparable. Layer 0 is in front. The widgets in layer 1 (basically what lies
+         behind them). Layer 2 is the Environment. Layer 3 the sky, which covers the window's shared background -->
+    <Lasagna Name="RootLasagna"
+             Rows={ 0.14, 0.038, 0.304, 0.076, 0.304, 0.038, 0.1 }
+             Columns={ 0.0333, 0.2667, 0.0667, 0.2666, 0.0667, 0.2667, 0.0333 }
+             Layers=4>
+
+        <Label Name="Title" Row=0 Column=0 ColSpan=4>
+            <Text String="FISHTANK VR" FontFamily="Arial" FontSize=24.0 FontWeight="Black" Alignment="Left" Padding=24.0
+                  LetterSpacing=6.0 Colors={ #FFFFFF, #C9D0DA, #F4F6FA, #AAB3C0, #FFFFFF } FillType="LinearShift" GradientDegree=90.0
+                  GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0
+                  Mask=RetroFuturaGUI.Images.chrome_mask.png MaskMode="Shade">
+                <Outline Colors={ #8FF8FF, #22C8F0, #1B5FD0 } FillType="LinearShift" GradientDegree=90.0
+                         GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 Width=3.0/>
+                <Glow Shown Colors=#2A8CFF90 Width=10.0/>
+            </Text>
+        </Label>
+
+        <!-- Bottom left. what the first Wii Remote's camera sees, to find out what goes wrong with the tracking. A square for each
+             dot in the colors of the controller test's Wii Remote page. inside the camera's 4:3 frame, on a dark panel is shown, so
+             the backdrop doesn't hide them. Above it, a Wii Remote is connected and how many dots it sees. below it,
+             where the tracker puts the eye (in mm) from the screen's middle, and how far the head is turned. The scene's code
+             moves the dots and sets the lines -->
+        <Lasagna Name="CameraPanel" Row=4 Column=1 Rows={ 0.14, 0.72, 0.14 } Columns=1 Layers=2>
+            <Label Name="CameraStatus" Row=0 Column=0>
+                <Text String="No Wii Remote connected" FontFamily="Arial" FontSize=14.0 FontWeight="Bold" Alignment="Left" Padding=8.0 Colors=#D8FBFF/>
+            </Label>
+            <Environment Name="InfraredView" Row=1 Column=0 Padding=8.0 Extent={ 1.0, 0.75, 0.1 } Fit="Contain">
+                <Model Name="Dot0" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                    <Wireframe Colors=#1AFFFF Width=1.2/>
+                </Model>
+                <Model Name="Dot1" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                    <Wireframe Colors=#FF6B9E Width=1.2/>
+                </Model>
+                <Model Name="Dot2" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                    <Wireframe Colors=#FFD24A Width=1.2/>
+                </Model>
+                <Model Name="Dot3" ModelPath="Models/Cube/Cube.obj" Size={ 0.04, 0.04, 0.04 }>
+                    <Wireframe Colors=#7CFF6B Width=1.2/>
+                </Model>
+            </Environment>
+            <Label Name="TrackerStatus" Row=2 Column=0>
+                <Text String="No eye" FontFamily="Arial" FontSize=14.0 FontWeight="Bold" Alignment="Left" Padding=8.0 Colors=#D8FBFF/>
+            </Label>
+            <SeparatorLine Name="CameraBackground" Row=0 Column=0 RowSpan=3 Layer=1>
+                <Background Colors={ 0.04, 0.02, 0.1, 0.72 } FillType="Solid" CornerRadii={ 6.0, 6.0, 6.0, 6.0 }/>
+            </SeparatorLine>
+        </Lasagna>
+
+        <!-- Footer -->
+        <Button Name="ReturnButton" Row=6 Column=5 Padding=12.0 Flavors={ Flavors.NeonFrame } OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.FishtankScene) }>
+            <Text String="Return" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+        </Button>
+
+        <!-- crt effect -->
+        <SeparatorLine Name="Distortion" Row=0 Column=0 RowSpan=7 ColSpan=7 Layer=1 Padding=3.0>
+            <Background Colors={ 0.0, 0.0, 0.0, 0.0 } FillType="Solid" CornerRadii={ 0.0, 0.0, 9.0, 9.0 }>
+                <CrtEffect ChannelDisplacement=1.0 ScanlineWidth=2.0 ScanlineAlpha=0.1/>
+            </Background>
+        </SeparatorLine>
+
+        <!-- the valley seen from 2.5 units in front of the Environment's center -->
+        <Environment Name="Backdrop" Row=0 Column=0 RowSpan=7 ColSpan=7 Layer=2 Extent={ 1.7777778, 1.0, 1.0 } Fit="Cover" Perspective=900.0 Clipping>
+            <!-- The room is turned 45° to the right around the corner where a side screen turned away from the viewer meets the main one -->
+
+            <!-- The sun's light on the sky. Its colors only fade out, and reach nothing before the disc ends. The scene's code
+                 rounds it and the haze into discs, as a radial fill starts over with its first color in a square's corners -->
+            <SeparatorLine Name="SunLight" Position={ -13.3, 0.6, -15.2 } Size={ 34.0, 34.0, 0.01 } Rotation={ 0.0, 45.0, 0.0 }>
+                <Background Colors={ #FF7A3CE0, #FF6A48B0, #F2585680, #D84E6050, #B8466028, #A0406010, #90406000, #90406000, #90406000 }
+                            FillType="RadialShift" GradientAnimationSpeed=0.0/>
+            </SeparatorLine>
+
+            <!-- The sun -->
+            <SvgImage Name="Sun" SvgImagePath=RetroFuturaGUI.Images.SynthwaveSun.svg DrawMode="Mesh" Position={ -13.3, 0.73, -15.2 } Size={ 9.92, 9.92, 0.01 } Rotation={ 0.0, 45.0, 0.0 }>
+                <PathFill Name="SunOrange" Colors=#FEB612/>
+                <PathFill Name="SunRed" Colors=#FEB612/>
+                <PathFill Name="SunMagenta" Colors=#FEB612/>
+                <PathFill Name="SunViolet" Colors=#FEB612/>
+            </SvgImage>
+
+            <!-- The photograph of a landscape, its sky cut out, between the sun and the mountains. As wide as the view, with its
+                 skyline a little above the valley's horizon. The mountains hide all but what shows above them -->
+            <SeparatorLine Name="Landscape" Position={ -12.6, -1.81, -14.5 } Size={ 34.04, 14.04, 0.01 } Rotation={ 0.0, 45.0, 0.0 }>
+                <Background Colors={ 0.0, 0.0, 0.0, 0.0 } FillType="Solid" Image=RetroFuturaGUI.Images.Koblenz.png/>
+            </SeparatorLine>
+
+            <!-- The mountain range -->
+            <Model Name="Mountains" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Position={ 0.203, -0.36, -1.697 } Size={ 0.3, 0.3, 0.3 } Rotation={ 0.0, 45.0, 0.0 }>
+                <MoveX From=0.203 To=6.991 Speed=0.8485/>
+                <MoveZ From=-1.697 To=5.091 Speed=0.8485/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+            <Model Name="MountainsNear" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Size={ 0.3, 0.3, 0.3 }>
+                <Follow Widget=@Mountains Offset={ 0.0, 0.0, 9.6 }/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+            <Model Name="MountainsMiddle" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Size={ 0.3, 0.3, 0.3 }>
+                <Follow Widget=@Mountains Offset={ 0.0, 0.0, -9.6 }/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+            <Model Name="MountainsFar" ModelPath=RetroFuturaGUI.Models.MountainRange.mountain_range.obj Size={ 0.3, 0.3, 0.3 }>
+                <Follow Widget=@Mountains Offset={ 0.0, 0.0, -19.2 }/>
+                <Wireframe Shown Colors=#1AFFFF Width=1.6>
+                    <Glow Shown Colors=#1AFFFF70 Width=9.0/>
+                </Wireframe>
+            </Model>
+
+            <!-- The light lying over the far end of the valley, so the mountains come out of it rather than popping up. It
+                 stands in front of them, and the nearer ones hide it -->
+            <SeparatorLine Name="Haze" Position={ -10.12, -1.2, -12.02 } Size={ 11.0, 11.0, 0.01 } Rotation={ 0.0, 45.0, 0.0 }>
+                <Background Colors={ #FFD9C060, #FFB89844, #FF98802C, #FF806818, #FF70600A, #FF706000, #FF706000, #FF706000, #FF706000 }
+                            FillType="RadialShift" GradientAnimationSpeed=0.0/>
+            </SeparatorLine>
+
+            <!-- The cassette -->
+            <Model Name="Cassette" ModelPath=RetroFuturaGUI.Models.Cassette.Cassette.obj Position={ 1.19, -0.03, -0.71 } Size={ 0.2, 0.2, 0.2 } Rotation={ 0.0, 45.0, 0.0 }>
+                <MoveX From=1.14 To=1.24 Speed=0.03 Easing="EaseInOut" Alternate/>
+                <MoveY From=-0.055 To=-0.005 Speed=0.02 Easing="EaseInOut" Alternate/>
+                <RotateZ From=-3.0 To=3.0 Speed=2.0 Easing="EaseInOut" Alternate/>
+            </Model>
+        </Environment>
+
+        <!-- The sky in place of the window's background -->
+        <SeparatorLine Name="Sky" Row=0 Column=0 RowSpan=7 ColSpan=7 Layer=3 Padding=-1.0>
+            <Background Colors={ #1E4F78, #7A3656, #5C2D5E, #4A2A58 } FillType="LinearShift" GradientDegree=90.0
+                        GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 CornerRadii={ 0.0, 0.0, 12.0, 12.0 }/>
+        </SeparatorLine>
+    </Lasagna>
+</Scene>
