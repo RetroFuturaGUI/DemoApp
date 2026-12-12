@@ -1,0 +1,5 @@
+<!-- The main menu's Flavor -->
+<Flavors>
+    <!-- A button in the menu's lists, each loading a scene. The ScrollViews stack them, so the size is theirs -->
+    <Flavor Name="SceneButton" Size={ 280.0, 56.0, 0.01 }/>
+</Flavors>
