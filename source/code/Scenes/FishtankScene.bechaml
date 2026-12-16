@@ -4,6 +4,8 @@
     <Slot>void FitBackdrop()</Slot>
     <Slot>void SetUpCamera()</Slot>
     <Slot>void ShowCamera()</Slot>
+    <Slot>void SaveDesk()</Slot>
+    <Slot>void SwitchCassetteLook()</Slot>
 
     <!-- The backdrop follows the viewer's head. Where the eye comes from and the desk are the user's, in RetroFuturaGUI.ini's
          [FishtankVR] section. The screens can stand as a box's sides, looked into across its corner, so the eye may go far
@@ -17,7 +19,7 @@
              Columns={ 0.0333, 0.2667, 0.0667, 0.2666, 0.0667, 0.2667, 0.0333 }
              Layers=4>
 
-        <Label Name="Title" Row=0 Column=0 ColSpan=4>
+        <Label Name="Title" Row=0 Column=0 ColSpan=3>
             <Text String="FISHTANK VR" FontFamily="Arial" FontSize=24.0 FontWeight="Black" Alignment="Left" Padding=24.0
                   LetterSpacing=6.0 Colors={ #FFFFFF, #C9D0DA, #F4F6FA, #AAB3C0, #FFFFFF } FillType="LinearShift" GradientDegree=90.0
                   GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0
@@ -59,7 +61,25 @@
             </SeparatorLine>
         </Lasagna>
 
-        <!-- Footer -->
+        <!-- Top middle. Switches how the cassette turns with the viewer's head. not at all: facing them, or looking past them
+             (LookAt with the X and Y inversion), which makes it seem to swing against the head. The scene's code sets it -->
+        <Button Name="CassetteLookButton" Row=0 Column=3 Padding=24.0 Flavors={ Flavors.NeonFrame } OnClick={ Slots.SwitchCassetteLook }>
+            <Text String="Cassette: still" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+        </Button>
+
+        <!-- Top right. Opens the screen settings: the desk in 3D and the fields of the screens and the tracker -->
+        <Button Name="ScreensButton" Row=0 Column=5 Padding=24.0 Flavors={ Flavors.NeonFrame } OnClick=@FishtankVR.OpenSettings>
+            <Text String="Screens" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+        </Button>
+
+        <!-- Footer. Save desk writes the desk back into RetroFuturaGUI.ini in the new form: an older file's screens get places of
+             their own. The screens should stand exactly as before. The line beside it says where each one stands now -->
+        <Label Name="DeskStatus" Row=6 Column=1 ColSpan=2>
+            <Text String="Desk not saved yet" FontFamily="Arial" FontSize=14.0 FontWeight="Bold" Alignment="Left" Padding=8.0 Colors=#D8FBFF/>
+        </Label>
+        <Button Name="SaveDeskButton" Row=6 Column=3 Padding=12.0 Flavors={ Flavors.NeonFrame } OnClick={ Slots.SaveDesk }>
+            <Text String="Save desk" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
+        </Button>
         <Button Name="ReturnButton" Row=6 Column=5 Padding=12.0 Flavors={ Flavors.NeonFrame } OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.FishtankScene) }>
             <Text String="Return" FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#D8FBFF/>
         </Button>

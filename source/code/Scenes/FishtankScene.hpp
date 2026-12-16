@@ -26,7 +26,22 @@ namespace DemoApp
         /// @brief Shows the dots the first Wii Remote's camera sees, and how many
         void ShowCamera() override;
 
+        /// @brief Writes the desk back into the settings file in the new form, and says where each screen with a place of its own stands
+        void SaveDesk() override;
+
+        /// @brief Has the cassette turn with the viewer's head the next way: still, facing them, or looking past them
+        void SwitchCassetteLook() override;
+
     private:
+        /// @brief One way the cassette turns with the viewer's head, and what the button says for it
+        struct CassetteLook
+        {
+            std::string_view _Label {};
+            RetroFuturaGUI::LookAtKind _Kind { RetroFuturaGUI::LookAtKind::Widget }; //a Widget without a name looks at nothing
+            RetroFuturaGUI::LookAtInversionMask _Inversion { RetroFuturaGUI::LookAtInversionMask::None };
+            f32 _OwnYaw { 0.0f }; //degrees its own rotation turns it inside the look
+        };
+
         /// @brief Keeps the eye as many of the backdrop's units in front of its center, whatever the backdrop's scale
         void keepEyeDistance();
 
@@ -56,6 +71,15 @@ namespace DemoApp
             _dotGrowth { 0.08f }, //added for a dot of the largest size
             _cameraViewHeight { 0.75f }; //half the camera view's height. The camera sees 4:3
 
+        //Still, it stands turned toward the corner as the markup has it. Looking the look alone turns it
+        static constexpr std::array<CassetteLook, 3> _cassetteLooks
+        {
+            CassetteLook { ._Label = "Cassette: still", ._Kind = RetroFuturaGUI::LookAtKind::Widget, ._Inversion = RetroFuturaGUI::LookAtInversionMask::None, ._OwnYaw = 45.0f },
+            CassetteLook { ._Label = "Cassette: faces you", ._Kind = RetroFuturaGUI::LookAtKind::Camera, ._Inversion = RetroFuturaGUI::LookAtInversionMask::None, ._OwnYaw = 0.0f },
+            CassetteLook { ._Label = "Cassette: looks past you", ._Kind = RetroFuturaGUI::LookAtKind::Camera, ._Inversion = RetroFuturaGUI::LookAtInversionMask::X | RetroFuturaGUI::LookAtInversionMask::Y, ._OwnYaw = 0.0f }
+        };
+
+        uSize _cassetteLookIndex { 0 }; //in _cassetteLooks
         std::string _shownTrackerStatus {}; //what the line below the camera's view says
         uSize _shownDotCount { 0 };
         bool _isWiiRemoteShown { false }; //what the line above the camera's view says

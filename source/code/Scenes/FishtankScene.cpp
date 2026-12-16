@@ -127,6 +127,61 @@ void DemoApp::FishtankScene::showTrackerStatus()
     _trackerStatus->GetText().SetString(status, false);
 }
 
+void DemoApp::FishtankScene::SaveDesk()
+{
+    if(!_scene)
+        return;
+
+    if(!_deskStatus)
+        return;
+
+    RetroFuturaGUI::FishtankVR& fishtankVR { _scene->GetFishtankVR() };
+
+    if(!fishtankVR.SaveDesk(fishtankVR.GetDesk()))
+    {
+        _deskStatus->GetText().SetString("Couldn't write RetroFuturaGUI.ini", false);
+        return;
+    }
+
+    std::string status { "Saved" };
+
+    for(const RetroFuturaGUI::DeskScreen& screen : fishtankVR.GetDesk()._Screens)
+    {
+        if(!screen._Position)
+            continue; //the main screen, or one standing as the system's layout has it
+
+        const glm::vec3& position { *screen._Position };
+        status += std::format(". {} at {:.0f}, {:.0f}, {:.0f} mm, turned {:.0f}°", screen._Name, position.x, position.y, position.z, screen._Angle);
+    }
+
+    _deskStatus->GetText().SetString(status, false);
+}
+
+void DemoApp::FishtankScene::SwitchCassetteLook()
+{
+    if(!_backdrop)
+        return;
+
+    if(!_cassette)
+        return;
+
+    if(!_cassetteLookButton)
+        return;
+
+    const RetroFuturaGUI::EnvironmentPlacement* placement { _backdrop->GetPlacement("Cassette") };
+
+    if(!placement)
+        return;
+
+    _cassetteLookIndex = (_cassetteLookIndex + 1) % _cassetteLooks.size();
+    const CassetteLook& look { _cassetteLooks[_cassetteLookIndex] };
+    RetroFuturaGUI::EnvironmentPlacement turned { *placement };
+    turned._Rotation = glm::vec3(0.0f, look._OwnYaw, 0.0f);
+    _backdrop->SetPlacement("Cassette", turned);
+    _cassette->LookAt(RetroFuturaGUI::LookAtTarget { ._Kind = look._Kind, ._Widget = "" }, look._Inversion);
+    _cassetteLookButton->GetText().SetString(look._Label, false);
+}
+
 void DemoApp::FishtankScene::FitToScreen()
 {
     fitCassetteToScreen();
