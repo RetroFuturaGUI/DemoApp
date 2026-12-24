@@ -1,0 +1,9 @@
+<BitmapFont Size=16 Encoding="ShiftJIS-CP932" Format="I4">
+    <Block Family="Arial" Style="Regular">"Basic Latin"</Block>
+    <Block Family="Arial" Style="Regular">"Latin-1 Supplement"</Block>
+    <Block Family="Yu Mincho" Style="Regular">"CJK Symbols and Punctuation"</Block>
+    <Block Family="Yu Mincho" Style="Regular">"Hiragana"</Block>
+    <Block Family="Yu Mincho" Style="Regular">"Katakana"</Block>
+    <Block Family="Yu Mincho" Style="Regular">"CJK Compatibility"</Block>
+    <Block Family="Yu Mincho" Style="Regular">"CJK Unified Ideographs"</Block>
+</BitmapFont>

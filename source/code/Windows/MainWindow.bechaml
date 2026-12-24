@@ -1,29 +1,33 @@
 <!-- The test app's main window: the title bar is docked at the top, and below it the main menu or the scene it loads -->
 <Window Name="MainWindow" Title="RetroFuturaGUI Test" Width=1280 Height=720 Perspective=900.0 Aesthetic=Aesthetics.FlatDesign>
-    <!-- Its background and border are FlatDesign's, which its scenes cover with their own where they bring one.-->
+    <!-- Its background and border are FlatDesign's, which its scenes cover with their own where they bring one -->
 
-    <!-- Android draws its own status bar, and an app there is never minimized or moved -->
-    <if TargetPlatform not "Android">
+    <!-- Android draws its own status bar, and an app there is never minimized or moved. The GameCube has one screen -->
+    <if TargetPlatform not "Android" and TargetPlatform not "GameCube">
         <Scene Name="TitleBarScene" Start/>
     <endif>
     
     <Scene Name="MainScene" Start/>
-    <Scene Name="ColorfulPopScene"/>
-    <Scene Name="TextScene"/>
-    <Scene Name="ShapeScene"/>
-    <Scene Name="ScrollScene"/>
-    <Scene Name="GraphScene"/>
-    <Scene Name="Graph3dScene"/>
-    <Scene Name="PrefabScene"/>
-    <Scene Name="CarouselScene"/>
-    
-    <if TargetPlatform not "Android">
-        <Scene Name="WindowScene"/>
-    <endif>
 
-    <Scene Name="TestScene"/>
-    <Scene Name="ControllerScene"/>
-    <Scene Name="Y2KFuturismScene"/>
-    <Scene Name="SynthwaveScene"/>
-    <Scene Name="FishtankScene"/>
+    <!-- The GameCube shows MainScene alone so far -->
+    <if TargetPlatform not "GameCube">
+        <Scene Name="ColorfulPopScene"/>
+        <Scene Name="TextScene"/>
+        <Scene Name="ShapeScene"/>
+        <Scene Name="ScrollScene"/>
+        <Scene Name="GraphScene"/>
+        <Scene Name="Graph3dScene"/>
+        <Scene Name="PrefabScene"/>
+        <Scene Name="CarouselScene"/>
+    
+        <if TargetPlatform not "Android">
+            <Scene Name="WindowScene"/>
+        <endif>
+
+        <Scene Name="TestScene"/>
+        <Scene Name="ControllerScene"/>
+        <Scene Name="Y2KFuturismScene"/>
+        <Scene Name="SynthwaveScene"/>
+        <Scene Name="FishtankScene"/>
+    <endif>
 </Window>

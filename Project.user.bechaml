@@ -1,6 +1,6 @@
 <ProjectUser>
     <BuildType>"Debug"</BuildType>
-    <ActivePlatform>"Windows"</ActivePlatform>
+    <ActivePlatform>"GameCube"</ActivePlatform>
     <AndroidDevice>"avd:test"</AndroidDevice>
     <RunAsAdministrator>False</RunAsAdministrator>
 </ProjectUser>

@@ -8,8 +8,10 @@
 //Japanese titles do. Stands in for App Settings' <Charsets> until Roux generates them.
 static void addCharsets()
 {
+#if !defined(TARGET_PLATFORM_GAMECUBE) //its bitmap fonts load whole
     static constexpr std::array<u32, 5> japanese { HiraganaFirst, KatakanaFirst, CJKSymbolsandPunctuationFirst, CJKUnifiedIdeographsFirst, HalfwidthandFullwidthFormsFirst };
     RetroFuturaGUI::FontManager::AddCharset("Japanese", japanese);
+#endif
 }
 
 #ifdef DYNLIB_MODE

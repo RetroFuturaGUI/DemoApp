@@ -49,7 +49,7 @@ namespace
 void DemoApp::ScrollScene::SetUp()
 {
     if(_viewport)
-        _viewport->SetSize(glm::vec3(_viewport->GetSize().x, _viewport->GetSize().y, ViewDepth)); //a scene lies flat; the layers need depth to stack in
+        _viewport->SetSize(glm::vec3(_viewport->GetSize()._X, _viewport->GetSize()._Y, ViewDepth)); //a scene lies flat; the layers need depth to stack in
 
     _controlPanel.Build(_controls.Get(), PageNames, RowsPerPage);
     addAxesPage(_controlPanel.GetPage(0));

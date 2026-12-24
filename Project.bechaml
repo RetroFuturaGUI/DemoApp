@@ -3,7 +3,7 @@
     <Identifier>"com.retrofuturagui.demoapp"</Identifier>
     <Version>"0.1.0"</Version>
     <CMakeVersion>"3.16"</CMakeVersion>
-    <Platforms>{ "Windows", "Linux", "Android" }</Platforms>
+    <Platforms>{ "Windows", "Linux", "Android", "GameCube" }</Platforms>
 
     <Windows>
         <Language Name="C++" Standard="23"/>
@@ -20,8 +20,12 @@
         <Compiler>"Clang"</Compiler>
         <CompilerFlags>{ "Wall", "Wextra", "Werror" }</CompilerFlags>
     </Android>
-    <AllowNonRoyaltyFreeCodecs>False</AllowNonRoyaltyFreeCodecs>
-    <Features>{ "Video", "Audio", "TrackerModules", "Models" }</Features>
+    <GameCube>
+        <Language Name="C++" Standard="23"/>
+        <Compiler>"devkitPPC"</Compiler>
+    </GameCube>
+    <AllowNonRoyaltyFreeCodecs>True</AllowNonRoyaltyFreeCodecs>
+    <Features>{ "Video", "Audio", "TrackerModules", "Models", "FishtankVR" }</Features>
     <AppSettings>"App/App.bechaml"</AppSettings>
     <StartWindow>"source/code/Windows/MainWindow.bechaml"</StartWindow>
     <Assets>{ "Resources" }</Assets>

@@ -206,7 +206,7 @@ glm::vec2 DemoApp::Y2KFuturismScene::getViewHalfSize() const
     if(0.0f >= scale)
         return glm::vec2(0.0f);
 
-    return glm::vec2(_backdrop->GetSize()) * 0.5f / scale;
+    return _backdrop->GetSize().GetXY() * 0.5f / scale;
 }
 
 glm::vec2 DemoApp::Y2KFuturismScene::getFrameSize() const

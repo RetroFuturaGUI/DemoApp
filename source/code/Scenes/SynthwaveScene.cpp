@@ -32,7 +32,7 @@ void DemoApp::SynthwaveScene::roundDisc(const RetroFuturaGUI::WidgetReference<Re
     if(!disc)
         return;
 
-    disc->GetBackground().SetCornerRadii(glm::vec4(disc->GetSize().x * 0.5f));
+    disc->GetBackground().SetCornerRadii(glm::vec4(disc->GetSize()._X * 0.5f));
 }
 
 void DemoApp::SynthwaveScene::SetUpCassette()

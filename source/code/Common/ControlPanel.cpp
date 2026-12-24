@@ -1,3 +1,4 @@
+#if !defined(TARGET_PLATFORM_GAMECUBE)
 #include "ControlPanel.hpp"
 #include "FontManager.hpp"
 #include "LabeledCheckBox_prefab.hpp"
@@ -388,3 +389,4 @@ void DemoApp::ControlPanel::ShowPage(const uSize index)
     for(uSize page = 0; page < _pageNames.size(); ++page)
         _pages->ShowWidget(_pageNames[page], page == index);
 }
+#endif

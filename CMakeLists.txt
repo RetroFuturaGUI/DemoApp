@@ -13,6 +13,8 @@ if(NOT DEFINED TARGETPLATFORM)
         set(TARGETPLATFORM "${ANDROID_ABI}-android" CACHE STRING "Target platform for the build")
     elseif(WIN32)
         set(TARGETPLATFORM "x64-Windows" CACHE STRING "Target platform for the build")
+    elseif(NINTENDO_GAMECUBE)
+        set(TARGETPLATFORM "ppc-GameCube" CACHE STRING "Target platform for the build")
     else()
         set(TARGETPLATFORM "x64-Linux" CACHE STRING "Target platform for the build")
     endif()
@@ -76,6 +78,11 @@ else()
             target_sources("DemoApp" PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/RequireAdministrator.rc")
         endif()
     endif()
+
+    # The GameCube starts a .dol made from the .elf after every link. Dolphin runs either
+    if(NINTENDO_GAMECUBE)
+        ogc_create_dol("DemoApp")
+    endif()
 endif()
 
 target_include_directories("DemoApp" PRIVATE ${ROUX_INCLUDE_DIRECTORIES})
@@ -96,6 +103,8 @@ elseif(TARGETPLATFORM_LOWER STREQUAL "x64-windows")
     )
 elseif(ANDROID)
     target_compile_definitions(DemoApp PRIVATE TARGET_PLATFORM_ANDROID)
+elseif(NINTENDO_GAMECUBE)
+    target_compile_definitions(DemoApp PRIVATE TARGET_PLATFORM_GAMECUBE)
 else()
     message(WARNING "Unknown TARGETPLATFORM '${TARGETPLATFORM}'. clangd will not get platform-specific defines.")
 endif()
@@ -108,33 +117,39 @@ target_link_libraries("DemoApp" PRIVATE "RetroFuturaGUI")
 # <<< Roux
 
 # >>> Roux: assets. Rewritten on every Generate. The asset folders are listed in Project.bechaml.
-# Copied on every build, after the program, so a changed asset or shader arrives even when the program isn't rebuilt.
-# Next to the program, or on Android into the folder the APK's assets are packed from
-if(ANDROID)
-    set(ROUX_ASSETS_FOLDER "${CMAKE_BINARY_DIR}/apk/assets")
+# A console starts one file, so what it reads is built into that
+if(NINTENDO_GAMECUBE)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/EmbedAssets.cmake")
+    rfg_embed_assets("DemoApp" ${ROUX_EMBEDDED_ASSETS})
 else()
-    set(ROUX_ASSETS_FOLDER "$<TARGET_FILE_DIR:DemoApp>")
-endif()
+    # Copied on every build, after the program, so a changed asset or shader arrives even when the program isn't rebuilt.
+    # Next to the program, or on Android into the folder the APK's assets are packed from
+    if(ANDROID)
+        set(ROUX_ASSETS_FOLDER "${CMAKE_BINARY_DIR}/apk/assets")
+    else()
+        set(ROUX_ASSETS_FOLDER "$<TARGET_FILE_DIR:DemoApp>")
+    endif()
 
-if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.26)
-    set(ROUX_COPY_DIRECTORY copy_directory_if_different)
-else()
-    set(ROUX_COPY_DIRECTORY copy_directory)
-endif()
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.26)
+        set(ROUX_COPY_DIRECTORY copy_directory_if_different)
+    else()
+        set(ROUX_COPY_DIRECTORY copy_directory)
+    endif()
 
-add_custom_target("DemoAppAssets" ALL
-    COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
-        "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/source/Shaders/ShaderSource"
-        "${ROUX_ASSETS_FOLDER}/ShaderSource"
-    COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
-        "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/Resources"
-        "${ROUX_ASSETS_FOLDER}/Resources"
-    COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources"
-        "${ROUX_ASSETS_FOLDER}/Assets"
-    VERBATIM
-)
-add_dependencies("DemoAppAssets" "DemoApp")
+    add_custom_target("DemoAppAssets" ALL
+        COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
+            "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/source/Shaders/ShaderSource"
+            "${ROUX_ASSETS_FOLDER}/ShaderSource"
+        COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
+            "${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/Resources"
+            "${ROUX_ASSETS_FOLDER}/Resources"
+        COMMAND ${CMAKE_COMMAND} -E ${ROUX_COPY_DIRECTORY}
+            "${CMAKE_CURRENT_SOURCE_DIR}/Resources"
+            "${ROUX_ASSETS_FOLDER}/Assets"
+        VERBATIM
+    )
+    add_dependencies("DemoAppAssets" "DemoApp")
+endif()
 
 # Android: the library and the assets packed into a signed APK, and a target that installs and starts it
 if(ANDROID)

@@ -2,4 +2,13 @@
     <AppName>"DemoApp"</AppName>
     <Renderers>{ "OpenGL" }</Renderers>
     <Requires>{ }</Requires>
+    <Charsets>
+        <Charset Name="New set 1">{ "Basic Latin", "Latin-1 Supplement" }</Charset>
+    </Charsets>
+    <CharsetFont Charset="New set 1">"Arial"</CharsetFont>
+
+    <GameCube>
+        <Renderers>{ "libogc" }</Renderers>
+        <Encoding>"ShiftJIS-CP932"</Encoding>
+    </GameCube>
 </AppSettings>
