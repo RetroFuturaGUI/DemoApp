@@ -35,26 +35,26 @@ namespace
 
     constexpr std::array CurveColors
     {
-        glm::vec4(0.36f, 0.88f, 1.0f, 1.0f),
-        glm::vec4(1.0f, 0.42f, 0.62f, 1.0f)
+        RetroFuturaGUI::Vector4(0.36f, 0.88f, 1.0f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.42f, 0.62f, 1.0f)
     };
 
-    constexpr glm::vec4 CloudColor { 0.98f, 0.82f, 0.30f, 0.9f };
+    constexpr RetroFuturaGUI::Vector4 CloudColor { 0.98f, 0.82f, 0.30f, 0.9f };
     constexpr std::array<std::string_view, 3> ColorMapNames { "Built-in", "Sunset", "Ice" };
 
     constexpr std::array SunsetColors //from the lows' deep violet to the highs' warm orange.
     {
-        glm::vec4(0.14f, 0.05f, 0.25f, 1.0f),
-        glm::vec4(0.55f, 0.10f, 0.60f, 1.0f),
-        glm::vec4(1.0f, 0.18f, 0.53f, 1.0f),
-        glm::vec4(1.0f, 0.75f, 0.40f, 1.0f)
+        RetroFuturaGUI::Vector4(0.14f, 0.05f, 0.25f, 1.0f),
+        RetroFuturaGUI::Vector4(0.55f, 0.10f, 0.60f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.18f, 0.53f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.75f, 0.40f, 1.0f)
     };
 
     constexpr std::array IceColors
     {
-        glm::vec4(0.04f, 0.10f, 0.22f, 1.0f),
-        glm::vec4(0.20f, 0.50f, 0.80f, 1.0f),
-        glm::vec4(0.85f, 0.95f, 1.0f, 1.0f)
+        RetroFuturaGUI::Vector4(0.04f, 0.10f, 0.22f, 1.0f),
+        RetroFuturaGUI::Vector4(0.20f, 0.50f, 0.80f, 1.0f),
+        RetroFuturaGUI::Vector4(0.85f, 0.95f, 1.0f, 1.0f)
     };
 
     constexpr f32 FloorHeight { -0.7f }; //the floor's middle, under the curves.
@@ -62,18 +62,18 @@ namespace
 
     constexpr std::array ModelColors //in ModelColorNames' order.
     {
-        glm::vec4(0.55f, 0.55f, 0.55f, 1.0f),
-        glm::vec4(0.36f, 0.88f, 1.0f, 1.0f),
-        glm::vec4(1.0f, 0.42f, 0.62f, 1.0f)
+        RetroFuturaGUI::Vector4(0.55f, 0.55f, 0.55f, 1.0f),
+        RetroFuturaGUI::Vector4(0.36f, 0.88f, 1.0f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.42f, 0.62f, 1.0f)
     };
     
     constexpr std::array<std::string_view, 2> WireframeEdgeNames { "Visible", "All" }; //in WireframeEdges' order.
-    constexpr glm::vec4 ReelColor { 0.98f, 0.82f, 0.30f, 1.0f };
-    constexpr glm::vec3 CassetteSize { 0.35f };
+    constexpr RetroFuturaGUI::Vector4 ReelColor { 0.98f, 0.82f, 0.30f, 1.0f };
+    constexpr RetroFuturaGUI::Vector3 CassetteSize { 0.35f };
     constexpr std::string_view
         PlayIconPath { "Assets/Images/play.svg" },
         PauseIconPath { "Assets/Images/pause.svg" };
-    constexpr glm::vec2 StartingView { 22.0f, -35.0f }; //tilted to show the floor, turned to show the depth
+    constexpr RetroFuturaGUI::Vector2 StartingView { 22.0f, -35.0f }; //tilted to show the floor, turned to show the depth
     constexpr uSize CloudPointCount { 120 };
     constexpr f32
         PhasePerSecond { 0.6f },
@@ -106,7 +106,7 @@ void DemoApp::Graph3dScene::Tick()
     if(!_scene)
         return;
 
-    _layout.Update(_rootLasagna.Get(), glm::vec2(_scene->GetSize()));
+    _layout.Update(_rootLasagna.Get(), _scene->GetSize().GetXY());
 
     const std::chrono::steady_clock::time_point now { std::chrono::steady_clock::now() };
     const f32 seconds { std::min(std::chrono::duration<f32>(now - _lastTick).count(), 0.25f) };
@@ -290,7 +290,7 @@ void DemoApp::Graph3dScene::regenerateCurves()
     const uSize pointCount { std::max<uSize>(_pointCount, 2) };
     constexpr f32 turn { 2.0f * std::numbers::pi_v<f32> };
 
-    for(std::vector<glm::vec3>& points : _curvePoints)
+    for(std::vector<RetroFuturaGUI::Vector3>& points : _curvePoints)
         points.resize(pointCount);
 
     for(uSize index { 0 }; index < pointCount; ++index)
@@ -299,11 +299,11 @@ void DemoApp::Graph3dScene::regenerateCurves()
 
         //A helix rising through the box, turning with the phase
         const f32 helixAngle { along * turn * 2.5f + _phase };
-        _curvePoints[0][index] = glm::vec3(0.75f * std::cos(helixAngle), along * 1.8f - 0.9f, 0.75f * std::sin(helixAngle));
+        _curvePoints[0][index] = RetroFuturaGUI::Vector3(0.75f * std::cos(helixAngle), along * 1.8f - 0.9f, 0.75f * std::sin(helixAngle));
 
         //A closed Lissajous figure through all three axes, drifting with the phase
         const f32 figureAngle { along * turn };
-        _curvePoints[1][index] = glm::vec3(0.8f * std::sin(3.0f * figureAngle + _phase), 0.8f * std::sin(2.0f * figureAngle), 0.8f * std::cos(figureAngle + _phase * 0.5f));
+        _curvePoints[1][index] = RetroFuturaGUI::Vector3(0.8f * std::sin(3.0f * figureAngle + _phase), 0.8f * std::sin(2.0f * figureAngle), 0.8f * std::cos(figureAngle + _phase * 0.5f));
     }
 
     const std::array<RetroFuturaGUI::Line3dGraph*, CurveCount> curveGraphs { getCurveGraphs() };
@@ -322,8 +322,8 @@ void DemoApp::Graph3dScene::regenerateCloud()
     std::normal_distribution<f32> spread { 0.0f, 0.35f };
     _cloudPoints.resize(CloudPointCount);
 
-    for(glm::vec3& point : _cloudPoints)
-        point = glm::clamp(glm::vec3(spread(_random), spread(_random), spread(_random)), glm::vec3(-1.0f), glm::vec3(1.0f));
+    for(RetroFuturaGUI::Vector3& point : _cloudPoints)
+        point = RetroFuturaGUI::Vector3::Clamp(RetroFuturaGUI::Vector3(spread(_random), spread(_random), spread(_random)), RetroFuturaGUI::Vector3(-1.0f), RetroFuturaGUI::Vector3(1.0f));
 
     if(_cloud)
         _cloud->SetData(0, _cloudPoints);
@@ -340,8 +340,8 @@ void DemoApp::Graph3dScene::regenerateFloor()
     {
         for(uSize column { 0 }; column < resolution; ++column)
         {
-            const glm::vec2 place { glm::vec2(static_cast<f32>(column), static_cast<f32>(row)) / static_cast<f32>(resolution - 1) * 2.0f - 1.0f };
-            const f32 distance { glm::length(place) };
+            const RetroFuturaGUI::Vector2 place { RetroFuturaGUI::Vector2(static_cast<f32>(column), static_cast<f32>(row)) / static_cast<f32>(resolution - 1) * 2.0f - 1.0f };
+            const f32 distance { place.GetLength() };
             _floorHeights[row * resolution + column] = FloorHeight + amplitude * std::cos(6.0f * distance - 2.0f * _phase) * std::exp(-1.5f * distance);
         }
     }
@@ -371,7 +371,7 @@ void DemoApp::Graph3dScene::applyLook()
     _box->ShowWidget("Cloud", !_showsAudioGraphs && _showsCloud);
     _box->ShowWidget("Floor", !_showsAudioGraphs && _showsFloor);
     _box->ShowWidget("Cassette", !_showsAudioGraphs && _showsModel);
-    _box->SetPlacement("Cassette", RetroFuturaGUI::EnvironmentPlacement { ._Position = glm::vec3(0.0f, _modelHeight, 0.0f), ._Size = CassetteSize, ._Rotation = glm::vec3(0.0f) }); //at a point of the data.
+    _box->SetPlacement("Cassette", RetroFuturaGUI::EnvironmentPlacement { ._Position = RetroFuturaGUI::Vector3(0.0f, _modelHeight, 0.0f), ._Size = CassetteSize, ._Rotation = RetroFuturaGUI::Vector3(0.0f) }); //at a point of the data.
 
     if(_cassette)
     {
@@ -407,14 +407,14 @@ void DemoApp::Graph3dScene::applyLook()
 
     if(_floor)
     {
-        constexpr std::array<std::span<const glm::vec4>, 3> colorMaps { std::span<const glm::vec4> {}, SunsetColors, IceColors }; //in ColorMapNames' order; none is the built-in map
+        constexpr std::array<std::span<const RetroFuturaGUI::Vector4>, 3> colorMaps { std::span<const RetroFuturaGUI::Vector4> {}, SunsetColors, IceColors }; //in ColorMapNames' order; none is the built-in map
         _floor->GetColorMap().SetColors(colorMaps[_colorMapChoice]);
         _floor->GetGridLines().Show(_showsFloorGrid);
         _floor->GetGridLines().SetWidth(_floorGridWidth);
         _floor->GetDisplacement().Show(_audioMovesGraphs);
 
         if(_fixesColorRange)
-            _floor->SetColorRange(glm::vec2(-1.0f, 1.0f)); //the whole Y axis.
+            _floor->SetColorRange(RetroFuturaGUI::Vector2(-1.0f, 1.0f)); //the whole Y axis.
         else
             _floor->FollowDataColorRange();
     }
@@ -442,12 +442,12 @@ void DemoApp::Graph3dScene::applyLook()
     _helix->GetPulse().Show(_audioMovesGraphs);
 }
 
-void DemoApp::Graph3dScene::showPoint(std::string_view action, std::string_view lineName, const glm::vec3& point)
+void DemoApp::Graph3dScene::showPoint(std::string_view action, std::string_view lineName, const RetroFuturaGUI::Vector3& point)
 {
     if(!_hoverLabel)
         return;
 
-    _hoverLabel->GetText().SetString(std::format("{} {}: ({:.2f}, {:.2f}, {:.2f})", action, lineName, point.x, point.y, point.z), false);
+    _hoverLabel->GetText().SetString(std::format("{} {}: ({:.2f}, {:.2f}, {:.2f})", action, lineName, point._X, point._Y, point._Z), false);
 }
 
 void DemoApp::Graph3dScene::ShowPlayPause(bool isPlaying)

@@ -1,0 +1,4 @@
+<BitmapFont Size=32 Encoding="ISO8859-11" Format="I4">
+    <Block Family="Noto Sans Thai Looped" Style="Regular">"Basic Latin"</Block>
+    <Block Family="Noto Sans Thai Looped" Style="Regular">"Thai"</Block>
+</BitmapFont>

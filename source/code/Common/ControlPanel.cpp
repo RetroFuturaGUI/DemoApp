@@ -147,7 +147,7 @@ RetroFuturaGUI::ComboBox* DemoApp::ControlPage::AddComboBox(std::string_view cap
     return comboBox;
 }
 
-RetroFuturaGUI::ColorPicker* DemoApp::ControlPage::AddColorPicker(std::string_view caption, const glm::vec4& color, const u32 rowSpan, std::function<void(const glm::vec4&)> onChange)
+RetroFuturaGUI::ColorPicker* DemoApp::ControlPage::AddColorPicker(std::string_view caption, const RetroFuturaGUI::Vector4& color, const u32 rowSpan, std::function<void(const RetroFuturaGUI::Vector4&)> onChange)
 {
     if(!_lasagna)
         return nullptr;
@@ -179,7 +179,7 @@ RetroFuturaGUI::ColorPicker* DemoApp::ControlPage::AddColorPicker(std::string_vi
 
     picker->Connect_OnColorChanged([picker, preview, sliders, onChange = std::move(onChange)]()
     {
-        const glm::vec4 picked { picker->GetColorRGBAF() };
+        const RetroFuturaGUI::Vector4 picked { picker->GetColorRGBAF() };
 
         if(preview)
             preview->SetPreviewColor(picked);

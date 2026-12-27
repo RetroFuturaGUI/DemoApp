@@ -1,0 +1,114 @@
+<!-- Every effect a shape and a text can have, side by side and without controls, so that the platforms can be compared. The
+     GameCube mimics in its own way what shaders do elsewhere -->
+<Scene Name="EffectScene" Title="Effects" Aesthetic=Aesthetics.FlatDesign OnLoad=Slots.ShowMasks>
+    <Slot>void ShowMasks()</Slot>
+
+    <Lasagna Name="RootLasagna" Rows={ 0.04, 0.12, 0.155, 0.155, 0.155, 0.155, 0.155, 0.065 } Columns={ 0.04, 0.23, 0.23, 0.23, 0.23, 0.04 } Layers=1>
+        <Label Name="TitleLabel" Row=1 Column=1 ColSpan=3 SizingMode="FILL" Padding=4.0>
+            <Text String="Effects" FontSize=32.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Button Name="BackButton" Row=1 Column=4 SizingMode="FILL" Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.EffectScene) }>
+            <Text String="Back" FontSize=16.0 FontUnit="Pixels"/>
+        </Button>
+
+        <!-- Pictures: on their own, under a see-through fill, tiled, and in a border -->
+        <Image Name="Picture" Row=2 Column=1 SizingMode="FILL" Padding=6.0 ImagePath=RetroFuturaGUI.Images.AlphaTest.png/>
+        <Button Name="FilledPicture" Row=2 Column=2 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ 0.0, 0.2, 0.6, 0.35 } Image=RetroFuturaGUI.Images.BG.jpg ImageFit="Fill" CornerRadii=16.0/>
+            <Text String="Fill" FontSize=16.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF/>
+        </Button>
+        <Button Name="FittedPicture" Row=2 Column=3 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ 1.0, 1.0, 1.0, 0.2 } Image=RetroFuturaGUI.Images.BG.jpg ImageFit="Fit" ImagePadding=6.0 CornerRadii=8.0/>
+            <Text String="Fit" FontSize=16.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF/>
+        </Button>
+        <Button Name="TiledPicture" Row=2 Column=4 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ 0.1, 0.1, 0.15, 1.0 } CornerRadii=16.0/>
+            <Border Colors={ 1.0, 1.0, 1.0, 0.0 } Width=12.0 Image=RetroFuturaGUI.Images.metal_radial128.png ImageFit="Repeat" CornerRadii=16.0/>
+            <Text String="Border" FontSize=16.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF/>
+        </Button>
+
+        <!-- Rasters: each pattern, with widths that differ along its direction -->
+        <Button Name="DottedLabel" Row=3 Column=1 SizingMode="FILL" Padding=6.0>
+            <Background Colors=#F0C020 CornerRadii=8.0 RasterPattern="Dotted" PrimaryRasterColor={ 0.1, 0.0, 0.3, 0.8 }
+                        RasterSpacing=2.0 RasterDegree=30.0 PrimaryRasterWidthTransfer={ 2.0, 6.0, 12.0 } RasterAnimationSpeed=8.0/>
+        </Button>
+        <Button Name="CheckeredLabel" Row=3 Column=2 SizingMode="FILL" Padding=6.0>
+            <Background Colors=#20A0F0 CornerRadii=8.0 RasterPattern="Checkered" PrimaryRasterColor={ 1.0, 1.0, 1.0, 0.9 } SecondaryRasterColor={ 0.0, 0.0, 0.2, 0.5 }
+                        RasterSpacing=0.0 RasterDegree=20.0 PrimaryRasterWidthTransfer={ 6.0, 16.0 }/>
+        </Button>
+        <Button Name="StripedLabel" Row=3 Column=3 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ #FF4080, #FFC040 } FillType="LinearShift" GradientDegree=90.0 GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 CornerRadii=8.0
+                        RasterPattern="Striped" PrimaryRasterColor={ 1.0, 1.0, 1.0, 0.6 } SecondaryRasterColor={ 0.2, 0.0, 0.3, 0.6 }
+                        RasterSpacing=6.0 RasterDegree=45.0 PrimaryRasterWidthTransfer={ 8.0 } RasterAnimationSpeed=12.0/>
+        </Button>
+        <Button Name="GridLabel" Row=3 Column=4 SizingMode="FILL" Padding=6.0>
+            <Background Colors=#102040 CornerRadii=8.0 RasterPattern="Grid" PrimaryRasterColor={ 0.2, 1.0, 0.9, 1.0 } SecondaryRasterColor={ 1.0, 0.3, 0.8, 1.0 }
+                        RasterSpacing=12.0 RasterDegree=0.0 PrimaryRasterWidthTransfer={ 1.0, 4.0 }/>
+        </Button>
+
+        <!-- Texts: the effects around the glyphs -->
+        <Label Name="ShadowLabel" Row=4 Column=1 SizingMode="FILL">
+            <Text String="Shadow" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#FFD040>
+                <DropShadow Shown Colors={ 0.0, 0.0, 0.0, 0.8 } Distance=5.0 Degree=-45.0 Blur=4.0/>
+            </Text>
+        </Label>
+        <Label Name="OutlineLabel" Row=4 Column=2 SizingMode="FILL">
+            <Text String="Outline" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF>
+                <Outline Colors={ #FF3070, #3060FF } FillType="LinearShift" GradientDegree=0.0 GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 Width=3.0/>
+            </Text>
+        </Label>
+        <Label Name="GlowLabel" Row=4 Column=3 SizingMode="FILL">
+            <Text String="Glow" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF>
+                <Glow Shown Colors={ 0.1, 0.9, 1.0, 0.9 } Width=8.0/>
+            </Text>
+        </Label>
+        <Label Name="InnerGlowLabel" Row=4 Column=4 SizingMode="FILL">
+            <Text String="Inner" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#FFB000>
+                <InnerGlow Shown Colors={ 0.5, 0.0, 0.0, 1.0 } Width=3.0 Distance=1.0 Degree=-45.0/>
+            </Text>
+        </Label>
+
+        <!-- Texts: what fills the glyphs -->
+        <Label Name="LinearLabel" Row=5 Column=1 SizingMode="FILL">
+            <Text String="Linear" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors={ #FF3070, #FFD040, #30A0FF }
+                  FillType="LinearShift" GradientDegree=0.0 GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0/>
+        </Label>
+        <Label Name="RadialLabel" Row=5 Column=2 SizingMode="FILL">
+            <Text String="Radial" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors={ #FFFFFF, #FF3070, #3060FF }
+                  FillType="RadialShift" GradientAnimationSpeed=0.0/>
+        </Label>
+        <Label Name="ConicLabel" Row=5 Column=3 SizingMode="FILL">
+            <Text String="Conic" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors={ #FF3070, #FFD040, #30A0FF }
+                  FillType="ConicShift" GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0/>
+        </Label>
+        <Label Name="ChromeLabel" Row=5 Column=4 SizingMode="FILL">
+            <Text String="Chrome" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors={ 1.0, 1.0, 1.0, 0.0 }
+                  Image=RetroFuturaGUI.Images.metal128_bright.png ImageFit="Repeat" Mask=RetroFuturaGUI.Images.chrome_mask.png MaskMode="Shade">
+                <Outline Colors=#203060 Width=2.0/>
+            </Text>
+        </Label>
+
+        <!-- Raster, fog and jitter on texts and fog on a background -->
+        <Label Name="RasterTextLabel" Row=6 Column=1 SizingMode="FILL">
+            <Text String="Raster" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#FFD040 RasterPattern="Striped"
+                  PrimaryRasterColor={ 0.8, 0.0, 0.3, 1.0 } SecondaryRasterColor={ 0.8, 0.0, 0.3, 1.0 } RasterSpacing=3.0 RasterDegree=90.0 PrimaryRasterWidthTransfer={ 3.0 }/>
+        </Label>
+        <Label Name="FogTextLabel" Row=6 Column=2 SizingMode="FILL">
+            <Text String="Fog" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#C03060 FogAlpha=1.0 FogSpeed=20.0 FogClearing=0.5 FogDensity={ 1.0, 0.5, 0.25 }>
+                <FogNoise CellSize=40.0 DetailCellSize=14.0/>
+            </Text>
+        </Label>
+        <Label Name="JitterLabel" Row=6 Column=3 SizingMode="FILL">
+            <Text String="Jitter" FontSize=32.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF>
+                <Outline Colors=#C03060 Width=2.0/>
+                <GlyphJitter Modes={ "Move", "Scale", "Rotate" } MoveRange=2.0 ScaleRange=0.08 RotateRange=8.0 Interval=250/>
+            </Text>
+        </Label>
+        <Button Name="FogLabel" Row=6 Column=4 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ #203080, #8040A0 } FillType="LinearShift" GradientDegree=90.0 GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 CornerRadii=8.0
+                        FogAlpha=0.9 FogSpeed=20.0 FogClearing=0.45 FogDensity={ 1.0, 0.5, 0.25, 0.125 }>
+                <FogNoise CellSize=60.0 DetailCellSize=20.0/>
+            </Background>
+        </Button>
+    </Lasagna>
+</Scene>

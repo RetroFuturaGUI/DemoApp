@@ -109,7 +109,7 @@ void DemoApp::TextScene::FollowOrientation()
     if(!_scene)
         return;
 
-    _layout.Update(_rootLasagna.Get(), glm::vec2(_scene->GetSize()));
+    _layout.Update(_rootLasagna.Get(), _scene->GetSize().GetXY());
 }
 
 template<class Fn> void DemoApp::TextScene::forEachPreviewText(Fn&& fn)

@@ -39,9 +39,9 @@ namespace
 
     constexpr std::array StartingColors
     {
-        glm::vec4(0.36f, 0.88f, 1.0f, 1.0f),
-        glm::vec4(1.0f, 0.42f, 0.62f, 1.0f),
-        glm::vec4(0.98f, 0.82f, 0.30f, 1.0f)
+        RetroFuturaGUI::Vector4(0.36f, 0.88f, 1.0f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.42f, 0.62f, 1.0f),
+        RetroFuturaGUI::Vector4(0.98f, 0.82f, 0.30f, 1.0f)
     };
 
     template<class Enum, uSize N> Enum choiceAt(const uSize index, const std::array<std::string_view, N>&)
@@ -72,7 +72,7 @@ void DemoApp::GraphScene::SetUp()
         _series[index]._Generator = static_cast<Generator>(index); //sine, square, sawtooth to start
     }
 
-    _barFill = FillSettings::Uniform(glm::vec4(0.36f, 0.68f, 0.89f, 1.0f));
+    _barFill = FillSettings::Uniform(RetroFuturaGUI::Vector4(0.36f, 0.68f, 0.89f, 1.0f));
     _controlPanel.Build(_controls.Get(), PageNames, RowsPerPage);
     addLineDataPage(_controlPanel.GetPage(0));
     addLineLookPage(_controlPanel.GetPage(1));
@@ -122,7 +122,7 @@ void DemoApp::GraphScene::Tick()
     if(!_scene)
         return;
 
-    _layout.Update(_rootLasagna.Get(), glm::vec2(_scene->GetSize()));
+    _layout.Update(_rootLasagna.Get(), _scene->GetSize().GetXY());
 
     const std::chrono::steady_clock::time_point now { std::chrono::steady_clock::now() };
     const f32 seconds { std::min(std::chrono::duration<f32>(now - _lastTick).count(), 0.25f) }; //a stalled frame doesn't flood the lines
@@ -178,7 +178,7 @@ void DemoApp::GraphScene::addLineDataPage(ControlPage& page)
         _series[_editedSeries]._Generator = choiceAt<Generator>(index, GeneratorNames);
         regenerateLines();
     });
-    _seriesColorPicker = page.AddColorPicker("Line color", _series[0]._Color, 3, [this](const glm::vec4& color)
+    _seriesColorPicker = page.AddColorPicker("Line color", _series[0]._Color, 3, [this](const RetroFuturaGUI::Vector4& color)
     {
         _series[_editedSeries]._Color = color;
         applyLineLook();

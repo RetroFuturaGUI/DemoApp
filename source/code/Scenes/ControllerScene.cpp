@@ -1,6 +1,5 @@
-#define GLM_ENABLE_EXPERIMENTAL
 #include "ControllerScene.hpp"
-#include <glm/gtx/euler_angles.hpp>
+#include "Math.hpp"
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -33,9 +32,9 @@ namespace
 
     constexpr std::array LineColors //a stick's X, then Y, then a Wii Remote's Z.
     {
-        glm::vec4(0.36f, 0.88f, 1.0f, 1.0f),
-        glm::vec4(1.0f, 0.42f, 0.62f, 1.0f),
-        glm::vec4(1.0f, 0.82f, 0.29f, 1.0f)
+        RetroFuturaGUI::Vector4(0.36f, 0.88f, 1.0f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.42f, 0.62f, 1.0f),
+        RetroFuturaGUI::Vector4(1.0f, 0.82f, 0.29f, 1.0f)
     };
 
     constexpr std::array<std::string_view, 4> DotNames { "Dot0", "Dot1", "Dot2", "Dot3" }; //the InfraredView's cubes, one per dot
@@ -52,7 +51,7 @@ namespace
         SensorBarWidth { 200.0f }, //mm between the centres of the bar's two LED groups
         CameraFieldOfView { 0.7156f }, //radians across the camera's view, 41 degrees
         CameraAspect { 0.75f }; //the view's height to its width
-    constexpr glm::vec3
+    constexpr RetroFuturaGUI::Vector3
         WiiRemoteHalfSize { 18.0f, 15.5f, 74.0f }, //mm: half its width, thickness and length. It lies along z, pointing at the bar
         SensorBarHalfSize { 115.0f, 10.0f, 10.0f };
 
@@ -156,14 +155,14 @@ void DemoApp::ControllerScene::SetUp()
     }
 
     //The WiiSpace in millimetres, the bar at its centre, and no Wii Remote until the dots first show where it is
-    _wiiRemotePath.assign(WiiRemotePathCount, glm::vec3(0.0f));
+    _wiiRemotePath.assign(WiiRemotePathCount, RetroFuturaGUI::Vector3(0.0f));
 
     if(_wiiSpace)
     {
         _wiiSpace->SetAxisRange(RetroFuturaGUI::GraphAxis::X, -WiiSpaceHalfSize, WiiSpaceHalfSize, false);
         _wiiSpace->SetAxisRange(RetroFuturaGUI::GraphAxis::Y, -WiiSpaceHalfSize, WiiSpaceHalfSize, false);
         _wiiSpace->SetAxisRange(RetroFuturaGUI::GraphAxis::Z, WiiSpaceDepthStart, WiiSpaceDepthStart + 2.0f * WiiSpaceHalfSize, false);
-        _wiiSpace->SetPlacement("SensorBar", RetroFuturaGUI::EnvironmentPlacement { ._Position = glm::vec3(0.0f), ._Size = SensorBarHalfSize / WiiSpaceHalfSize, ._Rotation = glm::vec3(0.0f) });
+        _wiiSpace->SetPlacement("SensorBar", RetroFuturaGUI::EnvironmentPlacement { ._Position = RetroFuturaGUI::Vector3(0.0f), ._Size = SensorBarHalfSize / WiiSpaceHalfSize, ._Rotation = RetroFuturaGUI::Vector3(0.0f) });
         _wiiSpace->ShowWidget("WiiRemoteBox", false);
     }
 
@@ -374,8 +373,8 @@ void DemoApp::ControllerScene::moveCubeAndCamera(const PlatformBridge::Controlle
 {
     if(PlatformBridge::ControllerButtonState::Pressed == PlatformBridge::Controllers::GetButtonState(controller._Id, ControllerButton::South))
     {
-        _cubePosition = glm::vec3(0.0f);
-        _cubeRotation = glm::vec3(0.0f);
+        _cubePosition = RetroFuturaGUI::Vector3(0.0f);
+        _cubeRotation = RetroFuturaGUI::Vector3(0.0f);
         _cameraRotationY = StartingCameraRotationY;
         _cameraRotationX = StartingCameraRotationX;
         _cameraDistance = StartingCameraDistance;
@@ -389,9 +388,9 @@ void DemoApp::ControllerScene::moveCubeAndCamera(const PlatformBridge::Controlle
         turnX { (isDown(controller, ControllerButton::DirectionalPadDown) ? 1.0f : 0.0f) - (isDown(controller, ControllerButton::DirectionalPadUp) ? 1.0f : 0.0f) },
         zoom { beyondDeadZone(axisOf(controller, ControllerAxis::LeftTrigger)) - beyondDeadZone(axisOf(controller, ControllerAxis::RightTrigger)) };
 
-    const glm::vec3 move { beyondDeadZone(axisOf(controller, ControllerAxis::LeftStickX)), beyondDeadZone(axisOf(controller, ControllerAxis::LeftStickY)), depth };
-    _cubePosition = glm::clamp(_cubePosition + move * MoveSpeed * seconds, glm::vec3(-CubeReach), glm::vec3(CubeReach));
-    _cubeRotation += glm::vec3(turnX, turnY, 0.0f) * TurnSpeed * seconds;
+    const RetroFuturaGUI::Vector3 move { beyondDeadZone(axisOf(controller, ControllerAxis::LeftStickX)), beyondDeadZone(axisOf(controller, ControllerAxis::LeftStickY)), depth };
+    _cubePosition = RetroFuturaGUI::Vector3::Clamp(_cubePosition + move * MoveSpeed * seconds, RetroFuturaGUI::Vector3(-CubeReach), RetroFuturaGUI::Vector3(CubeReach));
+    _cubeRotation += RetroFuturaGUI::Vector3(turnX, turnY, 0.0f) * TurnSpeed * seconds;
 
     _cameraRotationY += beyondDeadZone(axisOf(controller, ControllerAxis::RightStickX)) * TurnSpeed * seconds;
     _cameraRotationX = std::clamp(_cameraRotationX + beyondDeadZone(axisOf(controller, ControllerAxis::RightStickY)) * TurnSpeed * seconds, -MaximumCameraRotationX, MaximumCameraRotationX);
@@ -402,16 +401,16 @@ void DemoApp::ControllerScene::moveCubeAndCamera(const PlatformBridge::Controlle
 void DemoApp::ControllerScene::placeCubeAndCamera()
 {
     if(_room)
-        _room->SetPlacement("Cube", RetroFuturaGUI::EnvironmentPlacement { ._Position = _cubePosition, ._Size = glm::vec3(CubeSize), ._Rotation = _cubeRotation });
+        _room->SetPlacement("Cube", RetroFuturaGUI::EnvironmentPlacement { ._Position = _cubePosition, ._Size = RetroFuturaGUI::Vector3(CubeSize), ._Rotation = _cubeRotation });
 
     if(!_cameraView)
         return;
 
     const f32
-        rotationY { glm::radians(_cameraRotationY) },
-        rotationX { glm::radians(_cameraRotationX) };
-    const glm::vec3 eye { _cubePosition + glm::vec3(std::cos(rotationX) * std::sin(rotationY), std::sin(rotationX), std::cos(rotationX) * std::cos(rotationY)) * _cameraDistance };
-    _cameraView->SetCamera(eye, _cubePosition, glm::vec3(0.0f, 1.0f, 0.0f));
+        rotationY { RetroFuturaGUI::Math::DegreesToRadians(_cameraRotationY) },
+        rotationX { RetroFuturaGUI::Math::DegreesToRadians(_cameraRotationX) };
+    const RetroFuturaGUI::Vector3 eye { _cubePosition + RetroFuturaGUI::Vector3(std::cos(rotationX) * std::sin(rotationY), std::sin(rotationX), std::cos(rotationX) * std::cos(rotationY)) * _cameraDistance };
+    _cameraView->SetCamera(eye, _cubePosition, RetroFuturaGUI::Vector3(0.0f, 1.0f, 0.0f));
 }
 
 void DemoApp::ControllerScene::showButtons(const PlatformBridge::Controller* controller)
@@ -532,9 +531,9 @@ void DemoApp::ControllerScene::showInfraredDots(const PlatformBridge::WiiRemote*
         const PlatformBridge::WiiRemoteInfraredDot& dot { wiiRemote->_InfraredDots[index] };
         _infraredView->SetPlacement(DotNames[index], RetroFuturaGUI::EnvironmentPlacement
         {
-            ._Position = glm::vec3(dot._X * 2.0f - 1.0f, (dot._Y * 2.0f - 1.0f) * InfraredViewHeight, 0.0f),
-            ._Size = glm::vec3(DotSize + dot._Size * DotGrowth),
-            ._Rotation = glm::vec3(0.0f)
+            ._Position = RetroFuturaGUI::Vector3(dot._X * 2.0f - 1.0f, (dot._Y * 2.0f - 1.0f) * InfraredViewHeight, 0.0f),
+            ._Size = RetroFuturaGUI::Vector3(DotSize + dot._Size * DotGrowth),
+            ._Rotation = RetroFuturaGUI::Vector3(0.0f)
         });
     }
 }
@@ -577,12 +576,12 @@ void DemoApp::ControllerScene::showWiiRemoteDetails(const PlatformBridge::Contro
     }
 
     if(_isWiiRemoteTracked)
-        _wiiRemoteDetails->SetItem(12, "Position: {:+.0f} {:+.0f} {:+.0f} mm, {:.0f} mm away", _wiiRemotePosition.x, _wiiRemotePosition.y, _wiiRemotePosition.z, glm::length(_wiiRemotePosition));
+        _wiiRemoteDetails->SetItem(12, "Position: {:+.0f} {:+.0f} {:+.0f} mm, {:.0f} mm away", _wiiRemotePosition._X, _wiiRemotePosition._Y, _wiiRemotePosition._Z, _wiiRemotePosition.GetLength());
     else
         _wiiRemoteDetails->SetItem(12, "Position: the sensor bar isn't seen");
 
-    const glm::vec3 facing { glm::degrees(_wiiRemoteFacing) };
-    _wiiRemoteDetails->SetItem(13, "Facing: yaw {:+.0f}, pitch {:+.0f}, roll {:+.0f} degrees", facing.x, facing.y, facing.z);
+    const RetroFuturaGUI::Vector3 facing { RetroFuturaGUI::Math::RadiansToDegrees(_wiiRemoteFacing) };
+    _wiiRemoteDetails->SetItem(13, "Facing: yaw {:+.0f}, pitch {:+.0f}, roll {:+.0f} degrees", facing._X, facing._Y, facing._Z);
 }
 
 void DemoApp::ControllerScene::applyWiiRumble()
@@ -606,21 +605,21 @@ void DemoApp::ControllerScene::trackWiiRemote(const PlatformBridge::WiiRemote* w
 
     if(PlatformBridge::ControllerButtonState::Pressed == PlatformBridge::Controllers::GetWiiRemoteButtonState(_wiiRemoteId, PlatformBridge::WiiRemoteButton::A))
     {
-        _wiiRemoteFacing.x = 0.0f;
+        _wiiRemoteFacing._X = 0.0f;
         _hasWiiRemotePath = false;
     }
 
     //Pitch and roll from gravity, which the accelerometer reads as up. Yaw added up from the MotionPlus, 0 when facing the bar at the start or the last A
     const PlatformBridge::WiiRemoteVector& up { wiiRemote->_Acceleration };
-    _wiiRemoteFacing = glm::vec3
+    _wiiRemoteFacing = RetroFuturaGUI::Vector3
     (
-        _wiiRemoteFacing.x + glm::radians(wiiRemote->_Turned._Z),
+        _wiiRemoteFacing._X + RetroFuturaGUI::Math::DegreesToRadians(wiiRemote->_Turned._Z),
         std::atan2(up._Y, std::hypot(up._X, up._Z)),
         std::atan2(-up._X, up._Z)
     );
 
     //The first two dots the camera sees, as angles right and up of where the Wii Remote points
-    std::array<glm::vec2, 2> dots {};
+    std::array<RetroFuturaGUI::Vector2, 2> dots {};
     uSize dotCount { 0 };
 
     for(const PlatformBridge::WiiRemoteInfraredDot& dot : wiiRemote->_InfraredDots)
@@ -628,7 +627,7 @@ void DemoApp::ControllerScene::trackWiiRemote(const PlatformBridge::WiiRemote* w
         if(!dot._IsSeen || dots.size() <= dotCount)
             continue;
 
-        dots[dotCount++] = glm::vec2((dot._X - 0.5f) * CameraFieldOfView, (dot._Y - 0.5f) * CameraFieldOfView * CameraAspect);
+        dots[dotCount++] = RetroFuturaGUI::Vector2((dot._X - 0.5f) * CameraFieldOfView, (dot._Y - 0.5f) * CameraFieldOfView * CameraAspect);
     }
 
     _isWiiRemoteTracked = dots.size() == dotCount;
@@ -636,21 +635,21 @@ void DemoApp::ControllerScene::trackWiiRemote(const PlatformBridge::WiiRemote* w
     if(_isWiiRemoteTracked)
     {
         //The bar is level, so the line between the dots shows how far the Wii Remote is rolled. Their middle, turned back by that, is the bar's bearing as from a Wii Remote held level
-        glm::vec2 between { dots[1] - dots[0] };
+        RetroFuturaGUI::Vector2 between { dots[1] - dots[0] };
 
-        if(0.0f > between.x)
+        if(0.0f > between._X)
             between = -between;
 
         const f32
-            dotRoll { std::atan2(between.y, between.x) },
-            distance { 0.5f * SensorBarWidth / std::tan(0.5f * glm::length(between)) }; //the dots' spread is the bar's width seen from there
-        const glm::vec2 middle { 0.5f * (dots[0] + dots[1]) };
+            dotRoll { std::atan2(between._Y, between._X) },
+            distance { 0.5f * SensorBarWidth / std::tan(0.5f * between.GetLength()) }; //the dots' spread is the bar's width seen from there
+        const RetroFuturaGUI::Vector2 middle { 0.5f * (dots[0] + dots[1]) };
         const f32
-            bearing { std::cos(-dotRoll) * middle.x - std::sin(-dotRoll) * middle.y - _wiiRemoteFacing.x }, //a Wii Remote turned left sees the bar further right
-            elevation { std::sin(-dotRoll) * middle.x + std::cos(-dotRoll) * middle.y + _wiiRemoteFacing.y }; //one tipped up sees it lower
+            bearing { std::cos(-dotRoll) * middle._X - std::sin(-dotRoll) * middle._Y - _wiiRemoteFacing._X }, //a Wii Remote turned left sees the bar further right
+            elevation { std::sin(-dotRoll) * middle._X + std::cos(-dotRoll) * middle._Y + _wiiRemoteFacing._Y }; //one tipped up sees it lower
 
         //The bar seen right of the middle means the Wii Remote is left of it
-        _wiiRemotePosition = distance * glm::vec3(-std::sin(bearing) * std::cos(elevation), -std::sin(elevation), std::cos(bearing) * std::cos(elevation));
+        _wiiRemotePosition = distance * RetroFuturaGUI::Vector3(-std::sin(bearing) * std::cos(elevation), -std::sin(elevation), std::cos(bearing) * std::cos(elevation));
 
         if(!_hasWiiRemotePath)
         {
@@ -658,7 +657,7 @@ void DemoApp::ControllerScene::trackWiiRemote(const PlatformBridge::WiiRemote* w
             _hasWiiRemotePath = true;
 
             if(_wiiPath)
-                _wiiPath->SetData(0, std::span<const glm::vec3>(_wiiRemotePath));
+                _wiiPath->SetData(0, std::span<const RetroFuturaGUI::Vector3>(_wiiRemotePath));
         }
         else
         {
@@ -676,20 +675,16 @@ void DemoApp::ControllerScene::trackWiiRemote(const PlatformBridge::WiiRemote* w
     {
         ._Position = _wiiRemotePosition,
         ._Size = WiiRemoteHalfSize / WiiSpaceHalfSize,
-        ._Rotation = placementRotation(_wiiRemoteFacing.x, _wiiRemoteFacing.y, _wiiRemoteFacing.z)
+        ._Rotation = placementRotation(_wiiRemoteFacing._X, _wiiRemoteFacing._Y, _wiiRemoteFacing._Z)
     });
 }
 
-glm::vec3 DemoApp::ControllerScene::placementRotation(const f32 yaw, const f32 pitch, const f32 roll)
+RetroFuturaGUI::Vector3 DemoApp::ControllerScene::placementRotation(const f32 yaw, const f32 pitch, const f32 roll)
 {
     //Turned left around up, then tipped up around its right side, then rolled around its length, which points at the bar
     //along -z. A placement turns in Z * Y * X order, so the same turn is read back that way
-    const glm::mat4 turn { glm::rotate(glm::mat4(1.0f), yaw, glm::vec3(0.0f, 1.0f, 0.0f))
-        * glm::rotate(glm::mat4(1.0f), pitch, glm::vec3(1.0f, 0.0f, 0.0f))
-        * glm::rotate(glm::mat4(1.0f), -roll, glm::vec3(0.0f, 0.0f, 1.0f)) };
-    f32 angleZ { 0.0f }, angleY { 0.0f }, angleX { 0.0f };
-    glm::extractEulerAngleZYX(turn, angleZ, angleY, angleX);
-    return glm::degrees(glm::vec3(angleX, angleY, angleZ));
+    const RetroFuturaGUI::Vector3 degrees { RetroFuturaGUI::Math::RadiansToDegrees(RetroFuturaGUI::Vector3(pitch, yaw, -roll)) };
+    return (RetroFuturaGUI::Matrix4::Rotation(RetroFuturaGUI::Vector3(degrees._X, degrees._Y, 0.0f)) * RetroFuturaGUI::Matrix4::Rotation(RetroFuturaGUI::Vector3(0.0f, 0.0f, degrees._Z))).GetRotation();
 }
 
 void DemoApp::ControllerScene::followGameCubeController()

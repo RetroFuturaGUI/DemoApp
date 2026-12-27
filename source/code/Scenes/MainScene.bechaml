@@ -1,70 +1,97 @@
-<!-- The main menu: navigation to all featured scenes, in RetroFuturaGUI's FlatDesign Aesthetic. The scenes that show an
-     Aesthetic are in one ScrollView, the rest in another: side by side on the desktop, one above the other on Android.
-     Each button loads its scene in place of the menu -->
+<!-- The main menu. Navigation to all featured scenes in RetroFuturaGUI's FlatDesign Aesthetic. The scenes that show an
+     Aesthetic are in one ScrollView, the rest in another. Side by side on the desktop, one above the other on Android. On
+     the GameCube the television's aspect ratio decides. Each button loads its scene in place of the menu -->
 <Scene Name="MainScene" Aesthetic=Aesthetics.FlatDesign>
     <Lasagna Name="RootLasagna" Rows={ 0.05, 0.425, 0.05, 0.425, 0.05 } Columns={ 0.05, 0.425, 0.05, 0.425, 0.05 } Layers=1>
-        <!-- The first GameCube test: one Label in the baked bitmap font. At twice the font's 16 pixels, which keeps it sharp -->
-        <if TargetPlatform is "GameCube">
-            <Label Name="TestLabel" Row=1 Column=1 RowSpan=3 ColSpan=3>
-                <Text String="Hello GameCube!" FontFamily="testfont_jis" FontSize=32.0 Alignment="Center"/>
-            </Label>
-        <else>
-            <ScrollView Name="AestheticsScrollView" Row=1 Column=1 RowSpan=3 CellPadding=12.0>
-                <Button Name="ColorfulPopButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ColorfulPopScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="ColorfulPop"/>
-                </Button>
-                <Button Name="Y2KFuturismButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.Y2KFuturismScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Y2K Futurism"/>
-                </Button>
-                <Button Name="SynthwaveButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.SynthwaveScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Synthwave"/>
-                </Button>
-            </ScrollView>
+        <ScrollView Name="AestheticsScrollView" Row=1 Column=1 RowSpan=3 CellPadding=12.0>
+            <Button Name="ColorfulPopButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ColorfulPopScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="ColorfulPop"/>
+            </Button>
+            <Button Name="Y2KFuturismButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.Y2KFuturismScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Y2K Futurism"/>
+            </Button>
+            <Button Name="SynthwaveButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.SynthwaveScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Synthwave"/>
+            </Button>
+        </ScrollView>
 
-            <ScrollView Name="OtherScrollView" Row=1 Column=3 RowSpan=3 CellPadding=12.0>
-                <Button Name="TextButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TextScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Text"/>
+        <ScrollView Name="OtherScrollView" Row=1 Column=3 RowSpan=3 CellPadding=12.0>
+            <Button Name="TextButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TextScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Text"/>
+            </Button>
+            <Button Name="ShapeButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ShapeScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Widget shapes"/>
+            </Button>
+            <Button Name="ScrollButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ScrollScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Scroll views"/>
+            </Button>
+            <Button Name="GraphButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.GraphScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="2D Graphing"/>
+            </Button>
+            <Button Name="Graph3dButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.Graph3dScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="3D Graphing"/>
+            </Button>
+            <Button Name="PrefabButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.PrefabScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Prefabs"/>
+            </Button>
+            <Button Name="CarouselButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.CarouselScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Carousel"/>
+            </Button>
+            <!-- An app on Android fills the screen: no frame, and no second window to dock -->
+            <if TargetPlatform not "Android">
+                <Button Name="WindowButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.WindowScene), Slots.UnloadScene(Scenes.MainScene) }>
+                    <Text String="Window"/>
                 </Button>
-                <Button Name="ShapeButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ShapeScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Widget shapes"/>
-                </Button>
-                <Button Name="ScrollButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ScrollScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Scroll views"/>
-                </Button>
-                <Button Name="GraphButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.GraphScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="2D Graphing"/>
-                </Button>
-                <Button Name="Graph3dButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.Graph3dScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="3D Graphing"/>
-                </Button>
-                <Button Name="PrefabButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.PrefabScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Prefabs"/>
-                </Button>
-                <Button Name="CarouselButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.CarouselScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Carousel"/>
-                </Button>
-                <!-- An app on Android fills the screen: no frame, and no second window to dock -->
-                <if TargetPlatform not "Android">
-                    <Button Name="WindowButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.WindowScene), Slots.UnloadScene(Scenes.MainScene) }>
-                        <Text String="Window"/>
-                    </Button>
-                <endif>
-                <Button Name="TestButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TestScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Test"/>
-                </Button>
-                <Button Name="ControllerButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ControllerScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Controller Test"/>
-                </Button>
-                <Button Name="FishtankButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.FishtankScene), Slots.UnloadScene(Scenes.MainScene) }>
-                    <Text String="Fishtank VR"/>
-                </Button>
-            </ScrollView>
-        <endif>
+            <endif>
+            <Button Name="EffectButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.EffectScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Effects"/>
+            </Button>
+            <Button Name="TestButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TestScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Test"/>
+            </Button>
+            <Button Name="ControllerButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ControllerScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Controller Test"/>
+            </Button>
+            <Button Name="FishtankButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.FishtankScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Fishtank VR"/>
+            </Button>
+        </ScrollView>
     </Lasagna>
 
     <!-- A phone held upright has no room for two lists side by side -->
     <if TargetPlatform is "Android">
         <@AestheticsScrollView RowSpan=1 ColSpan=3/>
         <@OtherScrollView Row=3 Column=1 RowSpan=1 ColSpan=3/>
+    <endif>
+
+    <!-- The lists share the middle track, each on its own layer, so the tracks alone turn them: next to each other where the
+         television is wide enough, one above the other on a 4:3 one -->
+    <if TargetPlatform is "GameCube">
+        <@RootLasagna Layers=2/>
+        <@AestheticsScrollView RowSpan=2 ColSpan=2 Padding=12.0/>
+        <@OtherScrollView Row=2 Column=2 Layer=1 RowSpan=2 ColSpan=2 Padding=12.0/>
+
+        <if Widescreen is True>
+            <@RootLasagna Rows={ 0.025, 0.0001, 0.9498, 0.0001, 0.025 } Columns={ 0.03125, 0.46875, 0.0001, 0.46865, 0.03125 }/>
+        <else>
+            <@RootLasagna Rows={ 0.025, 0.475, 0.0001, 0.4749, 0.025 } Columns={ 0.03125, 0.0001, 0.9373, 0.0001, 0.03125 }/>
+        <endif>
+    <endif>
+
+    <!-- Scenes with widgets the GameCube doesn't have yet -->
+    <if TargetPlatform is "GameCube">
+        <@ColorfulPopButton Enabled=False/>
+        <@Y2KFuturismButton Enabled=False/>
+        <@SynthwaveButton Enabled=False/>
+        <@TextButton Enabled=False/>
+        <@ShapeButton Enabled=False/>
+        <@ScrollButton Enabled=False/>
+        <@GraphButton Enabled=False/>
+        <@Graph3dButton Enabled=False/>
+        <@PrefabButton Enabled=False/>
+        <@CarouselButton Enabled=False/>
+        <@WindowButton Enabled=False/>
+        <@ControllerButton Enabled=False/>
+        <@FishtankButton Enabled=False/>
     <endif>
 </Scene>

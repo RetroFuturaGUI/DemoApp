@@ -118,12 +118,12 @@ extern "C" EXPORT_API i32 PollEvent()
 
 extern "C" EXPORT_API void SetRotation(const char* id, f32 x, f32 y, f32 z)
 {
-    RetroFuturaGUI::DynamicLibWidgetManager::SetRotation(id, glm::vec3(x, y, z));
+    RetroFuturaGUI::DynamicLibWidgetManager::SetRotation(id, RetroFuturaGUI::Vector3(x, y, z));
 }
 
 extern "C" EXPORT_API void SetPosition(const char* id, f32 x, f32 y, f32 z)
 {
-    RetroFuturaGUI::DynamicLibWidgetManager::SetPosition(id, glm::vec3(x, y, z));
+    RetroFuturaGUI::DynamicLibWidgetManager::SetPosition(id, RetroFuturaGUI::Vector3(x, y, z));
 }
 
 extern "C" EXPORT_API void SetSize(const char* id, f32 width, f32 height)
@@ -133,7 +133,7 @@ extern "C" EXPORT_API void SetSize(const char* id, f32 width, f32 height)
 
 extern "C" EXPORT_API void SetBackgroundColors(const char* id, f32* colors, u32 colorCount, RetroFuturaGUI::ColorState colorState)
 {
-    std::span<glm::vec4> col(reinterpret_cast<glm::vec4*>(colors), colorCount);
+    std::span<RetroFuturaGUI::Vector4> col(reinterpret_cast<RetroFuturaGUI::Vector4*>(colors), colorCount);
     RetroFuturaGUI::DynamicLibWidgetManager::SetBackgroundColors(id, col, colorState);
 }
 
@@ -169,7 +169,7 @@ extern "C" EXPORT_API void SetWindowBackgroundImageTextureID(const char* id, u32
 
 extern "C" EXPORT_API void SetBorderColors(const char* id, f32* colors, u32 colorCount, RetroFuturaGUI::ColorState colorState)
 {
-    std::span<glm::vec4> col(reinterpret_cast<glm::vec4*>(colors), colorCount);
+    std::span<RetroFuturaGUI::Vector4> col(reinterpret_cast<RetroFuturaGUI::Vector4*>(colors), colorCount);
     RetroFuturaGUI::DynamicLibWidgetManager::SetBorderColors(id, col, colorState);
 }
 
@@ -210,7 +210,7 @@ extern "C" EXPORT_API void SetEnabled(const char* id, bool enabled, bool emitSig
 
 extern "C" EXPORT_API void SetTextColors(const char* id, f32* colors, u32 colorCount, RetroFuturaGUI::ColorState colorState)
 {
-    std::span<glm::vec4> col(reinterpret_cast<glm::vec4*>(colors), colorCount);
+    std::span<RetroFuturaGUI::Vector4> col(reinterpret_cast<RetroFuturaGUI::Vector4*>(colors), colorCount);
     RetroFuturaGUI::DynamicLibWidgetManager::SetTextColors(id, col, colorState);
 }
 

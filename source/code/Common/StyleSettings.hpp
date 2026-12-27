@@ -72,7 +72,7 @@ namespace DemoApp
     /// @brief Colors per state, up to three of them making a gradient, and how the gradient moves
     struct FillSettings
     {
-        std::array<std::array<glm::vec4, 3>, EditedColorStates.size()> _Colors {};
+        std::array<std::array<RetroFuturaGUI::Vector4, 3>, EditedColorStates.size()> _Colors {};
         u32 _StopCount { 1 };
         RetroFuturaGUI::FillType _FillType { RetroFuturaGUI::FillType::Solid };
         f32
@@ -82,7 +82,7 @@ namespace DemoApp
             _RotationSpeed { 0.0f };
 
         /// @brief Every state and stop the same color
-        static FillSettings Uniform(const glm::vec4& color);
+        static FillSettings Uniform(const RetroFuturaGUI::Vector4& color);
     };
 
     /// @brief Sets the colors of every edited state and the gradient on a part. alphaScale scales every color's alpha
@@ -92,12 +92,12 @@ namespace DemoApp
 
         for(uSize state = 0; state < EditedColorStates.size(); ++state)
         {
-            std::array<glm::vec4, 3> colors { settings._Colors[state] };
+            std::array<RetroFuturaGUI::Vector4, 3> colors { settings._Colors[state] };
 
-            for(glm::vec4& color : colors)
-                color.a *= alphaScale;
+            for(RetroFuturaGUI::Vector4& color : colors)
+                color._A *= alphaScale;
 
-            part.SetColors(std::span<const glm::vec4>(colors.data(), stopCount), EditedColorStates[state]);
+            part.SetColors(std::span<const RetroFuturaGUI::Vector4>(colors.data(), stopCount), EditedColorStates[state]);
         }
 
         part.SetFillType(settings._FillType);
@@ -108,7 +108,7 @@ namespace DemoApp
     }
 
     /// @brief The colors a part shows in a state, its flavors' among them. A part that can't tell those, its own, else its Enabled ones
-    template<class Part> const std::vector<glm::vec4>& ShownColors(const Part& part, const RetroFuturaGUI::ColorState state)
+    template<class Part> const std::vector<RetroFuturaGUI::Vector4>& ShownColors(const Part& part, const RetroFuturaGUI::ColorState state)
     {
         if constexpr (requires { part.GetShownColors(state); })
             return part.GetShownColors(state);
@@ -125,7 +125,7 @@ namespace DemoApp
 
         for(uSize state = 0; state < EditedColorStates.size(); ++state)
         {
-            const std::vector<glm::vec4>& colors { ShownColors(part, EditedColorStates[state]) };
+            const std::vector<RetroFuturaGUI::Vector4>& colors { ShownColors(part, EditedColorStates[state]) };
 
             if(colors.empty())
                 continue;
@@ -158,7 +158,7 @@ namespace DemoApp
             _AnimationSpeed { -3.0f },
             _DotTransparency { 0.4f };
         uSize _WidthPreset { 0 };
-        glm::vec4
+        RetroFuturaGUI::Vector4
             _PrimaryColor { 0.05f, 0.05f, 0.1f, 0.9f },
             _SecondaryColor { 0.85f, 0.9f, 1.0f, 0.7f }; //seen from the start: the Grid pattern's lines along the degree, and every other stripe or square, take it
     };
@@ -241,7 +241,7 @@ namespace DemoApp
     struct EffectSettings
     {
         bool _IsShown { false };
-        glm::vec4 _Color { 0.0f, 0.0f, 0.0f, 0.6f };
+        RetroFuturaGUI::Vector4 _Color { 0.0f, 0.0f, 0.0f, 0.6f };
         f32
             _Width { 6.0f },
             _Degree { -45.0f },
@@ -252,7 +252,7 @@ namespace DemoApp
 
     template<class Shadow> void ApplyDropShadow(Shadow& shadow, const EffectSettings& settings)
     {
-        ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { shadow.SetColors(std::span<const glm::vec4>(&settings._Color, 1), state); });
+        ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { shadow.SetColors(std::span<const RetroFuturaGUI::Vector4>(&settings._Color, 1), state); });
         shadow.SetDegree(settings._Degree);
         shadow.SetDistance(settings._Distance);
         shadow.SetBlur(settings._Blur);
@@ -262,14 +262,14 @@ namespace DemoApp
 
     template<class Glow> void ApplyGlow(Glow& glow, const EffectSettings& settings)
     {
-        ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { glow.SetColors(std::span<const glm::vec4>(&settings._Color, 1), state); });
+        ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { glow.SetColors(std::span<const RetroFuturaGUI::Vector4>(&settings._Color, 1), state); });
         glow.SetWidth(settings._Width);
         glow.Show(settings._IsShown);
     }
 
     template<class InnerGlow> void ApplyInnerGlow(InnerGlow& innerGlow, const EffectSettings& settings)
     {
-        ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { innerGlow.SetColors(std::span<const glm::vec4>(&settings._Color, 1), state); });
+        ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { innerGlow.SetColors(std::span<const RetroFuturaGUI::Vector4>(&settings._Color, 1), state); });
         innerGlow.SetWidth(settings._Width);
         innerGlow.SetDegree(settings._Degree);
         innerGlow.SetDistance(settings._Distance);
@@ -283,7 +283,7 @@ namespace DemoApp
         EffectSettings settings {};
         settings._IsShown = effect.IsShown();
 
-        if(const std::vector<glm::vec4>& colors { ShownColors(effect, RetroFuturaGUI::ColorState::Enabled) }; !colors.empty())
+        if(const std::vector<RetroFuturaGUI::Vector4>& colors { ShownColors(effect, RetroFuturaGUI::ColorState::Enabled) }; !colors.empty())
             settings._Color = colors.front();
 
         if constexpr (requires { effect.GetWidth(); })

@@ -56,13 +56,13 @@ namespace DemoApp
         void applyLook();
 
         /// @brief Shows the hovered or clicked point above the box
-        void showPoint(std::string_view action, std::string_view lineName, const glm::vec3& point);
+        void showPoint(std::string_view action, std::string_view lineName, const RetroFuturaGUI::Vector3& point);
 
         OrientationLayout _layout { 0.6f, 0.45f, 0.02f };
         ControlPanel _controlPanel {};
 
-        std::array<std::vector<glm::vec3>, CurveCount> _curvePoints {};
-        std::vector<glm::vec3> _cloudPoints {};
+        std::array<std::vector<RetroFuturaGUI::Vector3>, CurveCount> _curvePoints {};
+        std::vector<RetroFuturaGUI::Vector3> _cloudPoints {};
         std::vector<f32> _floorHeights {};
         uSize
             _graphMaskChoice { 0 },

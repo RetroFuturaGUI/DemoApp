@@ -3,12 +3,13 @@
     <Renderers>{ "OpenGL" }</Renderers>
     <Requires>{ }</Requires>
     <Charsets>
-        <Charset Name="New set 1">{ "Basic Latin", "Latin-1 Supplement" }</Charset>
+        <Charset Name="New set 1">{ "Thai", "Basic Latin" }</Charset>
     </Charsets>
-    <CharsetFont Charset="New set 1">"Arial"</CharsetFont>
+    <CharsetFont Charset="New set 1">"Noto Sans Thai Looped"</CharsetFont>
 
     <GameCube>
         <Renderers>{ "libogc" }</Renderers>
-        <Encoding>"ShiftJIS-CP932"</Encoding>
+        <Encoding>"ISO8859-11"</Encoding>
+        <DefaultFont Family="Thai" Size=16 Unit="Pixels"/>
     </GameCube>
 </AppSettings>

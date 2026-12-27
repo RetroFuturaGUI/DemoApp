@@ -47,7 +47,7 @@ namespace DemoApp
         struct Series
         {
             Generator _Generator { Generator::Sine };
-            glm::vec4 _Color { 1.0f };
+            RetroFuturaGUI::Vector4 _Color { 1.0f };
             std::vector<f32> _Samples {};
             f32 _WalkValue { 0.0f };
         };

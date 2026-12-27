@@ -1,0 +1,71 @@
+<!-- A console's first screen. how its television shows the app. The conditions below show what is set and the scene's C++
+     switches it. A television may not show a new signal, so an unanswered change is taken back after ten seconds -->
+<Scene Name="TelevisionScene" Title="Television" Aesthetic=Aesthetics.FlatDesign OnLoad=Slots.SetUp OnUpdate=Slots.CountDown>
+    <Slot>void SetUp()</Slot>
+    <Slot>void CountDown()</Slot>
+    <Slot>void ToggleWidescreen()</Slot>
+    <Slot>void ToggleProgressiveScan()</Slot>
+    <Slot>void ToggleRefreshRate()</Slot>
+    <Slot>void Keep()</Slot>
+
+    <Lasagna Name="RootLasagna" Rows={ 0.05, 0.11, 0.11, 0.13, 0.13, 0.13, 0.1, 0.19, 0.05 } Columns={ 0.05, 0.45, 0.45, 0.05 } Layers=1>
+        <Label Name="TitleLabel" Row=1 Column=1 ColSpan=2 SizingMode="FILL_X" Size={ 400.0, 48.0, 0.01 }>
+            <Text String="Television" FontSize=32.0 FontUnit="Pixels" Alignment="Center"/>
+        </Label>
+
+        <!-- "Hello World" in Thai, from the GameCube's bitmap font -->
+        <Label Name="GreetingLabel" Row=2 Column=1 ColSpan=2 SizingMode="FILL_X" Size={ 400.0, 48.0, 0.01 }>
+            <if TargetPlatform is "GameCube">
+                <Text String="สวัสดีชาวโลก!" FontSize=32.0 FontUnit="Pixels" Alignment="Center"/>
+            <else>
+                <Text String="Hello World!" FontSize=32.0 FontUnit="Pixels" Alignment="Center"/>
+            <endif>
+        </Label>
+
+        <Button Name="WidescreenButton" Row=3 Column=1 ColSpan=2 SizingMode="FIXED" Flavors={ Flavors.SceneButton } OnClick=Slots.ToggleWidescreen/>
+        <Button Name="ProgressiveScanButton" Row=4 Column=1 ColSpan=2 SizingMode="FIXED" Flavors={ Flavors.SceneButton } OnClick=Slots.ToggleProgressiveScan/>
+        <Button Name="RefreshRateButton" Row=5 Column=1 ColSpan=2 SizingMode="FIXED" Flavors={ Flavors.SceneButton } OnClick=Slots.ToggleRefreshRate/>
+
+        <Label Name="StatusLabel" Row=6 Column=1 ColSpan=2 SizingMode="FILL_X" Size={ 400.0, 32.0, 0.01 }>
+            <Text String="" FontSize=16.0 FontUnit="Pixels" Alignment="Center"/>
+        </Label>
+
+        <Button Name="KeepButton" Row=7 Column=1 SizingMode="FIXED" Size={ 200.0, 56.0, 0.01 } Enabled=False OnClick=Slots.Keep>
+            <Text String="Keep" FontSize=16.0 FontUnit="Pixels"/>
+        </Button>
+        <Button Name="ContinueButton" Row=7 Column=2 SizingMode="FIXED" Size={ 200.0, 56.0, 0.01 }
+                OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.TelevisionScene) }>
+            <Text String="Continue" FontSize=16.0 FontUnit="Pixels"/>
+        </Button>
+    </Lasagna>
+
+    <if Widescreen is True>
+        <@WidescreenButton>
+            <Text String="Aspect Ratio: 16:9"/>
+        </@WidescreenButton>
+    <else>
+        <@WidescreenButton>
+            <Text String="Aspect Ratio: 4:3"/>
+        </@WidescreenButton>
+    <endif>
+
+    <if ProgressiveScan is True>
+        <@ProgressiveScanButton>
+            <Text String="Progressive scan: on"/>
+        </@ProgressiveScanButton>
+    <else>
+        <@ProgressiveScanButton>
+            <Text String="Progressive scan: off"/>
+        </@ProgressiveScanButton>
+    <endif>
+
+    <if RefreshRate is 50>
+        <@RefreshRateButton>
+            <Text String="Refresh rate: 50 Hz"/>
+        </@RefreshRateButton>
+    <else>
+        <@RefreshRateButton>
+            <Text String="Refresh rate: 60 Hz"/>
+        </@RefreshRateButton>
+    <endif>
+</Scene>

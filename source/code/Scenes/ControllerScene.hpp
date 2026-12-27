@@ -92,7 +92,7 @@ namespace DemoApp
 
         /// @brief Returns the Wii Remote's turn as an EnvironmentPlacement's rotation, in degrees, from its yaw (turned left),
         ///        pitch (front up) and roll (right side down), in radians
-        static glm::vec3 placementRotation(const f32 yaw, const f32 pitch, const f32 roll);
+        static RetroFuturaGUI::Vector3 placementRotation(const f32 yaw, const f32 pitch, const f32 roll);
 
         /// @brief Picks the GameCube controller to show. The one shown so far while it's connected, else the first one
         void followGameCubeController();
@@ -129,12 +129,12 @@ namespace DemoApp
             _wiiRemoteDetailsWithoutController {},
             _gameCubeButtonNames {}, //the GameCubeButtons' items in the markup, in GameCubeButton's order
             _gameCubeDetailsWithoutController {};
-        glm::vec3
+        RetroFuturaGUI::Vector3
             _cubePosition { 0.0f },
             _cubeRotation { 0.0f },
             _wiiRemotePosition { 0.0f }, //mm from the sensor bar's centre, where the dots last showed it
             _wiiRemoteFacing { 0.0f }; //yaw, pitch and roll in radians
-        std::vector<glm::vec3> _wiiRemotePath {}; //the newest place last. Bound to the WiiPath graph, so it never grows or moves
+        std::vector<RetroFuturaGUI::Vector3> _wiiRemotePath {}; //the newest place last. Bound to the WiiPath graph, so it never grows or moves
         bool
             _isWiiRemoteTracked { false }, //whether the camera sees the sensor bar's two dots this frame
             _hasWiiRemotePath { false };

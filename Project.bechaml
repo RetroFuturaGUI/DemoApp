@@ -23,6 +23,11 @@
     <GameCube>
         <Language Name="C++" Standard="23"/>
         <Compiler>"devkitPPC"</Compiler>
+        <Output>"DiscImage"</Output>
+        <Banner Image="Resources/Images/Banner.png">
+            <Text Language="English" ShortName="DemoApp" LongName="DemoApp" ShortMaker="Lawn Meower" LongMaker="Lawn Meower">"bababooey!"</Text>
+        </Banner>
+        <Disc Game="Rf" Region="t" Publisher="FF"/>
     </GameCube>
     <AllowNonRoyaltyFreeCodecs>True</AllowNonRoyaltyFreeCodecs>
     <Features>{ "Video", "Audio", "TrackerModules", "Models", "FishtankVR" }</Features>

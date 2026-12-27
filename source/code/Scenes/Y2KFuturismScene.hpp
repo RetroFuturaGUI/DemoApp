@@ -33,7 +33,7 @@ namespace DemoApp
         {
             std::string _Name {};
             RetroFuturaGUI::WidgetReference<RetroFuturaGUI::SvgImage> _Widget { nullptr };
-            glm::vec2 _Center { 0.0f };
+            RetroFuturaGUI::Vector2 _Center { 0.0f };
             f32 _Depth { 0.0f };
         };
 
@@ -45,7 +45,7 @@ namespace DemoApp
         void addBackdropOutlines();
 
         /// @brief Adds a hexagon to the backdrop in the given corner at the given depth
-        void addHexagon(const glm::vec2& corner, const f32 depth);
+        void addHexagon(const RetroFuturaGUI::Vector2& corner, const f32 depth);
 
         /// @brief Adds a frame around the view to the backdrop at the given depth
         void addFrame(const f32 depth);
@@ -62,7 +62,7 @@ namespace DemoApp
 
         /// @brief Returns whether a hexagon in the given corner at the given depth lies outside the view, as the backdrop's
         ///        perspective shows it: past the view's edge on either axis, or past the eye's near plane
-        bool isHexagonOutOfView(const glm::vec2& corner, const f32 depth) const;
+        bool isHexagonOutOfView(const RetroFuturaGUI::Vector2& corner, const f32 depth) const;
 
         /// @brief Returns whether a frame at the given depth lies outside the view. Grown so far that the view's corners lie
         ///        inside its rounded outline, or past the eye's near plane
@@ -72,17 +72,17 @@ namespace DemoApp
         f32 getEyeDistance() const;
 
         /// @brief Returns half the view's size, in the backdrop's units
-        glm::vec2 getViewHalfSize() const;
+        RetroFuturaGUI::Vector2 getViewHalfSize() const;
 
         /// @brief Returns the frames' size: the view's at the backdrop's center, the room the markup gives the backdrop
-        glm::vec2 getFrameSize() const;
+        RetroFuturaGUI::Vector2 getFrameSize() const;
 
         /// @brief Return the frames' corner radius and line width, as bgframe.svg draws them, scaled to the frames' size
         f32 getFrameCornerRadius() const;
         f32 getFrameLineWidth() const;
 
         /// @brief Returns where an outline with the given center, size and depth sits in the backdrop.
-        static RetroFuturaGUI::EnvironmentPlacement getOutlinePlacement(const glm::vec2& center, const glm::vec2& size, const f32 depth);
+        static RetroFuturaGUI::EnvironmentPlacement getOutlinePlacement(const RetroFuturaGUI::Vector2& center, const RetroFuturaGUI::Vector2& size, const f32 depth);
 
         /// @brief Returns how opaque an outline is at the given depth, up to its full opacity. It fades in at the far end rather than popping up there
         static f32 getOutlineOpacity(const f32 depth, const f32 fullOpacity);
@@ -100,7 +100,7 @@ namespace DemoApp
             _frames {};
         std::chrono::steady_clock::time_point _lastFlight {};
         static constexpr uSize _backdropRowCount { 10 };
-        static constexpr glm::vec4 _outlineColor { 0.6f, 0.92f, 1.0f, 1.0f };
+        static constexpr RetroFuturaGUI::Vector4 _outlineColor { 0.6f, 0.92f, 1.0f, 1.0f };
         static constexpr f32
             _backdropNearPlane { 0.75f }, //of the viewing distance toward the eye, where the projection cuts off
             _backdropSpacing { 1.2f }, //between two rows
@@ -111,11 +111,11 @@ namespace DemoApp
             _longestFlightStep { 0.1f }; //seconds, so a stalled frame doesn't make them leap
 
         static constexpr std::string_view _hexagonPath { "Resources/Images/hexagon.svg" };
-        static constexpr std::array<glm::vec2, 4> _hexagonCorners
+        static constexpr std::array<RetroFuturaGUI::Vector2, 4> _hexagonCorners
         {
-            glm::vec2(-1.45f, 0.72f), glm::vec2(1.45f, 0.72f), glm::vec2(-1.45f, -0.72f), glm::vec2(1.45f, -0.72f)
+            RetroFuturaGUI::Vector2(-1.45f, 0.72f), RetroFuturaGUI::Vector2(1.45f, 0.72f), RetroFuturaGUI::Vector2(-1.45f, -0.72f), RetroFuturaGUI::Vector2(1.45f, -0.72f)
         };
-        static constexpr glm::vec2 _hexagonSize { 0.9f, 0.9f };
+        static constexpr RetroFuturaGUI::Vector2 _hexagonSize { 0.9f, 0.9f };
         static constexpr f32 _hexagonOpacity { 0.55f };
 
         static constexpr std::string_view _framePath { "Resources/Images/bgframe.svg" };

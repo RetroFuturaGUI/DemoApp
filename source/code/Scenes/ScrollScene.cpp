@@ -20,21 +20,21 @@ namespace
         NestedButtonCount { 12 };
 
     //A hue per layer, so the stack shows which layer is in front
-    glm::vec4 layerColor(const u32 layer, const f32 lightness)
+    RetroFuturaGUI::Vector4 layerColor(const u32 layer, const f32 lightness)
     {
         constexpr std::array hues
         {
-            glm::vec3(0.86f, 0.30f, 0.36f),
-            glm::vec3(0.28f, 0.62f, 0.86f),
-            glm::vec3(0.36f, 0.76f, 0.45f),
-            glm::vec3(0.93f, 0.70f, 0.25f),
-            glm::vec3(0.62f, 0.42f, 0.86f),
-            glm::vec3(0.30f, 0.78f, 0.76f),
-            glm::vec3(0.90f, 0.48f, 0.72f),
-            glm::vec3(0.60f, 0.62f, 0.66f)
+            RetroFuturaGUI::Vector3(0.86f, 0.30f, 0.36f),
+            RetroFuturaGUI::Vector3(0.28f, 0.62f, 0.86f),
+            RetroFuturaGUI::Vector3(0.36f, 0.76f, 0.45f),
+            RetroFuturaGUI::Vector3(0.93f, 0.70f, 0.25f),
+            RetroFuturaGUI::Vector3(0.62f, 0.42f, 0.86f),
+            RetroFuturaGUI::Vector3(0.30f, 0.78f, 0.76f),
+            RetroFuturaGUI::Vector3(0.90f, 0.48f, 0.72f),
+            RetroFuturaGUI::Vector3(0.60f, 0.62f, 0.66f)
         };
 
-        return glm::vec4(hues[layer % hues.size()] * lightness, 1.0f);
+        return RetroFuturaGUI::Vector4(hues[layer % hues.size()] * lightness, 1.0f);
     }
 
     void colorButton(RetroFuturaGUI::Button& button, const u32 layer)
@@ -49,7 +49,7 @@ namespace
 void DemoApp::ScrollScene::SetUp()
 {
     if(_viewport)
-        _viewport->SetSize(glm::vec3(_viewport->GetSize()._X, _viewport->GetSize()._Y, ViewDepth)); //a scene lies flat; the layers need depth to stack in
+        _viewport->SetSize(RetroFuturaGUI::Vector3(_viewport->GetSize()._X, _viewport->GetSize()._Y, ViewDepth)); //a scene lies flat; the layers need depth to stack in
 
     _controlPanel.Build(_controls.Get(), PageNames, RowsPerPage);
     addAxesPage(_controlPanel.GetPage(0));
@@ -73,7 +73,7 @@ void DemoApp::ScrollScene::Tick()
     if(!_scene)
         return;
 
-    _layout.Update(_rootLasagna.Get(), glm::vec2(_scene->GetSize()));
+    _layout.Update(_rootLasagna.Get(), _scene->GetSize().GetXY());
 
     if(!_viewport)
         return;
@@ -219,7 +219,7 @@ void DemoApp::ScrollScene::addLayer(RetroFuturaGUI::ScrollView& viewport, const 
     _layerNames.push_back(std::move(name));
 
     const f32 side { _cellSize * static_cast<f32>(cells) };
-    lasagna->SetSize(glm::vec3(side, side * 0.75f, _layerDepth));
+    lasagna->SetSize(RetroFuturaGUI::Vector3(side, side * 0.75f, _layerDepth));
 
     //The nested ScrollView takes the middle two by two cells of its layer, when the layer has room around them
     const bool hasNestedView { NestedLayer == layer && 4 <= cells };
@@ -263,7 +263,7 @@ void DemoApp::ScrollScene::addLayer(RetroFuturaGUI::ScrollView& viewport, const 
         if(!button)
             continue;
 
-        button->SetSize(glm::vec3(_cellSize * 1.6f, 48.0f, 0.01f));
+        button->SetSize(RetroFuturaGUI::Vector3(_cellSize * 1.6f, 48.0f, 0.01f));
         colorButton(*button, layer + 1);
         button->GetText().SetString(std::format("Nested {}", index + 1), false);
     }

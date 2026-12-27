@@ -77,6 +77,6 @@ void DemoApp::ColorfulPopScene::FitToScreen()
     if(!scene)
         return;
 
-    scene->GetBackground().SetCornerRadii(glm::vec4(0.0f));
+    scene->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(0.0f));
 #endif
 }

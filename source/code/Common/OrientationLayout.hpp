@@ -24,7 +24,7 @@ namespace DemoApp
 
         /// @brief Lays the root Lasagna out for the scene's size, when the orientation changed since the last call (or on the
         ///        first). Call it as the scene loads and each frame after
-        void Update(RetroFuturaGUI::Lasagna* rootLasagna, const glm::vec2& sceneSize);
+        void Update(RetroFuturaGUI::Lasagna* rootLasagna, const RetroFuturaGUI::Vector2& sceneSize);
 
         Orientation GetOrientation() const;
 

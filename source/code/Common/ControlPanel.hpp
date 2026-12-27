@@ -34,7 +34,7 @@ namespace DemoApp
         /// @brief A color picker over rowSpan rows, with a preview of the picked color beside it and, from 3 rows on, sliders
         ///        for its value and alpha under the caption, which the circle doesn't pick. onChange gets the color. Setting
         ///        the color from code, emit the change, so the preview and the sliders follow
-        RetroFuturaGUI::ColorPicker* AddColorPicker(std::string_view caption, const glm::vec4& color, const u32 rowSpan, std::function<void(const glm::vec4&)> onChange);
+        RetroFuturaGUI::ColorPicker* AddColorPicker(std::string_view caption, const RetroFuturaGUI::Vector4& color, const u32 rowSpan, std::function<void(const RetroFuturaGUI::Vector4&)> onChange);
 
         /// @brief A button across the control and value columns
         RetroFuturaGUI::Button* AddButton(std::string_view caption, std::function<void()> onClick);

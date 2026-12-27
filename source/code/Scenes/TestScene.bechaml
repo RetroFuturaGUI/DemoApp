@@ -20,4 +20,17 @@
             <Text String="Back" FontSize=15.0 FontUnit="Points"/>
         </Button>
     </Lasagna>
+
+    <!-- The GameCube's baked font is 32 pixels high, and half of that suits the buttons -->
+    <if TargetPlatform is "GameCube">
+        <@CountLabel>
+            <Text FontSize=32.0 FontUnit="Pixels"/>
+        </@CountLabel>
+        <@CountButton>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@CountButton>
+        <@BackButton>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@BackButton>
+    <endif>
 </Scene>

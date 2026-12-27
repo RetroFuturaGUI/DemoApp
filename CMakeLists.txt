@@ -79,9 +79,13 @@ else()
         endif()
     endif()
 
-    # The GameCube starts a .dol made from the .elf after every link. Dolphin runs either
+    # The GameCube starts a .dol, made from the .elf after every link. Dolphin runs either
     if(NINTENDO_GAMECUBE)
         ogc_create_dol("DemoApp")
+
+        # A disc starts with a small program that loads the app. Roux puts both on the .iso after the build (roux disc)
+        include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/Apploader.cmake")
+        rfg_add_apploader("DemoApp")
     endif()
 endif()
 

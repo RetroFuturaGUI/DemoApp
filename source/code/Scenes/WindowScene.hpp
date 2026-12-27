@@ -56,7 +56,7 @@ namespace DemoApp
         ControlPanel _controlPanel {};
 
         //Corners and frame
-        glm::vec4 _cornerRadii { 0.0f };
+        RetroFuturaGUI::Vector4 _cornerRadii { 0.0f };
         bool
             _areRadiiLinked { true },
             _isLinkingRadii { false };
@@ -69,16 +69,16 @@ namespace DemoApp
 
     //Colors
         FillSettings
-            _backgroundFill { FillSettings::Uniform(glm::vec4(0.12f, 0.16f, 0.21f, 1.0f)) },
-            _frameFill { FillSettings::Uniform(glm::vec4(0.36f, 0.68f, 0.89f, 1.0f)) };
+            _backgroundFill { FillSettings::Uniform(RetroFuturaGUI::Vector4(0.12f, 0.16f, 0.21f, 1.0f)) },
+            _frameFill { FillSettings::Uniform(RetroFuturaGUI::Vector4(0.36f, 0.68f, 0.89f, 1.0f)) };
         bool
             _isBackgroundEdited { false },
             _isFrameEdited { false };
 
     //Frame glow
         EffectSettings
-            _frameGlow { ._Color = glm::vec4(0.36f, 0.68f, 0.89f, 0.7f), ._Width = 10.0f },
-            _frameInnerGlow { ._Color = glm::vec4(1.0f, 1.0f, 1.0f, 0.4f), ._Width = 3.0f, ._Distance = 1.0f };
+            _frameGlow { ._Color = RetroFuturaGUI::Vector4(0.36f, 0.68f, 0.89f, 0.7f), ._Width = 10.0f },
+            _frameInnerGlow { ._Color = RetroFuturaGUI::Vector4(1.0f, 1.0f, 1.0f, 0.4f), ._Width = 3.0f, ._Distance = 1.0f };
         bool _isGlowOverBackground { false };
 
     //Docking

@@ -49,7 +49,7 @@ namespace DemoApp
         bool _isButtonOnly { false };
 
     //Corners and border
-        glm::vec4 _cornerRadii { 4.0f };
+        RetroFuturaGUI::Vector4 _cornerRadii { 4.0f };
         bool
             _areRadiiLinked { true },
             _isLinkingRadii { false };
@@ -63,7 +63,7 @@ namespace DemoApp
     //Colors and raster
         FillSettings
             _backgroundFill {},
-            _borderFill { FillSettings::Uniform(glm::vec4(0.36f, 0.68f, 0.89f, 1.0f)) };
+            _borderFill { FillSettings::Uniform(RetroFuturaGUI::Vector4(0.36f, 0.68f, 0.89f, 1.0f)) };
         RasterSettings
             _backgroundRaster {},
             _borderRaster {};
@@ -88,8 +88,8 @@ namespace DemoApp
     //Effects, on the background
         EffectSettings
             _dropShadow {},
-            _glow { ._Color = glm::vec4(0.36f, 0.68f, 0.89f, 0.7f), ._Width = 10.0f },
-            _innerGlow { ._Color = glm::vec4(1.0f, 1.0f, 1.0f, 0.4f), ._Width = 3.0f, ._Distance = 1.0f };
+            _glow { ._Color = RetroFuturaGUI::Vector4(0.36f, 0.68f, 0.89f, 0.7f), ._Width = 10.0f },
+            _innerGlow { ._Color = RetroFuturaGUI::Vector4(1.0f, 1.0f, 1.0f, 0.4f), ._Width = 3.0f, ._Distance = 1.0f };
         bool _isGlowOverBorder { false };
     };
 }

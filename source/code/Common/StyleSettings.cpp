@@ -57,11 +57,11 @@ uSize DemoApp::TextureChoiceIndex(std::span<const TextureChoice> choices, const 
     return 0;
 }
 
-DemoApp::FillSettings DemoApp::FillSettings::Uniform(const glm::vec4& color)
+DemoApp::FillSettings DemoApp::FillSettings::Uniform(const RetroFuturaGUI::Vector4& color)
 {
     FillSettings settings {};
 
-    for(std::array<glm::vec4, 3>& stops : settings._Colors)
+    for(std::array<RetroFuturaGUI::Vector4, 3>& stops : settings._Colors)
         stops.fill(color);
 
     return settings;
@@ -148,7 +148,7 @@ void DemoApp::AddFillControls(ControlPage& page, FillSettings& settings, std::fu
         editor->_Stop = std::min(index, StopNames.size() - 1);
         showEdited();
     });
-    editor->_Picker = page.AddColorPicker("Color", settings._Colors[0][0], 3, [editor, &settings, apply](const glm::vec4& color)
+    editor->_Picker = page.AddColorPicker("Color", settings._Colors[0][0], 3, [editor, &settings, apply](const RetroFuturaGUI::Vector4& color)
     {
         if(editor->_IsSyncing)
             return;
@@ -195,7 +195,7 @@ void DemoApp::AddRasterControls(ControlPage& page, RasterSettings& settings, std
 
         (*picker)->SetColor(*isEditingSecondary ? settings._SecondaryColor : settings._PrimaryColor, true); //emitted, so its value and alpha sliders follow; writes back the same color
     });
-    *picker = page.AddColorPicker("Raster color", settings._PrimaryColor, 3, [&settings, apply, isEditingSecondary](const glm::vec4& color)
+    *picker = page.AddColorPicker("Raster color", settings._PrimaryColor, 3, [&settings, apply, isEditingSecondary](const RetroFuturaGUI::Vector4& color)
     {
         (*isEditingSecondary ? settings._SecondaryColor : settings._PrimaryColor) = color;
         apply();
@@ -214,7 +214,7 @@ void DemoApp::AddFogControls(ControlPage& page, FogSettings& settings, std::func
 void DemoApp::AddEffectControls(ControlPage& page, std::string_view prefix, const EffectKind kind, EffectSettings& settings, std::function<void()> apply)
 {
     page.AddCheckBox(prefixed(prefix, "shown"), settings._IsShown, [&settings, apply](const bool isOn) { settings._IsShown = isOn; apply(); });
-    page.AddColorPicker(prefixed(prefix, "color"), settings._Color, 3, [&settings, apply](const glm::vec4& color) { settings._Color = color; apply(); });
+    page.AddColorPicker(prefixed(prefix, "color"), settings._Color, 3, [&settings, apply](const RetroFuturaGUI::Vector4& color) { settings._Color = color; apply(); });
 
     if(EffectKind::DropShadow != kind)
         page.AddSlider(prefixed(prefix, "width"), 0.0f, 32.0f, settings._Width, 1, [&settings, apply](const f32 value) { settings._Width = value; apply(); });

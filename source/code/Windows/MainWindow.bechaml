@@ -7,9 +7,18 @@
         <Scene Name="TitleBarScene" Start/>
     <endif>
     
-    <Scene Name="MainScene" Start/>
+    <!-- The GameCube asks first how its television shows the app -->
+    <if TargetPlatform is "GameCube">
+        <Scene Name="TelevisionScene" Start/>
+        <Scene Name="MainScene"/>
+    <else>
+        <Scene Name="MainScene" Start/>
+    <endif>
 
-    <!-- The GameCube shows MainScene alone so far -->
+    <Scene Name="TestScene"/>
+    <Scene Name="EffectScene"/>
+
+    <!-- The GameCube has only the scenes above so far -->
     <if TargetPlatform not "GameCube">
         <Scene Name="ColorfulPopScene"/>
         <Scene Name="TextScene"/>
@@ -24,7 +33,6 @@
             <Scene Name="WindowScene"/>
         <endif>
 
-        <Scene Name="TestScene"/>
         <Scene Name="ControllerScene"/>
         <Scene Name="Y2KFuturismScene"/>
         <Scene Name="SynthwaveScene"/>

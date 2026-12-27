@@ -32,7 +32,7 @@ void DemoApp::SynthwaveScene::roundDisc(const RetroFuturaGUI::WidgetReference<Re
     if(!disc)
         return;
 
-    disc->GetBackground().SetCornerRadii(glm::vec4(disc->GetSize()._X * 0.5f));
+    disc->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(disc->GetSize()._X * 0.5f));
 }
 
 void DemoApp::SynthwaveScene::SetUpCassette()
@@ -59,7 +59,7 @@ void DemoApp::SynthwaveScene::fitCassetteToScreen()
     //85 % of the width. Its label follows it there, so both shrink alike. Still in front of the room's center, clear of the
     //valley's floor
     RetroFuturaGUI::EnvironmentPlacement fitted { *placement };
-    fitted._Position.z = 0.45f;
+    fitted._Position._Z = 0.45f;
     _backdrop->SetPlacement(_cassette->GetName(), fitted);
 
     //Android has no controls beside the cassette, which sit below it there (Transport in the footer), so it sways around the view's
@@ -244,7 +244,7 @@ void DemoApp::SynthwaveScene::placeLines(const bool hasCoverArt)
         return;
 
     //Both lines start where the cover art does
-    const f32 left { coverPlacement->_Position.x - coverPlacement->_Size.x * 0.5f };
+    const f32 left { coverPlacement->_Position._X - coverPlacement->_Size._X * 0.5f };
     _cassetteLabel->SetPlacement(_trackTitle->GetName(), widenToLeft(_titlePlacement, left));
     _cassetteLabel->SetPlacement(_trackDetails->GetName(), widenToLeft(_detailsPlacement, left));
 }
@@ -283,9 +283,9 @@ void DemoApp::SynthwaveScene::fitFontSize(const RetroFuturaGUI::WidgetReference<
 
 RetroFuturaGUI::EnvironmentPlacement DemoApp::SynthwaveScene::widenToLeft(RetroFuturaGUI::EnvironmentPlacement line, const f32 left)
 {
-    const f32 right { line._Position.x + line._Size.x * 0.5f };
-    line._Size.x = right - left;
-    line._Position.x = (left + right) * 0.5f;
+    const f32 right { line._Position._X + line._Size._X * 0.5f };
+    line._Size._X = right - left;
+    line._Position._X = (left + right) * 0.5f;
     return line;
 }
 
@@ -376,7 +376,7 @@ void DemoApp::SynthwaveScene::squareCorners()
     if(!_distortion)
         return;
 
-    _sky->GetBackground().SetCornerRadii(glm::vec4(0.0f));
-    _distortion->GetBackground().SetCornerRadii(glm::vec4(0.0f));
+    _sky->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(0.0f));
+    _distortion->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(0.0f));
 #endif
 }

@@ -27,10 +27,10 @@ namespace
         DemoApp::FillSettings fill {};
         constexpr std::array stateColors
         {
-            glm::vec4(0.2f, 0.2f, 0.2f, 1.0f),
-            glm::vec4(0.3f, 0.3f, 0.3f, 1.0f),
-            glm::vec4(0.4f, 0.4f, 0.4f, 1.0f),
-            glm::vec4(0.1f, 0.1f, 0.1f, 1.0f)
+            RetroFuturaGUI::Vector4(0.2f, 0.2f, 0.2f, 1.0f),
+            RetroFuturaGUI::Vector4(0.3f, 0.3f, 0.3f, 1.0f),
+            RetroFuturaGUI::Vector4(0.4f, 0.4f, 0.4f, 1.0f),
+            RetroFuturaGUI::Vector4(0.1f, 0.1f, 0.1f, 1.0f)
         };
 
         for(uSize state = 0; state < fill._Colors.size(); ++state)
@@ -79,7 +79,7 @@ void DemoApp::ShapeScene::FollowOrientation()
     if(!_scene)
         return;
 
-    _layout.Update(_rootLasagna.Get(), glm::vec2(_scene->GetSize()));
+    _layout.Update(_rootLasagna.Get(), _scene->GetSize().GetXY());
 }
 
 template<class Fn> void DemoApp::ShapeScene::forEachTarget(Fn&& fn)
@@ -108,9 +108,9 @@ void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
     //Linked, a radius slider moves the others along with it
     for(uSize corner = 0; corner < CornerNames.size(); ++corner)
     {
-        _radiusSliders[corner] = page.AddSlider(std::format("{} radius", CornerNames[corner]), 0.0f, 64.0f, _cornerRadii[static_cast<glm::length_t>(corner)], 0, [this, corner](const f32 value)
+        _radiusSliders[corner] = page.AddSlider(std::format("{} radius", CornerNames[corner]), 0.0f, 64.0f, _cornerRadii[static_cast<uSize>(corner)], 0, [this, corner](const f32 value)
         {
-            _cornerRadii[static_cast<glm::length_t>(corner)] = value;
+            _cornerRadii[static_cast<uSize>(corner)] = value;
 
             if(_isLinkingRadii)
                 return; //moved along by the linked slider, which applies the shape once they all moved
@@ -201,7 +201,7 @@ void DemoApp::ShapeScene::applyShape()
         background.SetSkew(_skew);
         border.SetSkew(_skew);
         border.SetWidth(_borderWidth);
-        widget.SetBorderGap(glm::vec4(_borderGap));
+        widget.SetBorderGap(RetroFuturaGUI::Vector4(_borderGap));
     });
 }
 

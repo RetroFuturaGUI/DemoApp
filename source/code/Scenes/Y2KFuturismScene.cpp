@@ -59,12 +59,12 @@ void DemoApp::Y2KFuturismScene::addBackdropOutlines()
         const f32 depth { _backdropFrontDepth - static_cast<f32>(row - 1) * _backdropSpacing };
         addFrame(depth - 0.5f * _backdropSpacing); //halfway to the row behind
 
-        for(const glm::vec2& corner : _hexagonCorners)
+        for(const RetroFuturaGUI::Vector2& corner : _hexagonCorners)
             addHexagon(corner, depth);
     }
 }
 
-void DemoApp::Y2KFuturismScene::addHexagon(const glm::vec2& corner, const f32 depth)
+void DemoApp::Y2KFuturismScene::addHexagon(const RetroFuturaGUI::Vector2& corner, const f32 depth)
 {
     const std::string name { std::format("Hexagon{}", _hexagons.size()) };
     RetroFuturaGUI::SvgImage* image { addOutline(name, _hexagonPath, "hexagon", getOutlinePlacement(corner, _hexagonSize, depth)) };
@@ -79,13 +79,13 @@ void DemoApp::Y2KFuturismScene::addHexagon(const glm::vec2& corner, const f32 de
 void DemoApp::Y2KFuturismScene::addFrame(const f32 depth)
 {
     const std::string name { std::format("Frame{}", _frames.size()) };
-    RetroFuturaGUI::SvgImage* image { addOutline(name, _framePath, "bgframe", getOutlinePlacement(glm::vec2(0.0f), getFrameSize(), depth)) };
+    RetroFuturaGUI::SvgImage* image { addOutline(name, _framePath, "bgframe", getOutlinePlacement(RetroFuturaGUI::Vector2(0.0f), getFrameSize(), depth)) };
 
     if(!image)
         return;
 
     image->SetOpacity(getOutlineOpacity(depth, _frameOpacity));
-    _frames.push_back(FlyingOutline { ._Name = name, ._Widget = image, ._Center = glm::vec2(0.0f), ._Depth = depth });
+    _frames.push_back(FlyingOutline { ._Name = name, ._Widget = image, ._Center = RetroFuturaGUI::Vector2(0.0f), ._Depth = depth });
 }
 
 RetroFuturaGUI::SvgImage* DemoApp::Y2KFuturismScene::addOutline(std::string_view name, std::string_view svgPath, std::string_view svgPathName, const RetroFuturaGUI::EnvironmentPlacement& placement)
@@ -144,7 +144,7 @@ void DemoApp::Y2KFuturismScene::flyFrame(FlyingOutline& frame, const f32 seconds
     frame._Widget->SetOpacity(getOutlineOpacity(frame._Depth, _frameOpacity));
 }
 
-bool DemoApp::Y2KFuturismScene::isHexagonOutOfView(const glm::vec2& corner, const f32 depth) const
+bool DemoApp::Y2KFuturismScene::isHexagonOutOfView(const RetroFuturaGUI::Vector2& corner, const f32 depth) const
 {
     const f32 eyeDistance { getEyeDistance() };
 
@@ -155,8 +155,8 @@ bool DemoApp::Y2KFuturismScene::isHexagonOutOfView(const glm::vec2& corner, cons
         return true;
 
     const f32 magnification { eyeDistance / (eyeDistance - depth) };
-    const glm::vec2 innerEdge { (glm::abs(corner) - _hexagonSize * 0.5f) * magnification }; //the edge toward the view's center.
-    return glm::any(glm::greaterThan(innerEdge, getViewHalfSize()));
+    const RetroFuturaGUI::Vector2 innerEdge { (corner.GetAbsolute() - _hexagonSize * 0.5f) * magnification }; //the edge toward the view's center.
+    return !innerEdge.IsAtMost(getViewHalfSize());
 }
 
 bool DemoApp::Y2KFuturismScene::isFrameOutOfView(const f32 depth) const
@@ -172,15 +172,15 @@ bool DemoApp::Y2KFuturismScene::isFrameOutOfView(const f32 depth) const
     //The view's corner has to lie inside the line's inner edge, the corner's rounding included.
     const f32 magnification { eyeDistance / (eyeDistance - depth) };
     const f32 lineWidth { getFrameLineWidth() };
-    const glm::vec2 innerHalfSize { (getFrameSize() * 0.5f - lineWidth) * magnification };
+    const RetroFuturaGUI::Vector2 innerHalfSize { (getFrameSize() * 0.5f - lineWidth) * magnification };
     const f32 innerRadius { (getFrameCornerRadius() - lineWidth) * magnification };
-    const glm::vec2 viewHalfSize { getViewHalfSize() };
+    const RetroFuturaGUI::Vector2 viewHalfSize { getViewHalfSize() };
 
-    if(glm::any(glm::greaterThan(viewHalfSize, innerHalfSize)))
+    if(!viewHalfSize.IsAtMost(innerHalfSize))
         return false;
 
-    const glm::vec2 pastRoundingCenter { glm::max(viewHalfSize - (innerHalfSize - glm::vec2(innerRadius)), glm::vec2(0.0f)) };
-    return innerRadius >= glm::length(pastRoundingCenter);
+    const RetroFuturaGUI::Vector2 pastRoundingCenter { RetroFuturaGUI::Vector2::Maximum(viewHalfSize - (innerHalfSize - RetroFuturaGUI::Vector2(innerRadius)), RetroFuturaGUI::Vector2(0.0f)) };
+    return innerRadius >= pastRoundingCenter.GetLength();
 }
 
 f32 DemoApp::Y2KFuturismScene::getEyeDistance() const
@@ -196,51 +196,51 @@ f32 DemoApp::Y2KFuturismScene::getEyeDistance() const
     return _backdrop->GetPerspective() / scale;
 }
 
-glm::vec2 DemoApp::Y2KFuturismScene::getViewHalfSize() const
+RetroFuturaGUI::Vector2 DemoApp::Y2KFuturismScene::getViewHalfSize() const
 {
     if(!_backdrop)
-        return glm::vec2(0.0f);
+        return RetroFuturaGUI::Vector2(0.0f);
 
     const f32 scale { _backdrop->GetScale() };
 
     if(0.0f >= scale)
-        return glm::vec2(0.0f);
+        return RetroFuturaGUI::Vector2(0.0f);
 
     return _backdrop->GetSize().GetXY() * 0.5f / scale;
 }
 
-glm::vec2 DemoApp::Y2KFuturismScene::getFrameSize() const
+RetroFuturaGUI::Vector2 DemoApp::Y2KFuturismScene::getFrameSize() const
 {
     if(!_backdrop)
-        return glm::vec2(0.0f);
+        return RetroFuturaGUI::Vector2(0.0f);
 
-    return 2.0f * glm::vec2(_backdrop->GetExtent());
+    return 2.0f * _backdrop->GetExtent().GetXY();
 }
 
 f32 DemoApp::Y2KFuturismScene::getFrameCornerRadius() const
 {
-    return _frameCornerShare * getFrameSize().x;
+    return _frameCornerShare * getFrameSize()._X;
 }
 
 f32 DemoApp::Y2KFuturismScene::getFrameLineWidth() const
 {
-    return _frameLineShare * getFrameSize().x;
+    return _frameLineShare * getFrameSize()._X;
 }
 
-RetroFuturaGUI::EnvironmentPlacement DemoApp::Y2KFuturismScene::getOutlinePlacement(const glm::vec2& center, const glm::vec2& size, const f32 depth)
+RetroFuturaGUI::EnvironmentPlacement DemoApp::Y2KFuturismScene::getOutlinePlacement(const RetroFuturaGUI::Vector2& center, const RetroFuturaGUI::Vector2& size, const f32 depth)
 {
     return RetroFuturaGUI::EnvironmentPlacement
     {
-        ._Position = glm::vec3(center, depth),
-        ._Size = glm::vec3(size, 0.0f),
-        ._Rotation = glm::vec3(0.0f)
+        ._Position = RetroFuturaGUI::Vector3(center, depth),
+        ._Size = RetroFuturaGUI::Vector3(size, 0.0f),
+        ._Rotation = RetroFuturaGUI::Vector3(0.0f)
     };
 }
 
 f32 DemoApp::Y2KFuturismScene::getOutlineOpacity(const f32 depth, const f32 fullOpacity)
 {
     const f32 farEnd { _backdropFrontDepth - _backdropCycleLength };
-    return fullOpacity * glm::clamp((depth - farEnd) / _backdropFadeLength, 0.0f, 1.0f);
+    return fullOpacity * std::clamp((depth - farEnd) / _backdropFadeLength, 0.0f, 1.0f);
 }
 
 void DemoApp::Y2KFuturismScene::showSamples()

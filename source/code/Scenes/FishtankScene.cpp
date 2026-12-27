@@ -26,7 +26,7 @@ void DemoApp::FishtankScene::roundDisc(const RetroFuturaGUI::WidgetReference<Ret
     if(!disc)
         return;
 
-    disc->GetBackground().SetCornerRadii(glm::vec4(disc->GetSize()._X * 0.5f));
+    disc->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(disc->GetSize()._X * 0.5f));
 }
 
 void DemoApp::FishtankScene::SetUpCamera()
@@ -62,9 +62,9 @@ void DemoApp::FishtankScene::ShowCamera()
         const PlatformBridge::WiiRemoteInfraredDot& dot { wiiRemote->_InfraredDots[index] };
         _infraredView->SetPlacement(_dotNames[index], RetroFuturaGUI::EnvironmentPlacement
         {
-            ._Position = glm::vec3(dot._X * 2.0f - 1.0f, (dot._Y * 2.0f - 1.0f) * _cameraViewHeight, 0.0f),
-            ._Size = glm::vec3(_dotSize + dot._Size * _dotGrowth),
-            ._Rotation = glm::vec3(0.0f)
+            ._Position = RetroFuturaGUI::Vector3(dot._X * 2.0f - 1.0f, (dot._Y * 2.0f - 1.0f) * _cameraViewHeight, 0.0f),
+            ._Size = RetroFuturaGUI::Vector3(_dotSize + dot._Size * _dotGrowth),
+            ._Rotation = RetroFuturaGUI::Vector3(0.0f)
         });
         ++dotCount;
     }
@@ -116,8 +116,8 @@ void DemoApp::FishtankScene::showTrackerStatus()
         return;
 
     const RetroFuturaGUI::FishtankVR& fishtankVR { _scene->GetFishtankVR() };
-    const std::optional<glm::vec3>& eye { fishtankVR.GetEye() };
-    const std::string status { eye ? std::format("Eye {:.0f}, {:.0f}, {:.0f} mm, turned {:+.0f}°", eye->x, eye->y, eye->z, fishtankVR.GetHeadTurn()) : std::string("No eye") };
+    const std::optional<RetroFuturaGUI::Vector3>& eye { fishtankVR.GetEye() };
+    const std::string status { eye ? std::format("Eye {:.0f}, {:.0f}, {:.0f} mm, turned {:+.0f}°", eye->_X, eye->_Y, eye->_Z, fishtankVR.GetHeadTurn()) : std::string("No eye") };
 
     //Whole millimetres and degrees, so the text is only laid out anew when they change
     if(status == _shownTrackerStatus)
@@ -150,8 +150,8 @@ void DemoApp::FishtankScene::SaveDesk()
         if(!screen._Position)
             continue; //the main screen, or one standing as the system's layout has it
 
-        const glm::vec3& position { *screen._Position };
-        status += std::format(". {} at {:.0f}, {:.0f}, {:.0f} mm, turned {:.0f}°", screen._Name, position.x, position.y, position.z, screen._Angle);
+        const RetroFuturaGUI::Vector3& position { *screen._Position };
+        status += std::format(". {} at {:.0f}, {:.0f}, {:.0f} mm, turned {:.0f}°", screen._Name, position._X, position._Y, position._Z, screen._Angle);
     }
 
     _deskStatus->GetText().SetString(status, false);
@@ -176,7 +176,7 @@ void DemoApp::FishtankScene::SwitchCassetteLook()
     _cassetteLookIndex = (_cassetteLookIndex + 1) % _cassetteLooks.size();
     const CassetteLook& look { _cassetteLooks[_cassetteLookIndex] };
     RetroFuturaGUI::EnvironmentPlacement turned { *placement };
-    turned._Rotation = glm::vec3(0.0f, look._OwnYaw, 0.0f);
+    turned._Rotation = RetroFuturaGUI::Vector3(0.0f, look._OwnYaw, 0.0f);
     _backdrop->SetPlacement("Cassette", turned);
     _cassette->LookAt(RetroFuturaGUI::LookAtTarget { ._Kind = look._Kind, ._Widget = "" }, look._Inversion);
     _cassetteLookButton->GetText().SetString(look._Label, false);
@@ -209,7 +209,7 @@ void DemoApp::FishtankScene::squareCorners()
     if(!_distortion)
         return;
 
-    _sky->GetBackground().SetCornerRadii(glm::vec4(0.0f));
-    _distortion->GetBackground().SetCornerRadii(glm::vec4(0.0f));
+    _sky->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(0.0f));
+    _distortion->GetBackground().SetCornerRadii(RetroFuturaGUI::Vector4(0.0f));
 #endif
 }

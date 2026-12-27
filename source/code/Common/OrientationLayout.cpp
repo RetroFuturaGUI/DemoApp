@@ -5,15 +5,15 @@ DemoApp::OrientationLayout::OrientationLayout(const f32 landscapeShare, const f3
 {
 }
 
-void DemoApp::OrientationLayout::Update(RetroFuturaGUI::Lasagna* rootLasagna, const glm::vec2& sceneSize)
+void DemoApp::OrientationLayout::Update(RetroFuturaGUI::Lasagna* rootLasagna, const RetroFuturaGUI::Vector2& sceneSize)
 {
     if(!rootLasagna)
         return;
 
-    if(0.0f >= sceneSize.x || 0.0f >= sceneSize.y)
+    if(0.0f >= sceneSize._X || 0.0f >= sceneSize._Y)
         return; //not laid out yet
 
-    const Orientation orientation { sceneSize.y > sceneSize.x ? Orientation::Portrait : Orientation::Landscape };
+    const Orientation orientation { sceneSize._Y > sceneSize._X ? Orientation::Portrait : Orientation::Landscape };
 
     if(orientation == _orientation)
         return;

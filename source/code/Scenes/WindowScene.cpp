@@ -25,7 +25,7 @@ namespace
             part.ResetSetting(setting);
 
         for(const RetroFuturaGUI::ColorState state : DemoApp::EditedColorStates)
-            part.SetColors(std::span<const glm::vec4> {}, state); //no colors of its own. the Aesthetic's again
+            part.SetColors(std::span<const RetroFuturaGUI::Vector4> {}, state); //no colors of its own. the Aesthetic's again
     }
 
     template<class Effect> void resetEffect(Effect& effect)
@@ -34,7 +34,7 @@ namespace
             RetroFuturaGUI::EffectSetting::Degree, RetroFuturaGUI::EffectSetting::Distance })
             effect.ResetSetting(setting);
 
-        DemoApp::ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { effect.SetColors(std::span<const glm::vec4> {}, state); });
+        DemoApp::ForEachInteractiveState([&](const RetroFuturaGUI::ColorState state) { effect.SetColors(std::span<const RetroFuturaGUI::Vector4> {}, state); });
     }
 }
 
@@ -83,7 +83,7 @@ void DemoApp::WindowScene::Tick()
     if(!_scene)
         return;
 
-    _layout.Update(_rootLasagna.Get(), glm::vec2(_scene->GetSize()));
+    _layout.Update(_rootLasagna.Get(), _scene->GetSize().GetXY());
 
     dockPendingSideWindow();
 
@@ -107,9 +107,9 @@ void DemoApp::WindowScene::addCornersPage(ControlPage& page)
     //Linked, a radius slider moves the others along with it
     for(uSize corner = 0; corner < CornerNames.size(); ++corner)
     {
-        _radiusSliders[corner] = page.AddSlider(std::format("{} radius", CornerNames[corner]), 0.0f, 64.0f, _cornerRadii[static_cast<glm::length_t>(corner)], 0, [this, corner](const f32 value)
+        _radiusSliders[corner] = page.AddSlider(std::format("{} radius", CornerNames[corner]), 0.0f, 64.0f, _cornerRadii[static_cast<uSize>(corner)], 0, [this, corner](const f32 value)
         {
-            _cornerRadii[static_cast<glm::length_t>(corner)] = value;
+            _cornerRadii[static_cast<uSize>(corner)] = value;
 
             if(_isLinkingRadii)
                 return;
