@@ -17,6 +17,7 @@
 
     <Scene Name="TestScene"/>
     <Scene Name="EffectScene"/>
+    <Scene Name="TextBoxScene"/>
 
     <!-- The GameCube has only the scenes above so far -->
     <if TargetPlatform not "GameCube">

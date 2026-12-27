@@ -1,0 +1,48 @@
+<!-- Temp TextBox tests for GameCube until everything is ported to support the actual Text scene -->
+<Scene Name="TextBoxScene" Title="Text boxes" Aesthetic=Aesthetics.FlatDesign>
+    <Lasagna Name="RootLasagna" Rows={ 0.04, 0.1, 0.12, 0.12, 0.12, 0.46, 0.04 } Columns={ 0.04, 0.46, 0.23, 0.23, 0.04 } Layers=1>
+        <Label Name="TitleLabel" Row=1 Column=1 ColSpan=2 SizingMode="FILL" Padding=4.0>
+            <Text String="Text boxes" FontSize=32.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Button Name="BackButton" Row=1 Column=3 SizingMode="FILL" Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.TextBoxScene) }>
+            <Text String="Back" FontSize=16.0 FontUnit="Pixels"/>
+        </Button>
+
+        <TextBox Name="NameBox" Row=2 Column=1 SizingMode="FILL" Padding=6.0>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+            <Placeholder String="Type here..." FontSize=16.0 FontUnit="Pixels"/>
+        </TextBox>
+        <TextBox Name="LongBox" Row=2 Column=2 ColSpan=2 SizingMode="FILL" Padding=6.0>
+            <Text String="A line that is longer than its text box shows only a part of it" FontSize=16.0 FontUnit="Pixels"/>
+        </TextBox>
+
+        <TextBox Name="NumberBox" Row=3 Column=1 SizingMode="FILL" Padding=6.0 Type="I32" MinValue=0 MaxValue=100 Value=42>
+            <Text FontSize=16.0 FontUnit="Pixels" Alignment="Center"/>
+        </TextBox>
+        <TextBox Name="RightBox" Row=3 Column=2 ColSpan=2 SizingMode="FILL" Padding=6.0>
+            <Text String="To the right" FontSize=16.0 FontUnit="Pixels" Alignment="Right"/>
+        </TextBox>
+
+        <TextBox Name="StyledBox" Row=4 Column=1 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ #301050, #104060 } FillType="LinearShift" GradientDegree=0.0 GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 CornerRadii=16.0/>
+            <Border Colors=#20E0FF Width=2.0 CornerRadii=16.0/>
+            <Text String="A glowing text" FontSize=16.0 FontUnit="Pixels" Alignment="Center" Colors=#FFFFFF>
+                <Glow Shown Colors={ 0.1, 0.9, 1.0, 0.8 } Width=4.0/>
+            </Text>
+            <Caret Colors=#FF60C0 BlinkTime=250.0/>
+            <SelectedArea Colors={ 1.0, 0.4, 0.8, 0.5 }/>
+        </TextBox>
+        <TextBox Name="DisabledBox" Row=4 Column=2 ColSpan=2 SizingMode="FILL" Padding=6.0 Enabled=False>
+            <Text String="Switched off" FontSize=16.0 FontUnit="Pixels"/>
+        </TextBox>
+
+        <MultilineTextBox Name="NotesBox" Row=5 Column=1 SizingMode="FILL" Padding=6.0>
+            <Text String="The first line\nThe second line\n\nAfter an empty line\nA longer line that runs out of its box\nLine six\nLine seven\nLine eight\nLine nine\nLine ten\nLine eleven\nLine twelve\nLine thirteen\nLine fourteen\nLine fifteen\nThe last line"
+                  FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+        </MultilineTextBox>
+        <MultilineTextBox Name="CenteredBox" Row=5 Column=2 ColSpan=2 SizingMode="FILL" Padding=6.0>
+            <Text FontSize=16.0 FontUnit="Pixels" Alignment="Center"/>
+            <Placeholder String="Several lines\ngo in here" FontSize=16.0 FontUnit="Pixels" Alignment="Center"/>
+        </MultilineTextBox>
+    </Lasagna>
+</Scene>

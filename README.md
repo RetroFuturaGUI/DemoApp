@@ -38,6 +38,7 @@ scene:
 - ***Window*** (desktop only): The window's own corner radii, cut corners, skew, frame width, the gap between frame and scenes, and its colors; a second window to open, dock to any edge and undock.
 - ***Controller***: Every value of the first connected game controller, live: its buttons, stick graphs, trigger bars and details in StringLists, a cube the sticks, shoulders and directional pad move and turn, a camera the right stick turns around it, and two sliders for the rumble. A second page shows the Wii Remote: its camera's dots, acceleration, MotionPlus turning, rumble, and a 3D view of where it is in front of the sensor bar with its path. A third page lays out a GameCube controller.
 - ***Effects***: Pictures on their own, in backgrounds and in a border, beside rasters, fog and text effects, without controls, to compare how the platforms draw them.
+- ***Text boxes***: Text boxes of one line and of several: empty with a placeholder, a text longer than its box, a number that other text turns invalid, one with its own colors and caret, and a disabled one.
 - ***Television*** (GameCube only, its first scene): Widescreen, progressive scan and 50 or 60 Hz, switched while the app runs. A new signal is taken back after ten seconds unless you keep it.
 - ***Y2K Futurism***: A Scene featuring the [*Y2K Futurism* aesthetic](https://aesthetics.fandom.com/wiki/Y2K_Futurism) (WIP).
 - ***Synthwave***: A Scene featuring the Synthwave aesthetic, a flight through a wireframe valley toward a setting sun (WIP).

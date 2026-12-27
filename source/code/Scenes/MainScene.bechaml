@@ -46,6 +46,9 @@
             <Button Name="EffectButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.EffectScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="Effects"/>
             </Button>
+            <Button Name="TextBoxButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TextBoxScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="Text boxes"/>
+            </Button>
             <Button Name="TestButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TestScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="Test"/>
             </Button>
