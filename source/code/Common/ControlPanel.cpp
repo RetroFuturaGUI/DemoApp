@@ -1,4 +1,3 @@
-#if !defined(TARGET_PLATFORM_GAMECUBE)
 #include "ControlPanel.hpp"
 #include "FontManager.hpp"
 #include "LabeledCheckBox_prefab.hpp"
@@ -12,15 +11,26 @@ namespace
     constexpr f32
         CaptionColumn { 0.4f },
         ControlColumn { 0.46f },
-        ValueColumn { 0.14f },
-        RowPadding { 3.0f },
-        CaptionFontSize { 13.0f };
+        ValueColumn { 0.14f };
 
+#if defined(TARGET_PLATFORM_GAMECUBE) //a television's few lines need small gaps and text no smaller than this
+    constexpr f32
+        RowPadding { 2.0f },
+        CaptionFontSize { 16.0f },
+        ColorCaptionColumn { 0.64f }; //wide enough for "Brightness"
+    constexpr RetroFuturaGUI::FontSizeUnit CaptionFontUnit { RetroFuturaGUI::FontSizeUnit::Pixels };
+#else
+    constexpr f32
+        RowPadding { 3.0f },
+        CaptionFontSize { 13.0f },
+        ColorCaptionColumn { 0.5f };
+    constexpr RetroFuturaGUI::FontSizeUnit CaptionFontUnit { RetroFuturaGUI::FontSizeUnit::Points };
+#endif
 
     void styleCaption(RetroFuturaGUI::WidgetText& text, std::string_view string, const RetroFuturaGUI::TextAlignment alignment)
     {
         text.SetString(string, false);
-        text.SetFontSize(CaptionFontSize, RetroFuturaGUI::FontSizeUnit::Points);
+        text.SetFontSize(CaptionFontSize, CaptionFontUnit);
         text.SetAlignment(alignment);
         text.SetPadding(4.0f);
     }
@@ -41,7 +51,7 @@ namespace
 
 void DemoApp::StyleComboBoxText(RetroFuturaGUI::ComboBox& comboBox)
 {
-    comboBox.GetItemText().SetFontFamily(RetroFuturaGUI::FontManager::GetDefaultFontFamily(), CaptionFontSize, RetroFuturaGUI::FontSizeUnit::Points, PlatformBridge::Fonts::Slant::Roman, PlatformBridge::Fonts::Weight::Normal);
+    comboBox.GetItemText().SetFontFamily(RetroFuturaGUI::FontManager::GetDefaultFontFamily(), CaptionFontSize, CaptionFontUnit, PlatformBridge::Fonts::Slant::Roman, PlatformBridge::Fonts::Weight::Normal);
     comboBox.GetItemText().SetAlignment(RetroFuturaGUI::TextAlignment::Left);
     comboBox.GetItemText().SetPadding(6.0f);
 }
@@ -201,7 +211,7 @@ DemoApp::ControlPage::ColorSliders DemoApp::ControlPage::addColorSliders(RetroFu
     const RetroFuturaGUI::AxisDefinition axis
     {
         ._RowDefinition = { 0.5f, 0.5f },
-        ._ColumnDefinition = { 0.5f, 0.5f },
+        ._ColumnDefinition = { ColorCaptionColumn, 1.0f - ColorCaptionColumn },
         ._LayerDefinition = { 1.0f }
     };
     RetroFuturaGUI::Lasagna* lasagna { _lasagna->AddWidget<RetroFuturaGUI::Lasagna>(nextName("ColorSliders"), RetroFuturaGUI::CellPlacement { ._Row = row, ._Column = 0, ._RowSpan = rowSpan }, axis) };
@@ -389,4 +399,3 @@ void DemoApp::ControlPanel::ShowPage(const uSize index)
     for(uSize page = 0; page < _pageNames.size(); ++page)
         _pages->ShowWidget(_pageNames[page], page == index);
 }
-#endif

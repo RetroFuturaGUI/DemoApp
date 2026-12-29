@@ -52,7 +52,7 @@
         </Histogram>
 
         <ColorPicker Name="Picker" Row=1 Column=1 RowSpan=4 Layer=2 SizingMode="FIXED" Size={ 320.0, 320.0, 0.01 } OnColorChanged=Slots.PaintHair>
-            <Border Colors={ #111111 } Colors:Hover={ 0.05, 0.05, 0.2, 1.0 } Colors:Clicked={ 0.05, 0.05, 0.2, 1.0 } Width=4.0/>
+            <Border Colors=#111111 Colors:Hover=#FFD21F Colors:Clicked=#FFFFFF Width=4.0/>
         </ColorPicker>
 
         <SvgImage Name="Panel" Row=0 Column=0 RowSpan=7 ColSpan=2 Layer=3 SvgImagePath=Assets.Images.panel.svg

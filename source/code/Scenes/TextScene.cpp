@@ -8,10 +8,20 @@
 
 namespace
 {
-    constexpr std::array<std::string_view, 9> PageNames { "Sample & font", "Colors & fill", "Outline", "Drop shadow", "Glow & inner glow", "Raster", "Fog & glass", "Image & mask", "Glyph jitter" };
+#if defined(TARGET_PLATFORM_GAMECUBE) //it has no glass
+    constexpr std::string_view FogPageName { "Fog" };
+#else
+    constexpr std::string_view FogPageName { "Fog & glass" };
+#endif
+
+    constexpr std::array<std::string_view, 9> PageNames { "Sample & font", "Colors & fill", "Outline", "Drop shadow", "Glow & inner glow", "Raster", FogPageName, "Image & mask", "Glyph jitter" };
     constexpr u32 RowsPerPage { 15 };
 
+#if defined(TARGET_PLATFORM_GAMECUBE) //its one bitmap font has Latin and Thai
+    constexpr std::array<std::string_view, 2> SampleNames { "Effects", "Thai" };
+#else
     constexpr std::array<std::string_view, 7> SampleNames { "Effects", "Emoji", "Kanji", "Thai", "Mixed scripts", "Right to left", "Vertical" };
+#endif
 
     //The first is the Aesthetic's own font, kept until another is picked. Each platform has fonts of its own to try
 #if defined(TARGET_PLATFORM_WINDOWS)
@@ -146,9 +156,19 @@ void DemoApp::TextScene::addSampleAndFontPage(ControlPage& page, const RetroFutu
 
     //The note starts with the first sample's text, Effects, and the font starts as Default. The note shows the Aesthetic's
     //family as it would one of its own, so reading it would show the Aesthetic's as a choice of the list
+#if defined(TARGET_PLATFORM_GAMECUBE)
+    page.AddComboBox("Sample", SampleNames, 0, [this](const uSize index) { showSample(0 == index ? TextSample::Effects : TextSample::Thai); });
+#else
     page.AddComboBox("Sample", SampleNames, 0, [this](const uSize index) { showSample(choiceAt<TextSample>(index, SampleNames)); });
     page.AddComboBox("Font", FontFamilies, 0, [this](const uSize index) { setFontFamily(index); });
+#endif
     _sizeSlider = page.AddSlider("Size", 8.0f, 96.0f, note.GetFontSize(_fontUnit), 0, [this](const f32 size) { setFontSize(size); });
+
+#if defined(TARGET_PLATFORM_GAMECUBE) //every size keeps its glyphs, each effect's too. In single pixels they would fill the memory.
+    if(_sizeSlider)
+        _sizeSlider->SetStepSize<f32>(8.0f);
+#endif
+
     page.AddComboBox("Size unit", FontUnitNames, static_cast<uSize>(_fontUnit), [this](const uSize index)
     {
         _fontUnit = choiceAt<RetroFuturaGUI::FontSizeUnit>(index, FontUnitNames);
@@ -158,11 +178,13 @@ void DemoApp::TextScene::addSampleAndFontPage(ControlPage& page, const RetroFutu
 
         setFontSize(_sizeSlider->GetValue<f32>()); //the same number, in the other unit
     });
+#if !defined(TARGET_PLATFORM_GAMECUBE) //a bitmap font has one weight and slant
     page.AddComboBox("Weight", WeightNames, weightIndex(note.GetFontWeight()), onPreviews<uSize>([](WidgetText& text, const uSize index) { text.SetFontWeight(weightAt(index)); }));
     page.AddComboBox("Slant", SlantNames, static_cast<uSize>(note.GetFontSlant()), onPreviews<uSize>([](WidgetText& text, const uSize index)
     {
         text.SetFontSlant(choiceAt<PlatformBridge::Fonts::Slant>(index, SlantNames));
     }));
+#endif
     _alignmentChoice = page.AddComboBox("Alignment", AlignmentNames, static_cast<uSize>(note.GetAlignment()), onNote<uSize>([](WidgetText& text, const uSize index)
     {
         text.SetAlignment(choiceAt<RetroFuturaGUI::TextAlignment>(index, AlignmentNames));
@@ -184,7 +206,9 @@ void DemoApp::TextScene::addSampleAndFontPage(ControlPage& page, const RetroFutu
     page.AddCheckBox("Word wrap", note.IsWordWrapEnabled(), onNote<bool>([](WidgetText& text, const bool isOn) { text.EnableWordWrap(isOn); }));
     page.AddSlider("Spacing", -4.0f, 24.0f, note.GetLetterSpacing(), 1, onPreviews<f32>([](WidgetText& text, const f32 spacing) { text.SetLetterSpacing(spacing); }));
     page.AddSlider("Padding", 0.0f, 48.0f, note.GetPadding(), 0, onPreviews<f32>([](WidgetText& text, const f32 padding) { text.SetPadding(padding); }));
+#if !defined(TARGET_PLATFORM_GAMECUBE) //no colored glyphs there
     page.AddSlider("Emoji tint", 0.0f, 1.0f, note.GetColorGlyphTint(), 2, onPreviews<f32>([](WidgetText& text, const f32 tint) { text.SetColorGlyphTint(tint); }));
+#endif
     page.AddCheckBox("Enabled", _noteTextBox && _noteTextBox->IsEnabled(), [this](const bool isOn)
     {
         if(_noteTextBox)
@@ -241,6 +265,8 @@ void DemoApp::TextScene::addFogAndGlassPage(ControlPage& page, const RetroFutura
     {
         forEachPreviewText([&fog](WidgetText& text) { ApplyFog(text, fog); });
     });
+
+#if !defined(TARGET_PLATFORM_GAMECUBE)
     page.SkipRow();
 
     //The glass shows the window's backdrop through the glyphs, so the fill turns see-through with it
@@ -263,6 +289,7 @@ void DemoApp::TextScene::addFogAndGlassPage(ControlPage& page, const RetroFutura
     {
         editGlassNoise([value](RetroFuturaGUI::GlassNoise& edited) { edited._Seed = static_cast<u32>(value); });
     });
+#endif
 }
 
 void DemoApp::TextScene::addTexturePage(ControlPage& page, const RetroFuturaGUI::WidgetText& note)
@@ -574,6 +601,10 @@ std::string_view DemoApp::TextScene::getSampleText(const TextSample sample)
                    "「テスト」です。\n"
                    "二列目、三列目";
         default: //Effects
+#if defined(TARGET_PLATFORM_GAMECUBE)
+            return "RetroFuturaGUI\nText effects\nFill, raster, fog\nMetal, outline";
+#else
             return "RetroFuturaGUI\nText effects\nFill, raster, fog\nGlass, metal, outline";
+#endif
     }
 }

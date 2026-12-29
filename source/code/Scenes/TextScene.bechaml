@@ -32,4 +32,22 @@
             </Button>
         </Lasagna>
     </Lasagna>
+
+    <!-- A television with 640 x 480 pixels for GameCube -->
+    <if TargetPlatform is "GameCube">
+        <@Preview Padding=2.0/>
+        <@NoteTextBox>
+            <Text String="RetroFuturaGUI\nText effects\nFill, raster, fog\nMetal, outline" FontSize=24.0 FontUnit="Pixels"/>
+        </@NoteTextBox>
+        <@SampleLabel>
+            <Text FontSize=24.0 FontUnit="Pixels"/>
+        </@SampleLabel>
+        <@SampleButton>
+            <Text FontSize=24.0 FontUnit="Pixels"/>
+        </@SampleButton>
+        <@Controls Padding=2.0 Rows={ 0.08, 0.92 } Columns={ 0.68, 0.32 }/>
+        <@BackButton Padding=2.0>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@BackButton>
+    <endif>
 </Scene>

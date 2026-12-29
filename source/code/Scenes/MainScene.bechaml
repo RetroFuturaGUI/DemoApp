@@ -31,9 +31,16 @@
             <Button Name="Graph3dButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.Graph3dScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="3D Graphing"/>
             </Button>
-            <Button Name="PrefabButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.PrefabScene), Slots.UnloadScene(Scenes.MainScene) }>
-                <Text String="Prefabs"/>
-            </Button>
+            <!-- The GameCube has its own scene with the prefabs -->
+            <if TargetPlatform not "GameCube">
+                <Button Name="PrefabButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.PrefabScene), Slots.UnloadScene(Scenes.MainScene) }>
+                    <Text String="Prefabs"/>
+                </Button>
+            <else>
+                <Button Name="PrefabButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TelevisionPrefabScene), Slots.UnloadScene(Scenes.MainScene) }>
+                    <Text String="Prefabs"/>
+                </Button>
+            <endif>
             <Button Name="CarouselButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.CarouselScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="Carousel"/>
             </Button>
@@ -45,9 +52,6 @@
             <endif>
             <Button Name="EffectButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.EffectScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="Effects"/>
-            </Button>
-            <Button Name="TextBoxButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TextBoxScene), Slots.UnloadScene(Scenes.MainScene) }>
-                <Text String="Text boxes"/>
             </Button>
             <Button Name="TestButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.TestScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="Test"/>
@@ -86,12 +90,10 @@
         <@ColorfulPopButton Enabled=False/>
         <@Y2KFuturismButton Enabled=False/>
         <@SynthwaveButton Enabled=False/>
-        <@TextButton Enabled=False/>
         <@ShapeButton Enabled=False/>
         <@ScrollButton Enabled=False/>
         <@GraphButton Enabled=False/>
         <@Graph3dButton Enabled=False/>
-        <@PrefabButton Enabled=False/>
         <@CarouselButton Enabled=False/>
         <@WindowButton Enabled=False/>
         <@ControllerButton Enabled=False/>

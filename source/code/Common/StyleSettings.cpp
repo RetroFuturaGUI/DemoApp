@@ -13,6 +13,12 @@ namespace
     constexpr std::array<std::string_view, 3> StopNames { "1st", "2nd", "3rd" };
     constexpr std::array<std::string_view, 2> RasterColorNames { "Primary", "Secondary" };
 
+#if defined(TARGET_PLATFORM_GAMECUBE) //its bitmap font has no degree sign
+    constexpr std::string_view RotationSpeedCaption { "Turn deg/s" };
+#else
+    constexpr std::string_view RotationSpeedCaption { "Turn °/s" };
+#endif
+
     constexpr std::array<f32, 3> EvenWidths { 3.0f, 1.0f, 3.0f };
     constexpr std::array<f32, 6> FadeInWidths { 0.0f, 0.0f, 0.0f, 3.0f, 9.0f, 16.0f };
     constexpr std::array<f32, 1> BoldWidths { 6.0f };
@@ -167,7 +173,7 @@ void DemoApp::AddFillControls(ControlPage& page, FillSettings& settings, std::fu
     page.AddSlider("Degree", 0.0f, 360.0f, settings._Degree, 0, [&settings, apply](const f32 value) { settings._Degree = value; apply(); });
     page.AddSlider("Offset", 0.0f, 1.0f, settings._Offset, 2, [&settings, apply](const f32 value) { settings._Offset = value; apply(); });
     page.AddSlider("Runs/s", -2.0f, 2.0f, settings._AnimationSpeed, 2, [&settings, apply](const f32 value) { settings._AnimationSpeed = value; apply(); });
-    page.AddSlider("Turn °/s", -180.0f, 180.0f, settings._RotationSpeed, 0, [&settings, apply](const f32 value) { settings._RotationSpeed = value; apply(); });
+    page.AddSlider(RotationSpeedCaption, -180.0f, 180.0f, settings._RotationSpeed, 0, [&settings, apply](const f32 value) { settings._RotationSpeed = value; apply(); });
 }
 
 void DemoApp::AddRasterControls(ControlPage& page, RasterSettings& settings, std::function<void()> apply)

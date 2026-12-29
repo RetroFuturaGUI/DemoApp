@@ -1,0 +1,43 @@
+<!-- The prefabs made of widgets the GameCube has laid out for a television. PrefabScene shows all of them on the other platforms. Its Tab, MediaPlayer and ScrollTables aren't on the GameCube yet -->
+<Scene Name="TelevisionPrefabScene" Title="Prefabs" Aesthetic=Aesthetics.FlatDesign>
+    <Lasagna Name="RootLasagna" Rows={ 0.05, 0.1, 0.05, 0.09, 0.09, 0.05, 0.09, 0.09, 0.05, 0.085, 0.085, 0.12, 0.05 } Columns={ 0.05, 0.54, 0.02, 0.34, 0.05 } Layers=1>
+        <Label Name="TitleLabel" Row=1 Column=1 Padding=4.0>
+            <Text String="Prefabs" FontSize=32.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Button Name="BackButton" Row=1 Column=3 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.TelevisionPrefabScene) }>
+            <Text String="Back" FontSize=16.0 FontUnit="Pixels"/>
+        </Button>
+
+        <Label Name="ColorSetupLabel" Row=2 Column=1>
+            <Text String="ColorSetup" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Prefab:ColorSetup Name="ColorSetup" Row=3 Column=1 RowSpan=9/>
+
+        <Label Name="SpinBoxLabel" Row=2 Column=3>
+            <Text String="SpinBox" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Prefab:SpinBox Name="CountSpinBox" Row=3 Column=3 Padding=4.0/>
+        <Prefab:SpinBox Name="FractionSpinBox" Row=4 Column=3 Padding=4.0>
+            <@ValueBox Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.1 Value=0.5/>
+        </Prefab:SpinBox>
+
+        <Label Name="StepperSliderLabel" Row=5 Column=3>
+            <Text String="StepperSlider" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Prefab:StepperSlider Name="FractionStepper" Row=6 Column=3 Padding=4.0/>
+        <Prefab:StepperSlider Name="CountStepper" Row=7 Column=3 Padding=4.0>
+            <@ActualSlider Type="I32" MinValue=0 MaxValue=10 StepSize=1 Value=5/>
+        </Prefab:StepperSlider>
+
+        <Label Name="LabeledCheckBoxLabel" Row=8 Column=3>
+            <Text String="LabeledCheckBox" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Prefab:LabeledCheckBox Name="PlainCheck" Row=9 Column=3 Padding=2.0/>
+        <Prefab:LabeledCheckBox Name="GridCheck" Row=10 Column=3 Padding=2.0>
+            <@Box Value=True/>
+            <@Caption>
+                <Text String="Show grid"/>
+            </@Caption>
+        </Prefab:LabeledCheckBox>
+    </Lasagna>
+</Scene>

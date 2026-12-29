@@ -37,6 +37,11 @@ namespace DemoApp
     inline constexpr std::array ImageChoices
     {
         TextureChoice { ._Label = "None", ._Path = "" },
+#if defined(TARGET_PLATFORM_GAMECUBE) //only pictures a .bechaml file names are built in there. The Effects scene names these.
+        TextureChoice { ._Label = "Metal bright", ._Path = "Resources/Images/metal128_bright.png" },
+        TextureChoice { ._Label = "Metal radial", ._Path = "Resources/Images/metal_radial128.png" },
+        TextureChoice { ._Label = "Backdrop", ._Path = "Resources/Images/BG.jpg" }
+#else
         TextureChoice { ._Label = "Metal", ._Path = "Resources/Images/metal.jpg" },
         TextureChoice { ._Label = "Metal 128", ._Path = "Resources/Images/metal128.png" },
         TextureChoice { ._Label = "Metal bright", ._Path = "Resources/Images/metal128_bright.png" },
@@ -45,6 +50,7 @@ namespace DemoApp
         TextureChoice { ._Label = "Koblenz", ._Path = "Resources/Images/Koblenz.png" },
         TextureChoice { ._Label = "Backdrop", ._Path = "Resources/Images/BG.jpg" },
         TextureChoice { ._Label = "Frutiger Aero", ._Path = "Resources/Images/FrutigerAero.png" }
+#endif
     };
 
     inline constexpr std::array MaskChoices

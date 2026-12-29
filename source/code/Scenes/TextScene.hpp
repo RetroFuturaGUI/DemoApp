@@ -90,11 +90,19 @@ namespace DemoApp
         /// @brief Shows the glyph jitter of the state being edited on the page's controls, without setting it again
         void showGlyphJitter();
 
+#if defined(TARGET_PLATFORM_GAMECUBE)
+        OrientationLayout _layout { 0.44f, 0.42f, 0.04f };
+#else
         OrientationLayout _layout { 0.6f, 0.42f, 0.02f };
+#endif
         ControlPanel _controlPanel {};
 
         //The size's unit as the size slider shows it. The slider's number goes to the texts in it
+#if defined(TARGET_PLATFORM_GAMECUBE)
+        RetroFuturaGUI::FontSizeUnit _fontUnit { RetroFuturaGUI::FontSizeUnit::Pixels };
+#else
         RetroFuturaGUI::FontSizeUnit _fontUnit { RetroFuturaGUI::FontSizeUnit::Points };
+#endif
 
         //The one copy kept. The fill opacity scales the fill's alpha, so it needs the colors before scaling. Read from the note
         FillSettings _fill {};

@@ -11,18 +11,18 @@
     <if TargetPlatform is "GameCube">
         <Scene Name="TelevisionScene" Start/>
         <Scene Name="MainScene"/>
+        <Scene Name="TelevisionPrefabScene"/>
     <else>
         <Scene Name="MainScene" Start/>
     <endif>
 
     <Scene Name="TestScene"/>
     <Scene Name="EffectScene"/>
-    <Scene Name="TextBoxScene"/>
+    <Scene Name="TextScene"/>
 
     <!-- The GameCube has only the scenes above so far -->
     <if TargetPlatform not "GameCube">
         <Scene Name="ColorfulPopScene"/>
-        <Scene Name="TextScene"/>
         <Scene Name="ShapeScene"/>
         <Scene Name="ScrollScene"/>
         <Scene Name="GraphScene"/>
