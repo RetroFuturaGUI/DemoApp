@@ -2,17 +2,29 @@
 #include "ResourceManager.hpp"
 #include "Texture.hpp"
 #include <array>
-#include <format>
 #include <string_view>
 
 namespace
 {
-    constexpr std::array<std::string_view, 9> PageNames { "Corners & border", "Background colors", "Border colors", "Background raster", "Border raster", "Images & glass", "CRT & fog", "Drop shadow", "Glow & inner glow" };
+#if defined(TARGET_PLATFORM_GAMECUBE) //it has no glass and no CRT look
+    constexpr std::string_view
+        ImagesPageName { "Images" },
+        FogPageName { "Fog" };
+    constexpr std::array<std::string_view, 4> RadiusNames { "Top left", "Top right", "Bottom right", "Bottom left" }; //"radius" has no room beside them.
+#else
+    constexpr std::string_view
+        ImagesPageName { "Images & glass" },
+        FogPageName { "CRT & fog" };
+    constexpr std::array<std::string_view, 4> RadiusNames { "Top left radius", "Top right radius", "Bottom right radius", "Bottom left radius" };
+#endif
+
+    constexpr std::array<std::string_view, 10> PageNames { "Corners & border", "Background colors", "Border colors", "Background raster", "Border raster", ImagesPageName, FogPageName, "Drop shadow", "Glow & inner glow", "Direction" };
     constexpr u32 RowsPerPage { 15 };
 
-    constexpr std::array<std::string_view, 4> CornerNames { "Top left", "Top right", "Bottom right", "Bottom left" };
     constexpr std::array<std::string_view, 4> CutNames { "Cut top left", "Cut top right", "Cut bottom right", "Cut bottom left" };
     constexpr std::array CornerBits { RetroFuturaGUI::CutCorners::TopLeft, RetroFuturaGUI::CutCorners::TopRight, RetroFuturaGUI::CutCorners::BottomRight, RetroFuturaGUI::CutCorners::BottomLeft };
+
+    constexpr std::array<std::string_view, 4> DropDownPositionNames { "Bottom", "Right", "Top", "Left" };
 
     constexpr auto ImageLabels { DemoApp::TextureLabels(DemoApp::ImageChoices) };
 
@@ -69,6 +81,7 @@ void DemoApp::ShapeScene::SetUp()
     addCrtAndFogPage(_controlPanel.GetPage(6));
     AddEffectControls(_controlPanel.GetPage(7), "Shadow", EffectKind::DropShadow, _dropShadow, [this]() { applyEffects(); });
     addGlowPage(_controlPanel.GetPage(8));
+    addDirectionPage(_controlPanel.GetPage(9));
 
     applyAll();
     FollowOrientation();
@@ -106,9 +119,9 @@ template<class Fn> void DemoApp::ShapeScene::forEachTarget(Fn&& fn)
 void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
 {
     //Linked, a radius slider moves the others along with it
-    for(uSize corner = 0; corner < CornerNames.size(); ++corner)
+    for(uSize corner = 0; corner < RadiusNames.size(); ++corner)
     {
-        _radiusSliders[corner] = page.AddSlider(std::format("{} radius", CornerNames[corner]), 0.0f, 64.0f, _cornerRadii[static_cast<uSize>(corner)], 0, [this, corner](const f32 value)
+        _radiusSliders[corner] = page.AddSlider(RadiusNames[corner], 0.0f, 64.0f, _cornerRadii[static_cast<uSize>(corner)], 0, [this, corner](const f32 value)
         {
             _cornerRadii[static_cast<uSize>(corner)] = value;
 
@@ -133,7 +146,7 @@ void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
 
     page.AddCheckBox("Link radii", _areRadiiLinked, [this](const bool isOn) { _areRadiiLinked = isOn; });
 
-    for(uSize corner = 0; corner < CornerNames.size(); ++corner)
+    for(uSize corner = 0; corner < RadiusNames.size(); ++corner)
     {
         page.AddCheckBox(CutNames[corner], false, [this, corner](const bool isOn)
         {
@@ -159,25 +172,31 @@ void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
 
 void DemoApp::ShapeScene::addImagesPage(ControlPage& page)
 {
-    page.AddComboBox("Background image", ImageLabels, _backgroundImage, [this](const uSize index) { _backgroundImage = index; applyImages(); });
+    page.AddComboBox("Image", ImageLabels, _backgroundImage, [this](const uSize index) { _backgroundImage = index; applyImages(); });
     page.AddComboBox("Image fit", ImageFitNames, static_cast<uSize>(_backgroundImageFit), [this](const uSize index) { _backgroundImageFit = choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames); applyImages(); });
     page.AddSlider("Image padding", 0.0f, 32.0f, _backgroundImagePadding, 0, [this](const f32 value) { _backgroundImagePadding = value; applyImages(); });
     page.AddComboBox("Border image", ImageLabels, _borderImage, [this](const uSize index) { _borderImage = index; applyImages(); });
     page.AddComboBox("Border fit", ImageFitNames, static_cast<uSize>(_borderImageFit), [this](const uSize index) { _borderImageFit = choiceAt<RetroFuturaGUI::ImageFit>(index, ImageFitNames); applyImages(); });
+
+#if !defined(TARGET_PLATFORM_GAMECUBE)
     page.SkipRow();
     page.AddCheckBox("Glass", _isGlass, [this](const bool isOn) { _isGlass = isOn; applyImages(); });
     page.AddSlider("Glass cells", 8.0f, 512.0f, _glassNoise._CellSize, 0, [this](const f32 value) { _glassNoise._CellSize = value; applyImages(); });
     page.AddSlider("Glass distortion", 0.0f, 48.0f, _glassNoise._Distortion, 1, [this](const f32 value) { _glassNoise._Distortion = value; applyImages(); });
     page.SkipRow();
     page.AddSlider("Pixelate", 0.0f, 32.0f, _pixelateBlockSize, 0, [this](const f32 value) { _pixelateBlockSize = value; applyImages(); });
+#endif
 }
 
 void DemoApp::ShapeScene::addCrtAndFogPage(ControlPage& page)
 {
+#if !defined(TARGET_PLATFORM_GAMECUBE)
     page.AddSlider("CRT RGB shift", 0.0f, 6.0f, _crtEffect._ChannelDisplacement, 1, [this](const f32 value) { _crtEffect._ChannelDisplacement = value; applyCrtAndFog(); });
     page.AddSlider("Scanline width", 0.0f, 8.0f, _crtEffect._ScanlineWidth, 1, [this](const f32 value) { _crtEffect._ScanlineWidth = value; applyCrtAndFog(); });
     page.AddSlider("Scanline alpha", 0.0f, 1.0f, _crtEffect._ScanlineAlpha, 2, [this](const f32 value) { _crtEffect._ScanlineAlpha = value; applyCrtAndFog(); });
     page.SkipRow();
+#endif
+
     AddFogControls(page, _fog, [this]() { applyCrtAndFog(); });
 }
 
@@ -186,6 +205,19 @@ void DemoApp::ShapeScene::addGlowPage(ControlPage& page)
     AddEffectControls(page, "Glow", EffectKind::Glow, _glow, [this]() { applyEffects(); });
     page.AddCheckBox("Glow over border", _isGlowOverBorder, [this](const bool isOn) { _isGlowOverBorder = isOn; applyEffects(); });
     AddEffectControls(page, "Inner", EffectKind::InnerGlow, _innerGlow, [this]() { applyEffects(); });
+}
+
+void DemoApp::ShapeScene::addDirectionPage(ControlPage& page)
+{
+    page.AddCheckBox("Vertical", _isVertical, [this](const bool isOn) { _isVertical = isOn; applyDirection(); });
+    page.AddCheckBox("Inverted", _isInverted, [this](const bool isOn) { _isInverted = isOn; applyDirection(); });
+    page.AddComboBox("List opens", DropDownPositionNames, 0, [this](const uSize index)
+    {
+        if(!_shapeComboBox)
+            return;
+
+        _shapeComboBox->SetDropDownPosition(choiceAt<RetroFuturaGUI::IDropDown::DropDownPosition>(index, DropDownPositionNames));
+    });
 }
 
 void DemoApp::ShapeScene::applyShape()
@@ -266,6 +298,23 @@ void DemoApp::ShapeScene::applyEffects()
         ApplyInnerGlow(background.GetInnerGlow(), _innerGlow);
         background.EnableGlowOverBorder(_isGlowOverBorder);
     });
+}
+
+void DemoApp::ShapeScene::applyDirection()
+{
+    using RetroFuturaGUI::IRangedValue;
+
+    const auto turn = [this](IRangedValue& widget)
+    {
+        widget.SetOrientation(_isVertical ? IRangedValue::Orientation::Vertical : IRangedValue::Orientation::Horizontal);
+        widget.SetTrackDirection(_isInverted ? IRangedValue::TrackDirection::Inverted : IRangedValue::TrackDirection::Normal);
+    };
+
+    if(_shapeSlider)
+        turn(*_shapeSlider);
+
+    if(_shapeProgressBar)
+        turn(*_shapeProgressBar);
 }
 
 void DemoApp::ShapeScene::applyAll()

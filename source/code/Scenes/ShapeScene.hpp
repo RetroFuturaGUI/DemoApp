@@ -34,6 +34,7 @@ namespace DemoApp
         void addImagesPage(ControlPage& page);
         void addCrtAndFogPage(ControlPage& page);
         void addGlowPage(ControlPage& page);
+        void addDirectionPage(ControlPage& page);
 
         //Apply what the controls set to the preview widgets
         void applyShape();
@@ -42,9 +43,14 @@ namespace DemoApp
         void applyImages();
         void applyCrtAndFog();
         void applyEffects();
+        void applyDirection();
         void applyAll();
 
+#if defined(TARGET_PLATFORM_GAMECUBE)
+        OrientationLayout _layout { 0.44f, 0.42f, 0.04f };
+#else
         OrientationLayout _layout { 0.6f, 0.42f, 0.02f };
+#endif
         ControlPanel _controlPanel {};
         bool _isButtonOnly { false };
 
@@ -91,5 +97,10 @@ namespace DemoApp
             _glow { ._Color = RetroFuturaGUI::Vector4(0.36f, 0.68f, 0.89f, 0.7f), ._Width = 10.0f },
             _innerGlow { ._Color = RetroFuturaGUI::Vector4(1.0f, 1.0f, 1.0f, 0.4f), ._Width = 3.0f, ._Distance = 1.0f };
         bool _isGlowOverBorder { false };
+
+    //Direction of the slider and the progress bar
+        bool
+            _isVertical { false },
+            _isInverted { false };
     };
 }

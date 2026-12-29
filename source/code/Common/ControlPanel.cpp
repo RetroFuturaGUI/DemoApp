@@ -7,25 +7,25 @@
 
 namespace
 {
-    //The columns of a page (caption, control, value)
-    constexpr f32
-        CaptionColumn { 0.4f },
-        ControlColumn { 0.46f },
-        ValueColumn { 0.14f };
-
 #if defined(TARGET_PLATFORM_GAMECUBE) //a television's few lines need small gaps and text no smaller than this
     constexpr f32
+        CaptionColumn { 0.44f }, //wide enough for "Shadow distance"
+        ControlColumn { 0.42f },
         RowPadding { 2.0f },
         CaptionFontSize { 16.0f },
         ColorCaptionColumn { 0.64f }; //wide enough for "Brightness"
     constexpr RetroFuturaGUI::FontSizeUnit CaptionFontUnit { RetroFuturaGUI::FontSizeUnit::Pixels };
 #else
     constexpr f32
+        CaptionColumn { 0.4f },
+        ControlColumn { 0.46f },
         RowPadding { 3.0f },
         CaptionFontSize { 13.0f },
         ColorCaptionColumn { 0.5f };
     constexpr RetroFuturaGUI::FontSizeUnit CaptionFontUnit { RetroFuturaGUI::FontSizeUnit::Points };
 #endif
+
+    constexpr f32 ValueColumn { 0.14f }; //the last of a page's columns after the caption and the control
 
     void styleCaption(RetroFuturaGUI::WidgetText& text, std::string_view string, const RetroFuturaGUI::TextAlignment alignment)
     {

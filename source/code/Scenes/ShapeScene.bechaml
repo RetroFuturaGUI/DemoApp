@@ -8,14 +8,16 @@
              Columns={ 0.02, 0.57594, 0.0001, 0.38396, 0.02 }
              Layers=2>
 
-        <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.6, 0.2, 0.2 } Columns={ 0.5, 0.5 } Layers=1>
+        <Lasagna Name="Preview" Row=1 Column=1 RowSpan=2 ColSpan=2 Layer=0 Padding=6.0 Rows={ 0.5, 0.06, 0.13, 0.06, 0.25 } Columns={ 0.5, 0.5 } Layers=1>
             <Button Name="ShapeButton" Row=0 Column=0 ColSpan=2 Padding=36.0>
                 <Text String="Shape" FontSize=32.0 FontUnit="Points" Alignment="Center"/>
             </Button>
-            <CheckBox Name="ShapeCheckBox" Row=1 Column=0 Padding=18.0 Value=True/>
-            <Slider Name="ShapeSlider" Row=1 Column=1 Padding=18.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.4/>
-            <ComboBox Name="ShapeComboBox" Row=2 Column=0 Padding=18.0 Items={ "First", "Second", "Third" }/>
-            <ProgressBar Name="ShapeProgressBar" Row=2 Column=1 Padding=18.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.65/>
+            <CheckBox Name="ShapeCheckBox" Row=1 Column=0 RowSpan=3 Padding=18.0 Value=True/>
+            <!-- Between the button, the check box, the progress bar and the controls, so its list has room on every side.
+                 The list's items are as high as the box, which is flat so that all three fit below it -->
+            <ComboBox Name="ShapeComboBox" Row=2 Column=1 Padding=18.0 Items={ "First", "Second", "Third" }/>
+            <Slider Name="ShapeSlider" Row=4 Column=0 Padding=18.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.4/>
+            <ProgressBar Name="ShapeProgressBar" Row=4 Column=1 Padding=18.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.65/>
         </Lasagna>
 
         <!-- The page choice goes into row 0, column 0 and the pages into row 1, both added by the code -->
@@ -25,4 +27,20 @@
             </Button>
         </Lasagna>
     </Lasagna>
+
+    <!-- A television with 640 x 480 pixels for GameCube -->
+    <if TargetPlatform is "GameCube">
+        <@Preview Padding=2.0/>
+        <@ShapeButton Padding=24.0>
+            <Text FontSize=24.0 FontUnit="Pixels"/>
+        </@ShapeButton>
+        <@ShapeCheckBox Padding=12.0/>
+        <@ShapeComboBox Padding=6.0/>
+        <@ShapeSlider Padding=12.0/>
+        <@ShapeProgressBar Padding=12.0/>
+        <@Controls Padding=2.0 Rows={ 0.08, 0.92 } Columns={ 0.68, 0.32 }/>
+        <@BackButton Padding=2.0>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@BackButton>
+    <endif>
 </Scene>

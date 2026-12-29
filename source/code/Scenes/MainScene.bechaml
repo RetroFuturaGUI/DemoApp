@@ -90,7 +90,6 @@
         <@ColorfulPopButton Enabled=False/>
         <@Y2KFuturismButton Enabled=False/>
         <@SynthwaveButton Enabled=False/>
-        <@ShapeButton Enabled=False/>
         <@ScrollButton Enabled=False/>
         <@GraphButton Enabled=False/>
         <@Graph3dButton Enabled=False/>

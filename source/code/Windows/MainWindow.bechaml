@@ -19,11 +19,11 @@
     <Scene Name="TestScene"/>
     <Scene Name="EffectScene"/>
     <Scene Name="TextScene"/>
+    <Scene Name="ShapeScene"/>
 
     <!-- The GameCube has only the scenes above so far -->
     <if TargetPlatform not "GameCube">
         <Scene Name="ColorfulPopScene"/>
-        <Scene Name="ShapeScene"/>
         <Scene Name="ScrollScene"/>
         <Scene Name="GraphScene"/>
         <Scene Name="Graph3dScene"/>
