@@ -9,5 +9,12 @@ namespace DemoApp
         explicit TelevisionPrefabScene(RetroFuturaGUI::Window* parentWindow) : TelevisionPrefabScene_p(parentWindow) {}
 
     privateSlots:
+        void FillScrollTables() override;
+
+    private:
+        static constexpr uSize
+            _sheetRowCount { 50 },
+            _sheetColumnCount { 10 },
+            _listRowCount { 30 };
     };
 }

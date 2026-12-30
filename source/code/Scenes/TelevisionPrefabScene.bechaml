@@ -1,6 +1,9 @@
-<!-- The prefabs made of widgets the GameCube has laid out for a television. PrefabScene shows all of them on the other platforms. Its MediaPlayer and ScrollTables aren't on the GameCube yet -->
-<Scene Name="TelevisionPrefabScene" Title="Prefabs" Aesthetic=Aesthetics.FlatDesign>
-    <Lasagna Name="RootLasagna" Rows={ 0.05, 0.1, 0.05, 0.09, 0.09, 0.05, 0.09, 0.09, 0.05, 0.085, 0.085, 0.12, 0.05 } Columns={ 0.05, 0.54, 0.02, 0.34, 0.05 } Layers=1>
+<!-- The prefabs made of widgets the GameCube has, laid out for a television on two pages. PrefabScene shows all of them on the
+     other platforms. Its MediaPlayer isn't on the GameCube yet -->
+<Scene Name="TelevisionPrefabScene" Title="Prefabs" Aesthetic=Aesthetics.FlatDesign OnLoad=Slots.FillScrollTables>
+    <Slot>void FillScrollTables()</Slot>
+
+    <Lasagna Name="RootLasagna" Rows={ 0.05, 0.1, 0.8, 0.05 } Columns={ 0.05, 0.54, 0.02, 0.34, 0.05 } Layers=1>
         <Label Name="TitleLabel" Row=1 Column=1 Padding=4.0>
             <Text String="Prefabs" FontSize=32.0 FontUnit="Pixels" Alignment="Left"/>
         </Label>
@@ -8,36 +11,70 @@
             <Text String="Back" FontSize=16.0 FontUnit="Pixels"/>
         </Button>
 
-        <Label Name="ColorSetupLabel" Row=2 Column=1>
-            <Text String="ColorSetup" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
-        </Label>
-        <Prefab:ColorSetup Name="ColorSetup" Row=3 Column=1 RowSpan=9/>
+        <Tab Name="Pages" Row=2 Column=1 ColSpan=3 CloseButtonsShown=False StripHeight=30.0 FieldWidthRange={ 130.0, 240.0 }
+             TitleFontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }>
+            <Lasagna Name="PrefabsPage" Title="Prefabs"
+                     Rows={ 0.07, 0.11, 0.11, 0.07, 0.11, 0.11, 0.07, 0.11, 0.11, 0.13 }
+                     Columns={ 0.02, 0.57, 0.02, 0.37, 0.02 }
+                     Layers=1>
+                <Label Name="ColorSetupLabel" Row=0 Column=1>
+                    <Text String="ColorSetup" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+                </Label>
+                <Prefab:ColorSetup Name="ColorSetup" Row=1 Column=1 RowSpan=9/>
 
-        <Label Name="SpinBoxLabel" Row=2 Column=3>
-            <Text String="SpinBox" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
-        </Label>
-        <Prefab:SpinBox Name="CountSpinBox" Row=3 Column=3 Padding=4.0/>
-        <Prefab:SpinBox Name="FractionSpinBox" Row=4 Column=3 Padding=4.0>
-            <@ValueBox Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.1 Value=0.5/>
-        </Prefab:SpinBox>
+                <Label Name="SpinBoxLabel" Row=0 Column=3>
+                    <Text String="SpinBox" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+                </Label>
+                <Prefab:SpinBox Name="CountSpinBox" Row=1 Column=3 Padding=3.0/>
+                <Prefab:SpinBox Name="FractionSpinBox" Row=2 Column=3 Padding=3.0>
+                    <@ValueBox Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.1 Value=0.5/>
+                </Prefab:SpinBox>
 
-        <Label Name="StepperSliderLabel" Row=5 Column=3>
-            <Text String="StepperSlider" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
-        </Label>
-        <Prefab:StepperSlider Name="FractionStepper" Row=6 Column=3 Padding=4.0/>
-        <Prefab:StepperSlider Name="CountStepper" Row=7 Column=3 Padding=4.0>
-            <@ActualSlider Type="I32" MinValue=0 MaxValue=10 StepSize=1 Value=5/>
-        </Prefab:StepperSlider>
+                <Label Name="StepperSliderLabel" Row=3 Column=3>
+                    <Text String="StepperSlider" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+                </Label>
+                <Prefab:StepperSlider Name="FractionStepper" Row=4 Column=3 Padding=3.0/>
+                <Prefab:StepperSlider Name="CountStepper" Row=5 Column=3 Padding=3.0>
+                    <@ActualSlider Type="I32" MinValue=0 MaxValue=10 StepSize=1 Value=5/>
+                </Prefab:StepperSlider>
 
-        <Label Name="LabeledCheckBoxLabel" Row=8 Column=3>
-            <Text String="LabeledCheckBox" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
-        </Label>
-        <Prefab:LabeledCheckBox Name="PlainCheck" Row=9 Column=3 Padding=2.0/>
-        <Prefab:LabeledCheckBox Name="GridCheck" Row=10 Column=3 Padding=2.0>
-            <@Box Value=True/>
-            <@Caption>
-                <Text String="Show grid"/>
-            </@Caption>
-        </Prefab:LabeledCheckBox>
+                <Label Name="LabeledCheckBoxLabel" Row=6 Column=3>
+                    <Text String="LabeledCheckBox" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+                </Label>
+                <Prefab:LabeledCheckBox Name="PlainCheck" Row=7 Column=3 Padding=2.0/>
+                <Prefab:LabeledCheckBox Name="GridCheck" Row=8 Column=3 Padding=2.0>
+                    <@Box Value=True/>
+                    <@Caption>
+                        <Text String="Show grid"/>
+                    </@Caption>
+                </Prefab:LabeledCheckBox>
+            </Lasagna>
+
+            <!-- Left a sheet wider and taller than its view, right a list that only overflows downward -->
+            <Lasagna Name="ScrollTablePage" Title="ScrollTable"
+                     Rows={ 0.09, 0.89, 0.02 }
+                     Columns={ 0.02, 0.5, 0.02, 0.44, 0.02 }
+                     Layers=1>
+                <Label Name="SheetLabel" Row=0 Column=1>
+                    <Text String="Several rows" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+                </Label>
+                <Prefab:ScrollTable Name="Sheet" Row=1 Column=1>
+                    <@Content RowSelection="Multiple">
+                        <CellStyle FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=6.0/>
+                        <HeaderStyle FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=6.0/>
+                    </@Content>
+                </Prefab:ScrollTable>
+
+                <Label Name="ListLabel" Row=0 Column=3>
+                    <Text String="One row" FontSize=16.0 FontUnit="Pixels" Alignment="Left"/>
+                </Label>
+                <Prefab:ScrollTable Name="List" Row=1 Column=3>
+                    <@Content RowSelection="Single">
+                        <CellStyle FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=6.0/>
+                        <HeaderStyle FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=6.0/>
+                    </@Content>
+                </Prefab:ScrollTable>
+            </Lasagna>
+        </Tab>
     </Lasagna>
 </Scene>

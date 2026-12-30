@@ -1,5 +1,7 @@
 #include "TestScene.hpp"
 #include <format>
+#include <string>
+#include <vector>
 
 namespace
 {
@@ -113,6 +115,38 @@ void DemoApp::TestScene::FillRows()
         button->GetText().SetString(0 > change ? "Less" : "More", false);
         button->Connect_OnClick([this, change]() { changeAmount(change); }, false);
     }
+}
+
+void DemoApp::TestScene::FillTable()
+{
+    RetroFuturaGUI::Table* table { _kindTable.Get() };
+
+    if(!table)
+        return;
+
+    using TrackDefinition = RetroFuturaGUI::Table::TrackDefinition;
+    using TrackSizing = RetroFuturaGUI::Table::TrackSizing;
+    using TrackIndex = RetroFuturaGUI::TrackIndex;
+    std::vector<TrackDefinition> rows(4, TrackDefinition { ._Sizing = TrackSizing::Fixed, ._Value = _tableRowHeight });
+    rows.push_back(TrackDefinition { ._Sizing = TrackSizing::Fixed, ._Value = _pictureRowHeight });
+    const std::vector<TrackDefinition> columns(2, TrackDefinition { ._Sizing = TrackSizing::Star, ._Value = 1.0f });
+    table->SetTrackDefinitions(rows, columns);
+    table->SetHorizontalHeaderSize(_tableRowHeight);
+    table->ShowHorizontalHeader(true);
+    table->SetHorizontalHeaderTexts({ "Kind", "Cell" });
+    table->SetTrackReadOnly(0, true); //so a confirmed row edits its second cell.
+
+    const std::vector<std::string> kinds { "Text", "Number", "CheckBox", "Color", "Picture" };
+
+    for(uSize row { 0 }; row < kinds.size(); ++row)
+        table->SetValue(kinds[row], TrackIndex { ._Row = row, ._Column = 0, ._Layer = 0 }, false);
+
+    table->SetValue("Type here", TrackIndex { ._Row = 0, ._Column = 1, ._Layer = 0 }, false);
+    table->SetValue("0", TrackIndex { ._Row = 1, ._Column = 1, ._Layer = 0 }, false); //only a text cell takes a number.
+    table->SetValue(42, TrackIndex { ._Row = 1, ._Column = 1, ._Layer = 0 }, false);
+    table->SetValue(true, TrackIndex { ._Row = 2, ._Column = 1, ._Layer = 0 }, false);
+    table->SetTableWidget(RetroFuturaGUI::Vector4(0.02f, 0.48f, 0.96f, 1.0f), TrackIndex { ._Row = 3, ._Column = 1, ._Layer = 0 }, false);
+    table->SetValue(RetroFuturaGUI::ResourceManager::GetTexture("Resources/Images/AlphaTest.png"), TrackIndex { ._Row = 4, ._Column = 1, ._Layer = 0 });
 }
 
 void DemoApp::TestScene::ShowPickedRow()

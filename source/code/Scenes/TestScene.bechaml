@@ -1,9 +1,10 @@
 <!-- For testing language bindigs. A Button that changes a Label's text by clicking the center button.
      The box above them holds a widget of every kind a list can have in its rows, added by the code. The Tab below them has
-     more pages than a television's width shows, a ScrollView and another Tab among them -->
-<Scene Name="TestScene" Title="Test" OnLoad=Slots.FillRows>
+     more pages than a television's width shows, a ScrollView, another Tab and a Table with every kind of cell among them -->
+<Scene Name="TestScene" Title="Test" OnLoad={ Slots.FillRows, Slots.FillTable }>
     <Slot>void CountClick()</Slot>
     <Slot>void FillRows()</Slot>
+    <Slot>void FillTable()</Slot>
     <Slot>void ShowPickedRow()</Slot>
 
     <Lasagna Name="RootLasagna"
@@ -53,7 +54,7 @@
                     <Text String="Fifth" FontSize=16.0 FontUnit="Pixels"/>
                 </Button>
             </ScrollView>
-            <Tab Name="InnerPages" Title="Pages" StripHeight=28.0 TitleFontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }>
+            <Tab Name="InnerPages" Title="Pages" CloseButtonsShown=False StripHeight=28.0 TitleFontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }>
                 <Lasagna Name="LeftPage" Title="Left" Rows=1 Columns=1 Layers=1>
                     <Button Name="LeftButton" Row=0 Column=0 SizingMode="FILL" Padding=12.0 OnClick=Slots.CountClick>
                         <Text String="On the left page" FontSize=16.0 FontUnit="Pixels"/>
@@ -65,6 +66,12 @@
                     </Label>
                 </Lasagna>
             </Tab>
+            <Lasagna Name="TablePage" Title="Table" Rows=1 Columns=1 Layers=1>
+                <Table Name="KindTable" Row=0 Column=0 SizingMode="FILL" Padding=6.0 RowSelection="Multiple">
+                    <CellStyle FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=6.0/>
+                    <HeaderStyle FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=6.0/>
+                </Table>
+            </Lasagna>
             <Lasagna Name="PicturePage" Title="A picture and a title too long for it" Rows=1 Columns=1 Layers=1>
                 <Image Name="PagePicture" Row=0 Column=0 SizingMode="FILL" Padding=6.0 ImagePath=RetroFuturaGUI.Images.AlphaTest.png/>
             </Lasagna>
