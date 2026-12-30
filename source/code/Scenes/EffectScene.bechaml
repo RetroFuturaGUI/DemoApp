@@ -3,13 +3,26 @@
 <Scene Name="EffectScene" Title="Effects" Aesthetic=Aesthetics.FlatDesign OnLoad=Slots.ShowMasks>
     <Slot>void ShowMasks()</Slot>
 
-    <Lasagna Name="RootLasagna" Rows={ 0.04, 0.1, 0.115, 0.115, 0.115, 0.115, 0.115, 0.115, 0.115, 0.055 } Columns={ 0.04, 0.23, 0.23, 0.23, 0.23, 0.04 } Layers=1>
-        <Label Name="TitleLabel" Row=1 Column=1 ColSpan=3 SizingMode="FILL" Padding=4.0>
+    <Lasagna Name="RootLasagna" Rows={ 0.04, 0.09, 0.1025, 0.1025, 0.1025, 0.1025, 0.1025, 0.1025, 0.1025, 0.1025, 0.05 } Columns={ 0.04, 0.23, 0.23, 0.23, 0.23, 0.04 } Layers=1>
+        <Label Name="TitleLabel" Row=1 Column=1 SizingMode="FILL" Padding=4.0>
             <Text String="Effects" FontSize=32.0 FontUnit="Pixels" Alignment="Left"/>
         </Label>
         <Button Name="BackButton" Row=1 Column=4 SizingMode="FILL" Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.EffectScene) }>
             <Text String="Back" FontSize=16.0 FontUnit="Pixels"/>
         </Button>
+
+        <!-- Separator lines: a caption at an end, one in the middle, and one down the side -->
+        <SeparatorLine Name="LeftLine" Row=1 Column=2 SizingMode="FILL_X" Size={ 100.0, 4.0, 0.01 } Padding=6.0 TextShown TextEdgePadding=16.0>
+            <Background Colors={ #FF3070, #FFD040, #30A0FF } FillType="LinearShift" GradientDegree=0.0 GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 CornerRadii=2.0/>
+            <Text String="Left" FontSize=16.0 FontUnit="Pixels" Alignment="Left" Padding=4.0/>
+        </SeparatorLine>
+        <SeparatorLine Name="MiddleLine" Row=1 Column=3 SizingMode="FILL_X" Size={ 100.0, 2.0, 0.01 } Padding=6.0 TextShown>
+            <Text String="Middle" FontSize=16.0 FontUnit="Pixels" Alignment="Center" Padding=4.0/>
+        </SeparatorLine>
+        <SeparatorLine Name="SideLine" Row=2 Column=5 RowSpan=8 SizingMode="FILL_Y" Size={ 2.0, 100.0, 0.01 } Padding=6.0 TextShown TextEdgePadding=24.0>
+            <Background Colors=#20E0FF/>
+            <Text String="Side" FontSize=16.0 FontUnit="Pixels" Alignment="Left" Flow="VerticalLeftToRight" Padding=4.0/>
+        </SeparatorLine>
 
         <!-- Pictures: on their own, under a see-through fill, tiled, and in a border -->
         <Image Name="Picture" Row=2 Column=1 SizingMode="FILL" Padding=6.0 ImagePath=RetroFuturaGUI.Images.AlphaTest.png/>
@@ -164,5 +177,41 @@
                 <FogNoise CellSize=60.0 DetailCellSize=20.0/>
             </Background>
         </Button>
+
+        <!-- Gaps: a dashed border, one from the far corner, one through the background, and a caption in a group's border -->
+        <Button Name="DashedShape" Row=9 Column=1 SizingMode="FILL" Padding=6.0>
+            <Background Colors=#102040 CornerRadii=12.0/>
+            <Border Colors={ #FF3070, #FFD040, #30A0FF } FillType="ConicShift" GradientAnimationSpeed=0.0 GradientRotationSpeed=0.0 Width=3.0 CornerRadii=12.0>
+                <Gap Edge="Top" Offset=8.0 Length=5.0 Repeat=-1/>
+                <Gap Edge="Right" Offset=8.0 Length=5.0 Repeat=-1/>
+                <Gap Edge="Bottom" Offset=8.0 Length=5.0 Repeat=-1/>
+                <Gap Edge="Left" Offset=8.0 Length=5.0 Repeat=-1/>
+            </Border>
+        </Button>
+        <Button Name="GappedShape" Row=9 Column=2 SizingMode="FILL" Padding=6.0>
+            <Background Colors={ #203080, #8040A0 } FillType="RadialShift" GradientAnimationSpeed=0.0>
+                <Gaps Offset=14.0 Length=6.0 Degree=30.0 Repeat=3/>
+            </Background>
+            <Border Colors=#20E0FF Width=4.0>
+                <Gap Edge="Top" Offset=10.0 Length=20.0 AnchorFarCorner=True CutsBackground=True/>
+                <Gap Edge="Left" Offset=6.0 Length=8.0/>
+            </Border>
+        </Button>
+        <RadioButtonGroup Name="Choice" Row=9 Column=3 ColSpan=2 SizingMode="FILL" Padding=4.0 Rows=1 Columns={ 0.28, 0.36, 0.36 } LabelLeftPadding=12.0>
+            <Background Colors=#102040 CornerRadii=10.0/>
+            <Border Colors=#20E0FF Width=2.0 CornerRadii=10.0/>
+            <Text String="Gap" FontSize=16.0 FontUnit="Pixels" Colors=#FFFFFF Padding=4.0/>
+
+            <RadioButton Name="First" Row=0 Column=1 Value Size={ 18.0, 18.0, 0.01 }>
+                <Label Size={ 60.0, 20.0, 0.01 }>
+                    <Text String="One" FontSize=16.0 FontUnit="Pixels" Colors=#FFFFFF Padding=6.0/>
+                </Label>
+            </RadioButton>
+            <RadioButton Name="Second" Row=0 Column=2 Size={ 18.0, 18.0, 0.01 }>
+                <Label Size={ 60.0, 20.0, 0.01 }>
+                    <Text String="Two" FontSize=16.0 FontUnit="Pixels" Colors=#FFFFFF Padding=6.0/>
+                </Label>
+            </RadioButton>
+        </RadioButtonGroup>
     </Lasagna>
 </Scene>

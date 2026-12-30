@@ -1,11 +1,20 @@
-<!-- For testing language bindigs. A Button that changes a Label's text by clicking the center button -->
-<Scene Name="TestScene" Title="Test">
+<!-- For testing language bindigs. A Button that changes a Label's text by clicking the center button.
+     The box above them holds a widget of every kind a list can have in its rows, added by the code. The Tab below them has
+     more pages than a television's width shows, a ScrollView and another Tab among them -->
+<Scene Name="TestScene" Title="Test" OnLoad=Slots.FillRows>
     <Slot>void CountClick()</Slot>
+    <Slot>void FillRows()</Slot>
+    <Slot>void ShowPickedRow()</Slot>
 
     <Lasagna Name="RootLasagna"
              Rows={ 0.28, 0.12, 0.04, 0.08, 0.36, 0.08, 0.04 }
              Columns={ 0.03, 0.8057, 0.1343, 0.03 }
              Layers=1>
+
+        <ExtendedComboBox Name="RowBox" Row=0 Column=1 ColSpan=2 SizingMode="FIXED" Size={ 280.0, 38.0, 0.01 } MaxVisibleItemCount=6
+                          FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" } TextPadding=8.0 OnItemClicked=Slots.ShowPickedRow>
+            <Preview String="Rows of widgets"/>
+        </ExtendedComboBox>
 
         <Label Name="CountLabel" Row=1 Column=1 ColSpan=2 SizingMode="FILL_X" Size={ 400.0, 64.0, 0.01 }>
             <Text String="Not clicked yet" FontSize=28.0 FontUnit="Points" Alignment="Center"/>
@@ -14,6 +23,57 @@
         <Button Name="CountButton" Row=3 Column=1 ColSpan=2 SizingMode="FIXED" Size={ 280.0, 56.0, 0.01 } OnClick=Slots.CountClick>
             <Text String="Click me" FontSize=15.0 FontUnit="Points"/>
         </Button>
+
+        <Tab Name="Pages" Row=4 Column=1 ColSpan=2 SizingMode="FILL" Padding=6.0 StripHeight=32.0 FieldWidthRange={ 130.0, 240.0 }
+             TitleFontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }>
+            <Lasagna Name="ControlsPage" Title="Controls" Rows=3 Columns=2 Layers=1>
+                <Button Name="PageButton" Row=0 Column=0 SizingMode="FILL" Padding=4.0 OnClick=Slots.CountClick>
+                    <Text String="Count" FontSize=16.0 FontUnit="Pixels"/>
+                </Button>
+                <CheckBox Name="PageCheck" Row=0 Column=1 SizingMode="FILL" Padding=4.0/>
+                <Slider Name="PageSlider" Row=1 Column=0 ColSpan=2 SizingMode="FILL" Padding=4.0/>
+                <TextBox Name="PageTextBox" Row=2 Column=0 ColSpan=2 SizingMode="FILL" Padding=4.0>
+                    <Text String="Type here" FontSize=16.0 FontUnit="Pixels" Alignment="Left" Padding=8.0/>
+                </TextBox>
+            </Lasagna>
+            <ScrollView Name="ScrollPage" Title="Scrolling" CellPadding=4.0>
+                <Button Name="FirstRow" Size={ 200.0, 48.0, 0.01 }>
+                    <Text String="First" FontSize=16.0 FontUnit="Pixels"/>
+                </Button>
+                <Button Name="SecondRow" Size={ 200.0, 48.0, 0.01 }>
+                    <Text String="Second" FontSize=16.0 FontUnit="Pixels"/>
+                </Button>
+                <Button Name="ThirdRow" Size={ 200.0, 48.0, 0.01 }>
+                    <Text String="Third" FontSize=16.0 FontUnit="Pixels"/>
+                </Button>
+                <Button Name="FourthRow" Size={ 200.0, 48.0, 0.01 }>
+                    <Text String="Fourth" FontSize=16.0 FontUnit="Pixels"/>
+                </Button>
+                <Button Name="FifthRow" Size={ 200.0, 48.0, 0.01 }>
+                    <Text String="Fifth" FontSize=16.0 FontUnit="Pixels"/>
+                </Button>
+            </ScrollView>
+            <Tab Name="InnerPages" Title="Pages" StripHeight=28.0 TitleFontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }>
+                <Lasagna Name="LeftPage" Title="Left" Rows=1 Columns=1 Layers=1>
+                    <Button Name="LeftButton" Row=0 Column=0 SizingMode="FILL" Padding=12.0 OnClick=Slots.CountClick>
+                        <Text String="On the left page" FontSize=16.0 FontUnit="Pixels"/>
+                    </Button>
+                </Lasagna>
+                <Lasagna Name="RightPage" Title="Right" Rows=1 Columns=1 Layers=1>
+                    <Label Name="RightLabel" Row=0 Column=0 SizingMode="FILL">
+                        <Text String="On the right page" FontSize=16.0 FontUnit="Pixels" Alignment="Center"/>
+                    </Label>
+                </Lasagna>
+            </Tab>
+            <Lasagna Name="PicturePage" Title="A picture and a title too long for it" Rows=1 Columns=1 Layers=1>
+                <Image Name="PagePicture" Row=0 Column=0 SizingMode="FILL" Padding=6.0 ImagePath=RetroFuturaGUI.Images.AlphaTest.png/>
+            </Lasagna>
+            <Lasagna Name="LastPage" Title="Last" Rows=1 Columns=1 Layers=1>
+                <Label Name="LastLabel" Row=0 Column=0 SizingMode="FILL">
+                    <Text String="The last page" FontSize=16.0 FontUnit="Pixels" Alignment="Center"/>
+                </Label>
+            </Lasagna>
+        </Tab>
 
         <Button Name="BackButton" Row=5 Column=2 SizingMode="FILL_X" Size={ 110.0, 36.0, 0.01 } 
             OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.TestScene) }>

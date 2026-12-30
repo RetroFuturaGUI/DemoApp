@@ -14,7 +14,15 @@ namespace DemoApp
     privateSlots:
         void CountClick() override;
 
+        /// @brief Adds a row of every kind to the box
+        void FillRows() override;
+        void ShowPickedRow() override;
+
     private:
         u64 _clickCount { 0 };
+        i32 _amount { 0 };
+        RetroFuturaGUI::WidgetReference<RetroFuturaGUI::ProgressBar> _level {}; //follows the slider's row.
+
+        void changeAmount(const i32 change);
     };
 }
