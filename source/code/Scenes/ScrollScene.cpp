@@ -12,6 +12,17 @@ namespace
     constexpr std::array<std::string_view, 2> PageNames { "Axes", "Content" };
     constexpr u32 RowsPerPage { 12 };
 
+    //The most layers and buttons along a layer's sides the sliders offer
+#if defined(TARGET_PLATFORM_GAMECUBE) //eight layers of a hundred buttons don't fit into its memory
+    constexpr f32
+        MaxLayerCount { 4.0f },
+        MaxCellsPerSide { 6.0f };
+#else
+    constexpr f32
+        MaxLayerCount { 8.0f },
+        MaxCellsPerSide { 10.0f };
+#endif
+
     constexpr std::array<std::string_view, 3> AxisNames { "X", "Y", "Z" };
 
     //The layer whose middle holds a ScrollView of its own, and its cells there
@@ -131,6 +142,7 @@ void DemoApp::ScrollScene::addAxesPage(ControlPage& page)
         _stackAxis = static_cast<ScrollAxis>(std::min<uSize>(index, AxisNames.size() - 1));
         rebuildContent();
     });
+#if !defined(TARGET_PLATFORM_GAMECUBE) //it has no wheel
     page.AddSlider("Wheel step", 5.0f, 200.0f, _wheelStep, 0, [this](const f32 value)
     {
         _wheelStep = value;
@@ -138,6 +150,8 @@ void DemoApp::ScrollScene::addAxesPage(ControlPage& page)
         if(_viewport)
             _viewport->SetWheelScrollStep(value);
     });
+#endif
+
     page.SkipRow();
     page.AddButton("Back to the origin", [this]()
     {
@@ -159,26 +173,34 @@ void DemoApp::ScrollScene::addAxesPage(ControlPage& page)
 
 void DemoApp::ScrollScene::addContentPage(ControlPage& page)
 {
-    page.AddSlider("Layers", 1.0f, 8.0f, static_cast<f32>(_layerCount), 0, [this](const f32 value)
+    page.AddSlider("Layers", 1.0f, MaxLayerCount, static_cast<f32>(_layerCount), 0, [this](const f32 value)
     {
         _layerCount = static_cast<u32>(std::lround(value));
         rebuildContent();
     });
-    page.AddSlider("Buttons per side", 2.0f, 10.0f, static_cast<f32>(_cellsPerSide), 0, [this](const f32 value)
+    page.AddSlider("Buttons per side", 2.0f, MaxCellsPerSide, static_cast<f32>(_cellsPerSide), 0, [this](const f32 value)
     {
         _cellsPerSide = static_cast<u32>(std::lround(value));
         rebuildContent();
     });
-    page.AddSlider("Button size", 60.0f, 400.0f, _cellSize, 0, [this](const f32 value)
+
+    RetroFuturaGUI::Slider* cellSizeSlider { page.AddSlider("Button size", 60.0f, 400.0f, _cellSize, 0, [this](const f32 value)
     {
         _cellSize = value;
         rebuildContent();
-    });
-    page.AddSlider("Layer depth", 20.0f, 300.0f, _layerDepth, 0, [this](const f32 value)
+    }) };
+
+    if(cellSizeSlider)
+        cellSizeSlider->SetStepSize<f32>(20.0f); //for the keys and controllers
+
+    RetroFuturaGUI::Slider* layerDepthSlider { page.AddSlider("Layer depth", 20.0f, 300.0f, _layerDepth, 0, [this](const f32 value)
     {
         _layerDepth = value;
         rebuildContent();
-    });
+    }) };
+
+    if(layerDepthSlider)
+        layerDepthSlider->SetStepSize<f32>(10.0f); //for the keys and controllers
 }
 
 void DemoApp::ScrollScene::rebuildContent()

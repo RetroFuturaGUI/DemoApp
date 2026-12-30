@@ -21,8 +21,8 @@
             <ScrollView Name="Viewport" Row=1 Column=0 SizingMode="FILL_XY" Padding=4.0>
                 <Border Width=1.0 Colors=#5D6D7E/>
             </ScrollView>
-            <Slider Name="YBar" Row=1 Column=1 Padding=4.0 Orientation="Vertical" TrackDirection="Inverted" Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0 OnValueChanged=Slots.ScrollFromYBar/>
-            <Slider Name="XBar" Row=2 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.0 OnValueChanged=Slots.ScrollFromXBar/>
+            <Slider Name="YBar" Row=1 Column=1 Padding=4.0 Orientation="Vertical" TrackDirection="Inverted" Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.05 Value=0.0 OnValueChanged=Slots.ScrollFromYBar/>
+            <Slider Name="XBar" Row=2 Column=0 Padding=4.0 Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.05 Value=0.0 OnValueChanged=Slots.ScrollFromXBar/>
             <Knob Name="ZKnob" Row=2 Column=1 Padding=2.0 Type="F32" MinValue=0.0 MaxValue=1.0 StepSize=0.05 Value=0.0 TooltipText="Depth (Z): turn, or the wheel over it" OnValueChanged=Slots.ScrollFromZKnob/>
         </Lasagna>
 
@@ -33,4 +33,17 @@
             </Button>
         </Lasagna>
     </Lasagna>
+
+    <!-- A television with 640 x 480 pixels for GameCube -->
+    <if TargetPlatform is "GameCube">
+        <@Preview Padding=2.0 Rows={ 0.08, 0.82, 0.1 } Columns={ 0.86, 0.14 }/>
+        <@Positions>
+            <ItemText FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }/>
+        </@Positions>
+        <@Viewport Padding=2.0/>
+        <@Controls Padding=2.0 Rows={ 0.08, 0.92 } Columns={ 0.68, 0.32 }/>
+        <@BackButton Padding=2.0>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@BackButton>
+    <endif>
 </Scene>

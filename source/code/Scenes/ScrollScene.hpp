@@ -53,7 +53,12 @@ namespace DemoApp
         /// @brief The X and Y bars, or the Z knob
         RetroFuturaGUI::IRangedSingleValue* getBar(const ScrollAxis axis) const;
 
+#if defined(TARGET_PLATFORM_GAMECUBE) //a television has fewer pixels and hides some at its edges
+        OrientationLayout _layout { 0.48f, 0.42f, 0.04f };
+#else
         OrientationLayout _layout { 0.64f, 0.5f, 0.02f };
+#endif
+
         ControlPanel _controlPanel {};
 
         //The axes the view scrolls along, X, Y and Z
@@ -62,14 +67,21 @@ namespace DemoApp
         f32 _wheelStep { 20.0f };
 
         //The content: how many layers, how many buttons along each side of a layer, and how big each is
+#if defined(TARGET_PLATFORM_GAMECUBE) //a smaller view, and less memory for buttons
+        u32
+            _layerCount { 3 },
+            _cellsPerSide { 4 };
+        f32 _cellSize { 140.0f };
+#else
         u32
             _layerCount { 4 },
-            _cellsPerSide { 6 },
-            _layerNumber { 0 }; //counts every layer built, so a rebuilt layer takes a name of its own
+            _cellsPerSide { 6 };
+        f32 _cellSize { 220.0f };
+#endif
+
+        u32 _layerNumber { 0 }; //counts every layer built, so a rebuilt layer takes a name of its own
         std::vector<std::string> _layerNames {}; //the layers the view holds
-        f32
-            _cellSize { 220.0f },
-            _layerDepth { 150.0f };
+        f32 _layerDepth { 150.0f };
 
         static constexpr f32 ViewDepth { 300.0f };
     };
