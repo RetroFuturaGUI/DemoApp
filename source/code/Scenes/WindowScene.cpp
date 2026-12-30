@@ -105,7 +105,7 @@ void DemoApp::WindowScene::Tick()
 void DemoApp::WindowScene::addCornersPage(ControlPage& page)
 {
     //Linked, a radius slider moves the others along with it
-    for(uSize corner = 0; corner < CornerNames.size(); ++corner)
+    for(uSize corner { 0 }; corner < CornerNames.size(); ++corner)
     {
         _radiusSliders[corner] = page.AddSlider(std::format("{} radius", CornerNames[corner]), 0.0f, 64.0f, _cornerRadii[static_cast<uSize>(corner)], 0, [this, corner](const f32 value)
         {
@@ -118,7 +118,7 @@ void DemoApp::WindowScene::addCornersPage(ControlPage& page)
             {
                 _isLinkingRadii = true;
 
-                for(uSize other = 0; other < _radiusSliders.size(); ++other)
+                for(uSize other { 0 }; other < _radiusSliders.size(); ++other)
                     if(other != corner && _radiusSliders[other])
                         _radiusSliders[other]->SetValue<f32>(value, true);
 
@@ -131,7 +131,7 @@ void DemoApp::WindowScene::addCornersPage(ControlPage& page)
 
     page.AddCheckBox("Link radii", _areRadiiLinked, [this](const bool isOn) { _areRadiiLinked = isOn; });
 
-    for(uSize corner = 0; corner < CornerNames.size(); ++corner)
+    for(uSize corner { 0 }; corner < CornerNames.size(); ++corner)
     {
         page.AddCheckBox(CutNames[corner], false, [this, corner](const bool isOn)
         {
@@ -156,7 +156,7 @@ void DemoApp::WindowScene::addDockingPage(ControlPage& page)
     });
     page.SkipRow();
 
-    for(uSize edge = 0; edge < Edges.size(); ++edge)
+    for(uSize edge { 0 }; edge < Edges.size(); ++edge)
         page.AddButton(std::format("Dock to the {}", EdgeNames[edge]), [this, edge]() { dockSideWindow(Edges[edge]); });
 
     page.AddButton("Undock", [this]()

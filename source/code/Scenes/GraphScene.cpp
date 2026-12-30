@@ -66,7 +66,7 @@ namespace
 
 void DemoApp::GraphScene::SetUp()
 {
-    for(uSize index = 0; index < _series.size(); ++index)
+    for(uSize index { 0 }; index < _series.size(); ++index)
     {
         _series[index]._Color = StartingColors[index];
         _series[index]._Generator = static_cast<Generator>(index); //sine, square, sawtooth to start
@@ -316,7 +316,7 @@ void DemoApp::GraphScene::regenerateLines()
         series._Samples.resize(_pointCount);
         series._WalkValue = 0.0f;
 
-        for(uSize index = 0; index < _pointCount; ++index)
+        for(uSize index { 0 }; index < _pointCount; ++index)
             series._Samples[index] = sampleAt(series, _step + index);
     }
 
@@ -354,7 +354,7 @@ void DemoApp::GraphScene::bindLines()
         lowest = std::numeric_limits<f32>::max();
         highest = std::numeric_limits<f32>::lowest();
 
-        for(uSize index = 0; index < _seriesCount; ++index)
+        for(uSize index { 0 }; index < _seriesCount; ++index)
         {
             const auto [seriesLowest, seriesHighest] { rangeOf(_series[index]._Samples) };
             lowest = std::min(lowest, seriesLowest);
@@ -366,7 +366,7 @@ void DemoApp::GraphScene::bindLines()
     _lines->SetMaxValue<f32>(std::max(highest, lowest + 0.001f));
 
     //The shown series bound, the others unbound by an empty span
-    for(uSize index = 0; index < MaxSeries; ++index)
+    for(uSize index { 0 }; index < MaxSeries; ++index)
         _lines->SetData<f32>(index, index < _seriesCount ? std::span<const f32>(_series[index]._Samples) : std::span<const f32>(), false);
 }
 
@@ -389,7 +389,7 @@ void DemoApp::GraphScene::addBarSamples(const u32 count)
     if(_bins.empty())
         return;
 
-    for(u32 sample = 0; sample < count; ++sample)
+    for(uSize sample { 0 }; sample < count; ++sample)
     {
         const f32 value { drawBarSample() };
 
@@ -450,7 +450,7 @@ void DemoApp::GraphScene::applyLineLook()
     if(!_lines)
         return;
 
-    for(uSize index = 0; index < MaxSeries; ++index)
+    for(uSize index { 0 }; index < MaxSeries; ++index)
     {
         _lines->SetLineColor(index, _series[index]._Color);
         _lines->SetLabel(index, SeriesNames[index]);

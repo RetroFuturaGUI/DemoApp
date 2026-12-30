@@ -50,7 +50,7 @@ void DemoApp::FishtankScene::ShowCamera()
     const PlatformBridge::WiiRemote* wiiRemote { findWiiRemote() };
     uSize dotCount { 0 };
 
-    for(uSize index = 0; _dotNames.size() > index; ++index)
+    for(uSize index { 0 }; _dotNames.size() > index; ++index)
     {
         const bool isSeen { wiiRemote && wiiRemote->_InfraredDots[index]._IsSeen };
         _infraredView->ShowWidget(_dotNames[index], isSeen);

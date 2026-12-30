@@ -305,7 +305,7 @@ void DemoApp::ControllerScene::printButtonChanges(const std::vector<std::string>
     if(0 == changed)
         return;
 
-    for(uSize index = 0; buttonNames.size() > index; ++index)
+    for(uSize index { 0 }; buttonNames.size() > index; ++index)
     {
         const u32 bit { 1u << static_cast<u32>(index) };
 
@@ -323,7 +323,7 @@ std::vector<std::string> DemoApp::ControllerScene::itemsOf(const RetroFuturaGUI:
     if(!list)
         return items;
 
-    for(uSize index = 0; list->GetItemCount() > index; ++index)
+    for(uSize index { 0 }; list->GetItemCount() > index; ++index)
         items.emplace_back(list->GetItem(index));
 
     return items;
@@ -340,7 +340,7 @@ void DemoApp::ControllerScene::markHeldButtons(RetroFuturaGUI::StringList* list,
     if(!list)
         return;
 
-    for(uSize index = 0; buttonNames.size() > index; ++index)
+    for(uSize index { 0 }; buttonNames.size() > index; ++index)
     {
         if(0 != (buttons & (1u << static_cast<u32>(index))))
             list->SetItem(index, "{}  X", buttonNames[index]);
@@ -353,7 +353,7 @@ void DemoApp::ControllerScene::streamSticks(const PlatformBridge::Controller* co
 {
     constexpr std::array<ControllerAxis, 4> StickAxes { ControllerAxis::LeftStickX, ControllerAxis::LeftStickY, ControllerAxis::RightStickX, ControllerAxis::RightStickY };
 
-    for(uSize index = 0; _stickHistories.size() > index; ++index)
+    for(uSize index { 0 }; _stickHistories.size() > index; ++index)
         addToHistory(_stickHistories[index], controller ? axisOf(*controller, StickAxes[index]) : 0.0f);
 
     if(_leftStickGraph)
@@ -427,7 +427,7 @@ void DemoApp::ControllerScene::showDetails(const PlatformBridge::Controller* con
 
     if(!controller)
     {
-        for(uSize index = 1; _detailsWithoutController.size() > index; ++index)
+        for(uSize index { 1 }; _detailsWithoutController.size() > index; ++index)
             _details->SetItem(index, "{}", _detailsWithoutController[index]);
 
         return;
@@ -445,7 +445,7 @@ void DemoApp::ControllerScene::showDetails(const PlatformBridge::Controller* con
 
     _details->SetItem(5, "Battery: {}", BatteryNames[static_cast<uSize>(controller->_Battery)]);
 
-    for(uSize index = 0; AxisCount > index; ++index)
+    for(uSize index { 0 }; AxisCount > index; ++index)
         _details->SetItem(FirstAxisDetail + index, "{}: {:+.3f}", AxisNames[index], controller->_Axes[index]);
 
     _details->SetItem(FirstAxisDetail + AxisCount, "Rumble: {}", canRumble ? "yes" : "no");
@@ -504,7 +504,7 @@ void DemoApp::ControllerScene::streamWiiRemote(const PlatformBridge::WiiRemote* 
     addToHistory(_turningHistories[1], turning._Y);
     addToHistory(_turningHistories[2], turning._Z);
 
-    for(uSize index = 0; 3 > index; ++index)
+    for(uSize index { 0 }; 3 > index; ++index)
     {
         if(_accelerationGraph)
             _accelerationGraph->SetData<f32>(index, std::span<const f32>(_accelerationHistories[index]), false);
@@ -519,7 +519,7 @@ void DemoApp::ControllerScene::showInfraredDots(const PlatformBridge::WiiRemote*
     if(!_infraredView)
         return;
 
-    for(uSize index = 0; DotNames.size() > index; ++index)
+    for(uSize index { 0 }; DotNames.size() > index; ++index)
     {
         const bool isSeen { wiiRemote && wiiRemote->_InfraredDots[index]._IsSeen };
         _infraredView->ShowWidget(DotNames[index], isSeen);
@@ -548,7 +548,7 @@ void DemoApp::ControllerScene::showWiiRemoteDetails(const PlatformBridge::Contro
 
     if(!controller || !wiiRemote)
     {
-        for(uSize index = 1; _wiiRemoteDetailsWithoutController.size() > index; ++index)
+        for(uSize index { 1 }; _wiiRemoteDetailsWithoutController.size() > index; ++index)
             _wiiRemoteDetails->SetItem(index, "{}", _wiiRemoteDetailsWithoutController[index]);
 
         return;
@@ -565,7 +565,7 @@ void DemoApp::ControllerScene::showWiiRemoteDetails(const PlatformBridge::Contro
     _wiiRemoteDetails->SetItem(6, "Turning: {:+.1f} {:+.1f} {:+.1f}", turning._X, turning._Y, turning._Z);
     _wiiRemoteDetails->SetItem(7, "Turned since the frame before: {:+.2f} {:+.2f} {:+.2f}", turned._X, turned._Y, turned._Z);
 
-    for(uSize index = 0; wiiRemote->_InfraredDots.size() > index; ++index)
+    for(uSize index { 0 }; wiiRemote->_InfraredDots.size() > index; ++index)
     {
         const PlatformBridge::WiiRemoteInfraredDot& dot { wiiRemote->_InfraredDots[index] };
 
@@ -712,7 +712,7 @@ void DemoApp::ControllerScene::showGameCubeController(const PlatformBridge::Cont
 
     constexpr std::array<GameCubeAxis, 4> StickAxes { GameCubeAxis::StickX, GameCubeAxis::StickY, GameCubeAxis::CStickX, GameCubeAxis::CStickY };
 
-    for(uSize index = 0; _gameCubeStickHistories.size() > index; ++index)
+    for(uSize index { 0 }; _gameCubeStickHistories.size() > index; ++index)
         addToHistory(_gameCubeStickHistories[index], axisValue(StickAxes[index]));
 
     if(_controlStickGraph)
@@ -743,7 +743,7 @@ void DemoApp::ControllerScene::showGameCubeController(const PlatformBridge::Cont
 
     if(!controller || !gameCubeController)
     {
-        for(uSize index = 0; _gameCubeDetailsWithoutController.size() > index; ++index)
+        for(uSize index { 0 }; _gameCubeDetailsWithoutController.size() > index; ++index)
             _gameCubeDetails->SetItem(index, "{}", _gameCubeDetailsWithoutController[index]);
 
         return;

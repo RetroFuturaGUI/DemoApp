@@ -26,12 +26,12 @@ namespace
     constexpr std::array<std::string_view, 3> AxisNames { "X", "Y", "Z" };
 
     //The layer whose middle holds a ScrollView of its own, and its cells there
-    constexpr u32
+    constexpr uSize
         NestedLayer { 2 },
         NestedButtonCount { 12 };
 
     //A hue per layer, so the stack shows which layer is in front
-    RetroFuturaGUI::Vector4 layerColor(const u32 layer, const f32 lightness)
+    RetroFuturaGUI::Vector4 layerColor(const uSize layer, const f32 lightness)
     {
         constexpr std::array hues
         {
@@ -48,7 +48,7 @@ namespace
         return RetroFuturaGUI::Vector4(hues[layer % hues.size()] * lightness, 1.0f);
     }
 
-    void colorButton(RetroFuturaGUI::Button& button, const u32 layer)
+    void colorButton(RetroFuturaGUI::Button& button, const uSize layer)
     {
         button.GetBackground().SetColors(std::array { layerColor(layer, 0.75f) }, RetroFuturaGUI::ColorState::Enabled);
         button.GetBackground().SetColors(std::array { layerColor(layer, 0.95f) }, RetroFuturaGUI::ColorState::Hover);
@@ -128,7 +128,7 @@ void DemoApp::ScrollScene::ScrollFromZKnob()
 
 void DemoApp::ScrollScene::addAxesPage(ControlPage& page)
 {
-    for(uSize axis = 0; axis < AxisNames.size(); ++axis)
+    for(uSize axis { 0 }; axis < AxisNames.size(); ++axis)
     {
         page.AddCheckBox(std::format("Scroll {}", AxisNames[axis]), _isAxisOn[axis], [this, axis](const bool isOn)
         {
@@ -213,7 +213,7 @@ void DemoApp::ScrollScene::rebuildContent()
 
     _layerNames.clear();
 
-    for(u32 layer = 0; layer < _layerCount; ++layer)
+    for(uSize layer { 0 }; layer < _layerCount; ++layer)
         addLayer(*_viewport, layer);
 
     //Set after the layers took their sizes, so they are laid out with them
@@ -223,7 +223,7 @@ void DemoApp::ScrollScene::rebuildContent()
         followOnBar(getBar(axis), axis);
 }
 
-void DemoApp::ScrollScene::addLayer(RetroFuturaGUI::ScrollView& viewport, const u32 layer)
+void DemoApp::ScrollScene::addLayer(RetroFuturaGUI::ScrollView& viewport, const uSize layer)
 {
     const u32 cells { _cellsPerSide };
     const RetroFuturaGUI::AxisDefinition layerAxis
@@ -247,16 +247,16 @@ void DemoApp::ScrollScene::addLayer(RetroFuturaGUI::ScrollView& viewport, const 
     const bool hasNestedView { NestedLayer == layer && 4 <= cells };
     const u32 nestedFirst { cells / 2 - 1 };
 
-    for(u32 row = 0; row < cells; ++row)
+    for(uSize row { 0 }; row < cells; ++row)
     {
-        for(u32 column = 0; column < cells; ++column)
+        for(uSize column { 0 }; column < cells; ++column)
         {
             const bool isNestedCell { hasNestedView && row >= nestedFirst && row < nestedFirst + 2 && column >= nestedFirst && column < nestedFirst + 2 };
 
             if(isNestedCell)
                 continue;
 
-            RetroFuturaGUI::Button* button { lasagna->AddWidget<RetroFuturaGUI::Button>(std::format("Cell{}_{}", row, column), RetroFuturaGUI::CellPlacement { ._Row = row, ._Column = column, ._Padding = 6.0f }) };
+            RetroFuturaGUI::Button* button { lasagna->AddWidget<RetroFuturaGUI::Button>(std::format("Cell{}_{}", row, column), RetroFuturaGUI::CellPlacement { ._Row = static_cast<u32>(row), ._Column = static_cast<u32>(column), ._Padding = 6.0f }) };
 
             if(!button)
                 continue;
@@ -278,7 +278,7 @@ void DemoApp::ScrollScene::addLayer(RetroFuturaGUI::ScrollView& viewport, const 
     nested->GetBorder().SetWidth(2.0f);
     nested->EnableScrolling(ScrollEnable::Y);
 
-    for(u32 index = 0; index < NestedButtonCount; ++index)
+    for(uSize index { 0 }; index < NestedButtonCount; ++index)
     {
         RetroFuturaGUI::Button* button { nested->AddWidget<RetroFuturaGUI::Button>(std::format("Nested{}", index)) };
 
@@ -298,7 +298,7 @@ void DemoApp::ScrollScene::applyScrollAxes()
 
     u32 mask { 0 };
 
-    for(uSize axis = 0; axis < _isAxisOn.size(); ++axis)
+    for(uSize axis { 0 }; axis < _isAxisOn.size(); ++axis)
         if(_isAxisOn[axis])
             mask |= 1u << axis; //ScrollEnable's X, Y and Z bits
 

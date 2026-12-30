@@ -65,7 +65,7 @@ namespace DemoApp
     {
         std::array<std::string_view, N> labels {};
 
-        for(uSize index = 0; index < N; ++index)
+        for(uSize index { 0 }; index < N; ++index)
             labels[index] = choices[index]._Label;
 
         return labels;
@@ -96,7 +96,7 @@ namespace DemoApp
     {
         const uSize stopCount { std::clamp<uSize>(settings._StopCount, 1, 3) };
 
-        for(uSize state = 0; state < EditedColorStates.size(); ++state)
+        for(uSize state { 0 }; state < EditedColorStates.size(); ++state)
         {
             std::array<RetroFuturaGUI::Vector4, 3> colors { settings._Colors[state] };
 
@@ -129,7 +129,7 @@ namespace DemoApp
         FillSettings settings {};
         uSize stopCount { 0 };
 
-        for(uSize state = 0; state < EditedColorStates.size(); ++state)
+        for(uSize state { 0 }; state < EditedColorStates.size(); ++state)
         {
             const std::vector<RetroFuturaGUI::Vector4>& colors { ShownColors(part, EditedColorStates[state]) };
 
@@ -138,7 +138,7 @@ namespace DemoApp
 
             stopCount = std::max(stopCount, std::min<uSize>(colors.size(), 3));
 
-            for(uSize stop = 0; stop < settings._Colors[state].size(); ++stop)
+            for(uSize stop { 0 }; stop < settings._Colors[state].size(); ++stop)
                 settings._Colors[state][stop] = colors[std::min(stop, colors.size() - 1)];
         }
 

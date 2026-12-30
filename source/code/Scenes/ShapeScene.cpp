@@ -45,7 +45,7 @@ namespace
             RetroFuturaGUI::Vector4(0.1f, 0.1f, 0.1f, 1.0f)
         };
 
-        for(uSize state = 0; state < fill._Colors.size(); ++state)
+        for(uSize state { 0 }; state < fill._Colors.size(); ++state)
             fill._Colors[state].fill(stateColors[state]);
 
         return fill;
@@ -119,7 +119,7 @@ template<class Fn> void DemoApp::ShapeScene::forEachTarget(Fn&& fn)
 void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
 {
     //Linked, a radius slider moves the others along with it
-    for(uSize corner = 0; corner < RadiusNames.size(); ++corner)
+    for(uSize corner { 0 }; corner < RadiusNames.size(); ++corner)
     {
         _radiusSliders[corner] = page.AddSlider(RadiusNames[corner], 0.0f, 64.0f, _cornerRadii[static_cast<uSize>(corner)], 0, [this, corner](const f32 value)
         {
@@ -133,7 +133,7 @@ void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
                 //Through their signals, so their values show too
                 _isLinkingRadii = true;
 
-                for(uSize other = 0; other < _radiusSliders.size(); ++other)
+                for(uSize other { 0 }; other < _radiusSliders.size(); ++other)
                     if(other != corner && _radiusSliders[other])
                         _radiusSliders[other]->SetValue<f32>(value, true);
 
@@ -146,7 +146,7 @@ void DemoApp::ShapeScene::addCornersPage(ControlPage& page)
 
     page.AddCheckBox("Link radii", _areRadiiLinked, [this](const bool isOn) { _areRadiiLinked = isOn; });
 
-    for(uSize corner = 0; corner < RadiusNames.size(); ++corner)
+    for(uSize corner { 0 }; corner < RadiusNames.size(); ++corner)
     {
         page.AddCheckBox(CutNames[corner], false, [this, corner](const bool isOn)
         {

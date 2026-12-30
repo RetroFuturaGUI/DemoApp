@@ -39,7 +39,7 @@ namespace
     /// @brief The index of the preset holding these values, or fallback
     template<uSize N> uSize presetIndex(std::span<const f32> values, std::span<const f32> (*preset)(const uSize), const uSize fallback)
     {
-        for(uSize index = 0; index < N; ++index)
+        for(uSize index { 0 }; index < N; ++index)
             if(std::ranges::equal(values, preset(index)))
                 return index;
 
@@ -52,7 +52,7 @@ uSize DemoApp::TextureChoiceIndex(std::span<const TextureChoice> choices, const 
     if(0 == textureID)
         return 0;
 
-    for(uSize index = 0; index < choices.size(); ++index)
+    for(uSize index { 0 }; index < choices.size(); ++index)
     {
         const std::string_view path { choices[index]._Path };
 
@@ -159,7 +159,7 @@ void DemoApp::AddFillControls(ControlPage& page, FillSettings& settings, std::fu
         if(editor->_IsSyncing)
             return;
 
-        for(uSize state = 0; state < settings._Colors.size(); ++state)
+        for(uSize state { 0 }; state < settings._Colors.size(); ++state)
             if(editor->_AllStates || state == editor->_State)
                 settings._Colors[state][editor->_Stop] = color;
 

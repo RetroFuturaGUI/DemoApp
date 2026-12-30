@@ -7,7 +7,7 @@ void DemoApp::PrefabScene::FillScrollTables()
     using TrackSizing = RetroFuturaGUI::Table::TrackSizing;
     std::vector<std::string> sheetColumns {};
 
-    for(char letter = 'A'; letter <= 'Z'; ++letter)
+    for(char letter { 'A' }; letter <= 'Z'; ++letter)
         sheetColumns.emplace_back(1, letter);
 
     //Each of the sheet's cells is named by its column and row, as in a spreadsheet
@@ -37,12 +37,12 @@ void DemoApp::PrefabScene::fillScrollTable(RetroFuturaGUI::Table* table, const s
     table->ShowHorizontalHeader(true);
     table->SetHorizontalHeaderTexts(columns); //after the columns, which its cells come with
 
-    for(uSize column = 0; column < columns.size(); ++column)
+    for(uSize column { 0 }; column < columns.size(); ++column)
         table->SetTrackReadOnly(column, true); //a click selects the row instead of editing the cell
 
-    for(uSize row = 0; row < rowCount; ++row)
+    for(uSize row { 0 }; row < rowCount; ++row)
     {
-        for(uSize column = 0; column < columns.size(); ++column)
+        for(uSize column { 0 }; column < columns.size(); ++column)
             table->SetValue(cellText(row, column), RetroFuturaGUI::TrackIndex { ._Row = row, ._Column = column, ._Layer = 0 }, false);
     }
 }

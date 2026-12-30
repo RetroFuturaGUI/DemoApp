@@ -372,7 +372,7 @@ void DemoApp::ControlPanel::Build(RetroFuturaGUI::Lasagna* controls, std::span<c
         ._LayerDefinition = { 1.0f }
     };
 
-    for(uSize index = 0; index < pageNames.size(); ++index)
+    for(uSize index { 0 }; index < pageNames.size(); ++index)
     {
         std::string name { std::format("Page{}", index) };
         RetroFuturaGUI::Lasagna* page { _pages->AddWidget<RetroFuturaGUI::Lasagna>(name, RetroFuturaGUI::CellPlacement { ._Layer = static_cast<u32>(index) }, pageAxis) };
@@ -396,6 +396,6 @@ void DemoApp::ControlPanel::ShowPage(const uSize index)
     if(!_pages)
         return;
 
-    for(uSize page = 0; page < _pageNames.size(); ++page)
+    for(uSize page { 0 }; page < _pageNames.size(); ++page)
         _pages->ShowWidget(_pageNames[page], page == index);
 }

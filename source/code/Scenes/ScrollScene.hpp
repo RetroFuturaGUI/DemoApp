@@ -39,7 +39,7 @@ namespace DemoApp
         void rebuildContent();
 
         /// @brief Adds one layer: a Lasagna of buttons, the third with a ScrollView in its middle
-        void addLayer(RetroFuturaGUI::ScrollView& viewport, const u32 layer);
+        void addLayer(RetroFuturaGUI::ScrollView& viewport, const uSize layer);
 
         /// @brief Switches the view's axes as the check boxes say, and the bars with them
         void applyScrollAxes();
