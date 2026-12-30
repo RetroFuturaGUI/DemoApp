@@ -1,6 +1,6 @@
 <!-- The Carousel. Widgets on a ring that turns one place at a time. Every widget faces
      the eye wherever it is on the ring. The portal and the bobbing tile each sit in a Node, which faces the eye for them,
-     while they keep their own motions inside it -->
+     while they keep their own motions inside it. The GameCube has neither SVGs nor models yet, so pictures take their places -->
 <Scene Name="CarouselScene" Title="Carousel">
     <Slot>void ChangeAxis()</Slot>
 
@@ -25,12 +25,22 @@
                 <Button Name="ShopTile" Size={ 0.32, 0.38, 0.01 } Flavors={ Flavors.PlazaTile }>
                     <Text String="Shop"/>
                 </Button>
-                <SvgImage Name="CatTile" SvgImagePath=RetroFuturaGUI.Images.cat.svg Size={ 0.3, 0.3, 0.01 }/>
+                <if TargetPlatform not "GameCube">
+                    <SvgImage Name="CatTile" SvgImagePath=RetroFuturaGUI.Images.cat.svg Size={ 0.3, 0.3, 0.01 }/>
+                <else>
+                    <Image Name="PictureTile" ImagePath=RetroFuturaGUI.Images.AlphaTest.png Size={ 0.3, 0.3, 0.01 }/>
+                <endif>
                 <!-- The portal model turning around its own upright axis inside the Node that faces the eye -->
                 <Node Name="PortalNode" Size={ 0.4, 0.4, 0.4 }>
-                    <Model Name="Portal" ModelPath=RetroFuturaGUI.Models.Portal.Portal.obj Size={ 0.5, 0.5, 0.5 }>
-                        <RotateY From=0.0 To=360.0 Speed=20.0/>
-                    </Model>
+                    <if TargetPlatform not "GameCube">
+                        <Model Name="Portal" ModelPath=RetroFuturaGUI.Models.Portal.Portal.obj Size={ 0.5, 0.5, 0.5 }>
+                            <RotateY From=0.0 To=360.0 Speed=20.0/>
+                        </Model>
+                    <else>
+                        <Image Name="TurningPicture" ImagePath=RetroFuturaGUI.Images.AlphaTest.png Size={ 0.8, 0.8, 0.01 }>
+                            <RotateY From=0.0 To=360.0 Speed=20.0/>
+                        </Image>
+                    <endif>
                 </Node>
                 <Slider Name="VolumeTile" Size={ 0.36, 0.08, 0.01 } Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.6/>
                 <!-- A tile bobbing up and down inside its Node, which faces the eye for it -->
@@ -62,4 +72,28 @@
             <Text String="Back" FontSize=15.0 FontUnit="Points"/>
         </Button>
     </Lasagna>
+
+    <!-- A television's picture is lower than the window. The eye comes closer and its edges may be hidden -->
+    <if TargetPlatform is "GameCube">
+        <@RootLasagna Rows={ 0.11, 0.64, 0.1, 0.1, 0.05 }/>
+        <@Title>
+            <Text String="Carousel" FontSize=32.0 FontUnit="Pixels"/>
+        </@Title>
+        <@Plaza Extent={ 1.45, 0.95, 1.0 } Perspective=600.0/>
+        <@ClockTile>
+            <Text FontSize=24.0 FontUnit="Pixels" FontWeight="Normal"/>
+        </@ClockTile>
+        <@PreviousButton>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@PreviousButton>
+        <@AxisChoice>
+            <ItemText FontFamily={ "Arial", 16.0, "Pixels", "Roman", "Normal" }/>
+        </@AxisChoice>
+        <@NextButton>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@NextButton>
+        <@BackButton>
+            <Text FontSize=16.0 FontUnit="Pixels"/>
+        </@BackButton>
+    <endif>
 </Scene>

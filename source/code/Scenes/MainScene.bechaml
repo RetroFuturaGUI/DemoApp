@@ -92,7 +92,6 @@
         <@SynthwaveButton Enabled=False/>
         <@GraphButton Enabled=False/>
         <@Graph3dButton Enabled=False/>
-        <@CarouselButton Enabled=False/>
         <@WindowButton Enabled=False/>
         <@ControllerButton Enabled=False/>
         <@FishtankButton Enabled=False/>

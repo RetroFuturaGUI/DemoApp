@@ -21,6 +21,7 @@
     <Scene Name="TextScene"/>
     <Scene Name="ShapeScene"/>
     <Scene Name="ScrollScene"/>
+    <Scene Name="CarouselScene"/>
 
     <!-- The GameCube has only the scenes above so far -->
     <if TargetPlatform not "GameCube">
@@ -28,7 +29,6 @@
         <Scene Name="GraphScene"/>
         <Scene Name="Graph3dScene"/>
         <Scene Name="PrefabScene"/>
-        <Scene Name="CarouselScene"/>
     
         <if TargetPlatform not "Android">
             <Scene Name="WindowScene"/>

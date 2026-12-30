@@ -11,7 +11,7 @@
                 <Flash On="Clicked" Opacities={ 1.0, 0.0 } Widths={ 8.0, 0.0 } StartTime=60 EndTime=540/>
             </Glow>
         </Border>
-        <Text FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#24364F/>
+        <Text FontFamily="Arial" FontSize=20.0 FontWeight="Bold" Alignment="Center" Colors=#24364F Colors:Hover=#24364F Colors:Clicked=#24364F/>
         <Icon Colors=#24364F/>
     </Flavor>
 </Flavors>
