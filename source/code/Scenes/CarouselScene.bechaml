@@ -1,6 +1,6 @@
 <!-- The Carousel. Widgets on a ring that turns one place at a time. Every widget faces
      the eye wherever it is on the ring. The portal and the bobbing tile each sit in a Node, which faces the eye for them,
-     while they keep their own motions inside it. The GameCube has neither SVGs nor models yet, so pictures take their places -->
+     while they keep their own motions inside it. The GameCube shows no SVGs, so a picture takes the cat's place -->
 <Scene Name="CarouselScene" Title="Carousel">
     <Slot>void ChangeAxis()</Slot>
 
@@ -32,15 +32,9 @@
                 <endif>
                 <!-- The portal model turning around its own upright axis inside the Node that faces the eye -->
                 <Node Name="PortalNode" Size={ 0.4, 0.4, 0.4 }>
-                    <if TargetPlatform not "GameCube">
-                        <Model Name="Portal" ModelPath=RetroFuturaGUI.Models.Portal.Portal.obj Size={ 0.5, 0.5, 0.5 }>
-                            <RotateY From=0.0 To=360.0 Speed=20.0/>
-                        </Model>
-                    <else>
-                        <Image Name="TurningPicture" ImagePath=RetroFuturaGUI.Images.AlphaTest.png Size={ 0.8, 0.8, 0.01 }>
-                            <RotateY From=0.0 To=360.0 Speed=20.0/>
-                        </Image>
-                    <endif>
+                    <Model Name="Portal" ModelPath=RetroFuturaGUI.Models.Portal.Portal.obj Size={ 0.5, 0.5, 0.5 }>
+                        <RotateY From=0.0 To=360.0 Speed=20.0/>
+                    </Model>
                 </Node>
                 <Slider Name="VolumeTile" Size={ 0.36, 0.08, 0.01 } Type="F32" MinValue=0.0 MaxValue=1.0 Value=0.6/>
                 <!-- A tile bobbing up and down inside its Node, which faces the eye for it -->
