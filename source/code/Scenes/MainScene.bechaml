@@ -44,6 +44,9 @@
             <Button Name="CarouselButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.CarouselScene), Slots.UnloadScene(Scenes.MainScene) }>
                 <Text String="Carousel"/>
             </Button>
+            <Button Name="ModelButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.ModelScene), Slots.UnloadScene(Scenes.MainScene) }>
+                <Text String="3D models"/>
+            </Button>
             <!-- An app on Android fills the screen: no frame, and no second window to dock -->
             <if TargetPlatform not "Android">
                 <Button Name="WindowButton" Flavors={ Flavors.SceneButton } OnClick={ Slots.LoadScene(Scenes.WindowScene), Slots.UnloadScene(Scenes.MainScene) }>

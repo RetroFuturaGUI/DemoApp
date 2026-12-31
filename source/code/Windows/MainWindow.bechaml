@@ -22,6 +22,7 @@
     <Scene Name="ShapeScene"/>
     <Scene Name="ScrollScene"/>
     <Scene Name="CarouselScene"/>
+    <Scene Name="ModelScene"/>
 
     <!-- The GameCube has only the scenes above so far -->
     <if TargetPlatform not "GameCube">

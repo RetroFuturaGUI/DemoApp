@@ -1,0 +1,60 @@
+<!-- A 3D model on every platform -->
+<Scene Name="ModelScene" Title="3D models" Aesthetic=Aesthetics.FlatDesign>
+    <Slot>void ApplyLook()</Slot>
+    <Slot>void TurnOrHold()</Slot>
+
+    <Lasagna Name="RootLasagna" Rows={ 0.05, 0.1, 0.64, 0.08, 0.08, 0.05 } Columns={ 0.05, 0.45, 0.45, 0.05 } Layers=1>
+        <Label Name="TitleLabel" Row=1 Column=1 Padding=4.0>
+            <Text String="3D models" FontSize=32.0 FontUnit="Pixels" Alignment="Left"/>
+        </Label>
+        <Button Name="BackButton" Row=1 Column=2 Padding=6.0 OnClick={ Slots.LoadScene(Scenes.MainScene), Slots.UnloadScene(Scenes.ModelScene) }>
+            <Text String="Back" FontSize=16.0 FontUnit="Pixels"/>
+        </Button>
+
+        <!-- The cassette is 4.8 units wide in its file. It nods as it turns, so every side of it is seen -->
+        <Environment Name="Stage" Row=2 Column=1 ColSpan=2 Extent={ 1.6, 1.0, 1.0 } Fit="Contain" Perspective=900.0>
+            <Model Name="Cassette" ModelPath=RetroFuturaGUI.Models.Cassette.Cassette.obj Size={ 0.4, 0.4, 0.4 } Color=#FF6B9E>
+                <RotateY From=0.0 To=360.0 Speed=30.0/>
+                <RotateX From=-20.0 To=20.0 Speed=10.0 Easing="EaseInOut" Alternate/>
+                <@Reel_Left>
+                    <RotateZ From=0.0 To=360.0 Speed=130.0/>
+                </@Reel_Left>
+                <@Reel_Right>
+                    <RotateZ From=0.0 To=360.0 Speed=188.0/>
+                </@Reel_Right>
+                <@Shell_Front Shown/>
+            </Model>
+        </Environment>
+
+        <Prefab:LabeledCheckBox Name="TextureCheck" Row=3 Column=1 Padding=2.0>
+            <@Box Value=True OnValueChanged=Slots.ApplyLook/>
+            <@Caption>
+                <Text String="Pictures" FontSize=16.0 FontUnit="Pixels"/>
+            </@Caption>
+        </Prefab:LabeledCheckBox>
+        <!-- With the pictures it tints them. Without them the meshes are this color alone -->
+        <Prefab:LabeledCheckBox Name="ColorCheck" Row=3 Column=2 Padding=2.0>
+            <@Box OnValueChanged=Slots.ApplyLook/>
+            <@Caption>
+                <Text String="Color" FontSize=16.0 FontUnit="Pixels"/>
+            </@Caption>
+        </Prefab:LabeledCheckBox>
+        <Prefab:LabeledCheckBox Name="ShellCheck" Row=4 Column=1 Padding=2.0>
+            <@Box Value=True OnValueChanged=Slots.ApplyLook/>
+            <@Caption>
+                <Text String="Front shell" FontSize=16.0 FontUnit="Pixels"/>
+            </@Caption>
+        </Prefab:LabeledCheckBox>
+        <Prefab:LabeledCheckBox Name="MotionCheck" Row=4 Column=2 Padding=2.0>
+            <@Box Value=True OnValueChanged=Slots.TurnOrHold/>
+            <@Caption>
+                <Text String="Turning" FontSize=16.0 FontUnit="Pixels"/>
+            </@Caption>
+        </Prefab:LabeledCheckBox>
+    </Lasagna>
+
+    <!-- A television's picture is lower than the window, so the eye comes closer -->
+    <if TargetPlatform is "GameCube">
+        <@Stage Perspective=600.0/>
+    <endif>
+</Scene>
