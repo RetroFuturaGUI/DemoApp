@@ -121,10 +121,13 @@ target_link_libraries("DemoApp" PRIVATE "RetroFuturaGUI")
 # <<< Roux
 
 # >>> Roux: assets. Rewritten on every Generate. The asset folders are listed in Project.bechaml.
-# A console starts one file, so what it reads is built into that
+# A console's files are built into its program or lie beside it. <AssetPlace> in Project.bechaml decides
 if(NINTENDO_GAMECUBE)
     include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/EmbedAssets.cmake")
     rfg_embed_assets("DemoApp" ${ROUX_EMBEDDED_ASSETS})
+
+    include("${CMAKE_CURRENT_SOURCE_DIR}/RetroFuturaGUI/cmake/BesideAssets.cmake")
+    rfg_place_assets("DemoApp" "com.retrofuturagui.demoapp" "0.1.0" ${ROUX_BESIDE_ASSETS})
 else()
     # Copied on every build, after the program, so a changed asset or shader arrives even when the program isn't rebuilt.
     # Next to the program, or on Android into the folder the APK's assets are packed from
